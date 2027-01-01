@@ -114,6 +114,7 @@ test.describe("answering", () => {
     await begin(page);
     await answer(page, "Saltholm");
     await main(page, "Skip").click();
+    await expect(page.getByText("Question 3 of 7")).toBeVisible();
     await answer(page, "Ingrid");
     await expect(page.getByText("Question 4 of 7")).toBeVisible();
     await main(page, "Back").click();

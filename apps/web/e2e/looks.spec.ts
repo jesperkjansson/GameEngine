@@ -22,7 +22,8 @@ for (const style of STYLES) {
         const line = parseFloat(css.lineHeight), rest = (line - ink.fontBoundingBoxAscent - ink.fontBoundingBoxDescent) / 2;
         return { above: rest + ink.fontBoundingBoxAscent - ink.actualBoundingBoxAscent + parseFloat(css.paddingTop), below: rest + ink.fontBoundingBoxDescent - ink.actualBoundingBoxDescent + parseFloat(css.paddingBottom) };
       });
-      expect(room.above, field).toBeGreaterThanOrEqual(0);
+      // Half a pixel more than it takes: letters are drawn a little differently on each computer.
+      expect(room.above, field).toBeGreaterThanOrEqual(0.5);
       expect(room.below, field).toBeGreaterThanOrEqual(0);
     }
     expect((await page.getByRole("link", { name: "All campaigns" }).boundingBox())!.height).toBeLessThanOrEqual(45);
@@ -34,10 +35,10 @@ for (const style of STYLES) {
 for (const style of STYLES) {
   test(`${style.name} fits the questions and the map`, async ({ page }) => {
     const answers = { place: ["Saltholm, a harbour"], what: ["The light goes out"], who: ["Ingrid"], clues: ["A burnt letter", "Lamp oil on her sleeve", ""] };
-    await page.addInitScript((d) => localStorage.setItem("gme-start", d), JSON.stringify({ method: "mystery", kind: "other", styleId: style.id, answers, rolled: [], mine: {} }));
-    for (const q of ["?kind", "?q=4", "?done"]) {
+    await page.addInitScript((d) => localStorage.setItem("gme-start", d), JSON.stringify({ method: "mystery", kind: "other", styleId: style.id, answers, rolled: [], mine: {}, name: "" }));
+    for (const [q, heading] of [["?kind", "What kind of story is it?"], ["?q=4", "Which three things point there?"], ["?done", "Your story is ready"]] as const) {
       await page.goto(`/new${q}`);
-      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       // Nothing is judged halfway through appearing.
       await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));

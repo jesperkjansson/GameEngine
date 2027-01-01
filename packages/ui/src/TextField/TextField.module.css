@@ -46,11 +46,11 @@ input.input {
   outline-offset: 3px;
 }
 .title .input {
-  padding: 0.05em 0 0.1em;
+  padding: 0.12em 0 0.1em;
   font-family: var(--gme-font-title);
   font-size: 1.7em;
   font-weight: 700;
-  /* Some fonts reach far below the line. */
+  /* Some fonts reach far below the line, and the ring of an Å far above it. */
   line-height: 1.35;
 }
 .bare .input {
