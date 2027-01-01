@@ -1,0 +1,72 @@
+.root {
+  justify-items: start;
+}
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 0.6em;
+  max-width: 100%;
+}
+.box {
+  display: inline-flex;
+  flex: none;
+}
+.input {
+  width: 3.2em;
+  min-height: 2.3em;
+  padding: 0.2em 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--gme-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.box:has(.input:focus-visible) {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 3px;
+}
+.step {
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  min-width: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gme-soft);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.step svg {
+  width: 0.75em;
+  height: 0.75em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.step:hover {
+  color: var(--gme-ink);
+}
+.step:disabled {
+  color: var(--gme-faint);
+  cursor: default;
+}
+.after {
+  min-width: 0;
+  color: var(--gme-soft);
+  overflow-wrap: anywhere;
+}
+@media (pointer: coarse) {
+  .input {
+    min-height: 44px;
+    font-size: max(16px, 1em);
+  }
+  .step {
+    width: 44px;
+  }
+}

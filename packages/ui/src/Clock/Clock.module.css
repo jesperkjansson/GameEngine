@@ -1,0 +1,34 @@
+.clock {
+  width: 4.5em;
+  max-width: 100%;
+}
+.clock svg {
+  display: block;
+  width: 100%;
+}
+.clock:focus-visible {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 3px;
+}
+.part {
+  fill: var(--gme-sheet);
+  stroke: var(--gme-line-colour);
+  stroke-width: max(1px, calc(var(--gme-line) * 0.6));
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.part[data-filled] {
+  fill: var(--gme-mark);
+  stroke: var(--gme-sheet);
+}
+@media (pointer: coarse) {
+  .clock {
+    width: 6em;
+  }
+}
+@media (forced-colors: active) {
+  .part[data-filled] {
+    fill: Highlight;
+  }
+}

@@ -1,0 +1,78 @@
+.boxes {
+  display: flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 24px;
+}
+.boxes:focus-visible {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 3px;
+}
+.box {
+  display: grid;
+  place-items: center;
+  width: max(24px, 1.7em);
+  height: max(24px, 1.9em);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.box::before {
+  content: "";
+  width: 1.15em;
+  height: 1.15em;
+  border: max(1.5px, var(--gme-line)) solid var(--gme-line-colour);
+  border-radius: min(var(--gme-radius), 0.3em);
+  background: var(--gme-sheet);
+}
+.box[data-filled]::before {
+  background: var(--gme-mark);
+  box-shadow: inset 0 0 0 2px var(--gme-sheet);
+}
+.box:hover::before {
+  border-color: var(--gme-ink);
+}
+.long {
+  justify-items: start;
+  width: fit-content;
+  max-width: 100%;
+}
+.rail {
+  position: relative;
+  width: 100%;
+  min-width: 8em;
+  height: 6px;
+  border-bottom: max(1px, var(--gme-line)) solid var(--gme-faint);
+}
+.filled {
+  position: absolute;
+  bottom: calc(max(1px, var(--gme-line)) * -1);
+  height: max(3px, calc(var(--gme-line) * 2));
+  background: var(--gme-mark);
+}
+.mark {
+  position: absolute;
+  bottom: -2px;
+  width: 3px;
+  height: 8px;
+  margin-left: -1px;
+  background: var(--gme-ink);
+}
+@media (pointer: coarse) {
+  .box {
+    width: 44px;
+    height: 44px;
+  }
+  .box::before {
+    width: 1.5em;
+    height: 1.5em;
+  }
+}
+@media (forced-colors: active) {
+  .box[data-filled]::before,
+  .filled,
+  .mark {
+    background: Highlight;
+  }
+}
