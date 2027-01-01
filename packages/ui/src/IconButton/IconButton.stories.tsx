@@ -16,3 +16,4 @@ export const Plain: Story = {
   },
 };
 export const Disabled: Story = { args: { isDisabled: true } };
+export const On: Story = { args: { label: "Bold", pressed: true }, play: async ({ canvas }) => void (await expect(canvas.getByRole("button", { pressed: true })).toBeVisible()) };

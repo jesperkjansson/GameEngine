@@ -1,0 +1,69 @@
+.editor {
+  min-width: 0;
+}
+.tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em;
+  border-bottom: 1px solid var(--gme-faint);
+  background: var(--gme-sheet);
+}
+.text {
+  position: relative;
+}
+.text[data-empty]::before {
+  content: attr(data-empty);
+  position: absolute;
+  inset: 0.8em 0 auto;
+  color: var(--gme-soft);
+  pointer-events: none;
+}
+.text :global(.tiptap) {
+  min-height: 9em;
+  padding: 0.8em 0;
+  outline: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.text:focus-within {
+  box-shadow: 0 var(--gme-line) var(--gme-line-colour);
+}
+.text :global(.tiptap > * + *),
+.text [data-secret] > * + * {
+  margin-top: 0.7em;
+}
+.text h3 {
+  font-family: var(--gme-font-title);
+  font-size: 1.15em;
+}
+.text ul,
+.text ol {
+  margin-bottom: 0;
+  padding-left: 1.4em;
+}
+.text blockquote {
+  margin: 0;
+  padding-left: 0.9em;
+  border-left: calc(var(--gme-line) * 2) solid var(--gme-faint);
+}
+.text [data-secret] {
+  padding: 0.5em 0.8em 0.7em;
+  border: var(--gme-line) dashed var(--gme-secret);
+}
+.text [data-secret]::before {
+  content: attr(data-secret);
+  display: block;
+  margin-bottom: 0.3em;
+  color: var(--gme-secret);
+  font-size: 0.87em;
+  font-weight: 700;
+}
+@media (pointer: coarse) {
+  .text :global(.tiptap) {
+    font-size: max(16px, 1em);
+  }
+}

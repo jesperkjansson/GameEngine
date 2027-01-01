@@ -1,0 +1,41 @@
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1em;
+  align-content: start;
+  padding: 1em 1.2em 3em;
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+}
+.heading {
+  color: var(--gme-soft);
+  font-size: 0.9em;
+  font-weight: 400;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ways {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.7em;
+}
+.way {
+  padding-left: 0.5em;
+  border-left: calc(var(--gme-line) * 2) solid var(--gme-faint);
+}
+.to {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+}

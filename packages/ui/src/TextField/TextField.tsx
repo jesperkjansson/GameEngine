@@ -23,6 +23,7 @@ export type TextFieldProps = {
   /** `title`: large, for what a page is about. `bare`: as plain text until it's written in. */
   look?: "field" | "title" | "bare";
   onKeyDown?: KeyboardEventHandler<HTMLInputElement | HTMLTextAreaElement>;
+  onFocus?: () => void;
   onBlur?: () => void;
   inputRef?: Ref<HTMLInputElement & HTMLTextAreaElement>;
 };

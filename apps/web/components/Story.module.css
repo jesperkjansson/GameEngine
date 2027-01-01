@@ -1,0 +1,44 @@
+.story {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(15em, 19em) minmax(0, 1fr);
+  min-height: 0;
+}
+.story[data-open] {
+  grid-template-columns: minmax(15em, 19em) minmax(0, 1fr) minmax(22em, 30em);
+}
+.outline,
+.scene {
+  overflow: auto;
+}
+.outline {
+  border-right: var(--gme-line) solid var(--gme-line-colour);
+}
+.scene {
+  border-left: var(--gme-line) solid var(--gme-line-colour);
+  background: var(--gme-sheet);
+}
+.board {
+  display: flex;
+  min-width: 0;
+}
+.switch {
+  display: flex;
+  gap: 0.4em;
+  padding: 0.6em 1em 0;
+}
+.tall {
+  display: flex;
+  flex: 1;
+  min-height: 60dvh;
+}
+/* Too narrow for three: the scene takes the board's place while it's open. */
+@media (max-width: 1099px) {
+  .story[data-open] {
+    grid-template-columns: minmax(14em, 17em) minmax(0, 1fr);
+  }
+  .story[data-open] .board {
+    display: none;
+  }
+}

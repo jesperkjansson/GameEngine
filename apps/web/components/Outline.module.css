@@ -1,0 +1,43 @@
+.outline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4em;
+  align-content: start;
+  justify-items: start;
+  padding: 1em;
+}
+.chapter {
+  width: 100%;
+}
+.head {
+  display: flex;
+  align-items: center;
+  font-family: var(--gme-font-title);
+  font-weight: 700;
+}
+.name {
+  flex: 1;
+  min-width: 0;
+}
+.scenes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scene {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.scene > :only-child {
+  flex: 1;
+}
+.scene[data-open] {
+  box-shadow: inset calc(var(--gme-line) * 2) 0 var(--gme-mark);
+}
+.number {
+  min-width: 1.9em;
+  color: var(--gme-soft);
+  font-size: 0.87em;
+  text-align: right;
+}

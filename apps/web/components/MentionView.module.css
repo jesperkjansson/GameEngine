@@ -1,0 +1,5 @@
+.name {
+  border-bottom: var(--gme-line) solid var(--gme-line-colour);
+  font-weight: 700;
+  cursor: pointer;
+}
