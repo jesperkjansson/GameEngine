@@ -6,11 +6,13 @@ A place for game masters to build their stories: scenes, the ways between them, 
 
 ## What you can do
 
+- Begin with a few questions instead of an empty page. Choose one of four well-tried ways to build a story, answer what you like and roll dice for the rest. The answers become scenes, people and places. No AI is used, and your own words are never changed. Or start empty, or [make a method of your own](docs/making-a-method.md).
+- See what would make the story better next, such as a clue nobody can find. Hide it if you'd rather not.
 - Write a campaign as chapters and scenes, in an outline or on a board with lines between the scenes.
 - Name people, places and things with `@` while you write. Each gets a page of its own that shows where it's named.
 - Mark text only you should see. It's left out when you save a version for the players, and so are your short notes on scenes and people, loose ideas and what the arrows say.
 - Find any word with Ctrl+K, and undo anything with Ctrl+Z.
-- Choose a style: blank paper or pixel. Or [make your own](docs/making-a-style.md).
+- Choose one of nine styles, from blank paper to star chart. Or [make your own](docs/making-a-style.md).
 
 Your campaigns are saved in your browser, on your computer, and aren't sent anywhere. To move one, or to keep a copy, save it to a file. If you clear your browser's data, the campaigns go with it.
 
@@ -31,13 +33,14 @@ Then open http://localhost:3000.
 |---|---|
 | `packages/core` | what a campaign is and every change you can make to it. No screen, no browser |
 | `packages/styles` | the styles, as values, and the check that they can be read |
+| `packages/starts` | the ways to begin a story, the ideas for the dice, and how answers become a campaign |
 | `packages/ui` | buttons, fields, cards and the rest, which look as the style says |
 | `apps/web` | the app |
 
 | Command | What it does |
 |---|---|
 | `npm run storybook` | shows every component, in every style |
-| `npm test` | the rules of campaigns and styles |
+| `npm test` | the rules of campaigns, styles and ways to begin |
 | `npm run test:ui` | every component, in a browser |
 | `npm run build && npm run test:e2e` | the whole app, in a browser |
 | `npm run lint` and `npm run typecheck` | the code itself |

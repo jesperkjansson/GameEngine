@@ -1,19 +1,17 @@
 "use client";
 import { useEffect } from "react";
-import dynamic from "next/dynamic";
 import { own } from "@gme/core";
 import { Button } from "@gme/ui";
 import { useAddress } from "@/lib/address";
 import { t } from "@/lib/i18n";
 import { useNarrow } from "@/lib/media";
 import { useCampaign } from "@/lib/store";
+import { Board } from "./LazyBoard";
 import { fetchTextEditor } from "./LazyTextEditor";
 import { Next } from "./Next";
 import { Outline } from "./Outline";
 import { ScenePage } from "./ScenePage";
 import s from "./Story.module.css";
-
-const Board = dynamic(() => import("./Board").then((m) => m.Board), { ssr: false });
 
 export function Story() {
   const { scene, view, go } = useAddress();

@@ -2,7 +2,7 @@
   "id": "space",
   "credits": [
     {"what": "Ideas written for this engine", "author": "The Game Master engine", "source": "https://github.com/jesperkjansson/GameEngine", "licence": "Unlicense", "own": true},
-    {"what": "Ironsworn: Starforged", "author": "Shawn Tomkin", "source": "https://www.ironswornrpg.com", "licence": "CC-BY-4.0", "notice": "This work is based on Ironsworn: Starforged (found at www.ironswornrpg.com), created by Shawn Tomkin, and licensed for our use under the Creative Commons Attribution 4.0 International license.", "changes": "Chosen and shortened, and put together in our own ways."}
+    {"what": "Ironsworn: Starforged", "author": "Shawn Tomkin", "source": "https://www.ironswornrpg.com", "licence": "CC-BY-4.0", "notice": "This work is based on Ironsworn: Starforged, created by Shawn Tomkin, and licensed for our use under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/).", "changes": "Chosen and shortened, and put together in our own ways."}
   ],
   "ideas": {
     "place": ["{town}, {townIs}"],

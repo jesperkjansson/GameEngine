@@ -9,6 +9,8 @@ import { Button, Dialog, Notice, TextField } from "@gme/ui";
 import { dropDraft, keepDraft, readDraft, type Draft } from "@/lib/draft";
 import { list, t, type MessageKey } from "@/lib/i18n";
 import { save } from "@/lib/storage";
+import { fetchTextEditor } from "../LazyTextEditor";
+import { fetchBoard } from "../LazyBoard";
 import { Page } from "../Page";
 import { TextLink } from "../TextLink";
 import { Halfway, Kinds, Methods } from "./Choose";
@@ -50,6 +52,15 @@ export function Start() {
     setDraft(d);
     keepDraft(d);
   }
+  // What the finished story opens in, fetched while the questions are answered: it opens at once, and without a connection.
+  const isAnswering = step === "question";
+  useEffect(() => {
+    if (!isAnswering) return;
+    router.prefetch("/c");
+    fetchTextEditor();
+    fetchBoard();
+  }, [isAnswering, router]);
+
   const change = (edit: (d: Draft) => Draft) => latest.current && keep(edit(latest.current));
   function go(to: string) {
     history.pushState({ start: depth() + 1 }, "", `/new${to}`);

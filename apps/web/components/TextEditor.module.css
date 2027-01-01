@@ -1,5 +1,9 @@
 .editor {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  /* As much as is kept for it while it loads, in LazyTextEditor. With the tools on one row or two. */
+  min-height: 15em;
 }
 .tools {
   position: sticky;
@@ -14,6 +18,9 @@
 }
 .text {
   position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
 }
 .text[data-empty]::before {
   content: attr(data-empty);
@@ -23,7 +30,8 @@
   pointer-events: none;
 }
 .text :global(.tiptap) {
-  min-height: 9em;
+  flex: 1;
+  min-height: 6em;
   padding: 0.8em 0;
   outline: 0;
   overflow-wrap: anywhere;

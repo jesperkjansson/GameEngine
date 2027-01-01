@@ -229,6 +229,8 @@
   "search.scene": "Scene",
   "search.idea": "Loose idea",
   "credits.own": "The engine itself is free for anyone to use, change and pass on, with no conditions (the Unlicense).",
+  "credits.ideas": "The die's ideas",
+  "credits.ideasAbout": "Ideas for fantasy and space are made from free material by the people below, who have nothing to do with this engine. The rest are written for it.",
   "credits.style": "In the style {name}",
   "credits.by": "by {author}, {licence}",
   "credits.code": "Built with",
