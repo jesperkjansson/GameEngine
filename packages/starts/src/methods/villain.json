@@ -56,11 +56,11 @@
     }
   ],
   "things": [
-    { "key": "who", "type": "person", "from": "who", "secret": "want", "title": "The villain", "col": 2, "row": 0, "asks": ["What do people like about them?"] },
+    { "key": "who", "type": "person", "from": "who", "secret": "want", "title": "Someone people know", "col": 2, "row": 0, "asks": ["What do people like about them?"] },
     { "key": "sign", "type": "scene", "from": "sign", "title": "The first sign", "col": 0, "row": 1, "holds": ["helpers"], "leads": ["second"], "asks": ["How does this touch someone the heroes care about?"] },
-    { "key": "helpers", "type": "group", "from": "helpers", "title": "The helpers", "col": 0, "row": 3, "asks": ["Why do they help, and what would make them stop?"] },
+    { "key": "helpers", "type": "group", "from": "helpers", "title": "A group in town", "col": 0, "row": 3, "asks": ["Why do they help, and what would make them stop?"] },
     { "key": "second", "type": "scene", "from": "next.0", "title": "It goes further", "col": 1, "row": 2, "holds": ["stopper"], "leads": ["third"], "asks": ["What changes in the world, whether the heroes act or not?"] },
-    { "key": "stopper", "type": "person", "from": "stopper", "title": "The one who doesn't dare", "col": 1, "row": 4, "asks": ["What would give them courage?"] },
+    { "key": "stopper", "type": "person", "from": "stopper", "title": "Someone close by", "col": 1, "row": 4, "asks": ["What would give them courage?"] },
     { "key": "third", "type": "scene", "from": "next.1", "title": "Almost too late", "col": 2, "row": 2, "holds": ["who"], "leads": ["last"], "asks": ["What does the villain offer the heroes?"] },
     { "key": "last", "type": "scene", "secret": "win", "title": "The last step", "col": 3, "row": 1, "asks": ["What can still be done to stop it?"] }
   ]

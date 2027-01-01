@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { addEntity, hush, linkName, nextSteps, type Campaign, type Kind, type Step } from "@gme/core";
 import { Button, IconButton } from "@gme/ui";
@@ -18,18 +18,26 @@ export function Next() {
   const campaign = useCampaign((c) => c.campaign)!;
   const change = useCampaign((c) => c.change);
   const { go } = useAddress();
-  const [{ of, steps }, setFound] = useState<{ of: Campaign; steps: Step[] }>(() => ({ of: campaign, steps: nextSteps(campaign) }));
-  const look = (c: Campaign) => setFound({ of: c, steps: nextSteps(c) });
+  /** `at`: where something was pressed that is gone now, so focus can go to what took its place. */
+  const [found, setFound] = useState<{ of: Campaign; steps: Step[]; at?: number | undefined }>(() => ({ of: campaign, steps: nextSteps(campaign) }));
+  const { of, steps } = found;
+  const look = (c: Campaign, at?: number) => setFound({ of: c, steps: nextSteps(c), at });
   useEffect(() => {
     if (campaign === of) return;
     const timer = setTimeout(() => look(campaign), QUIET);
     return () => clearTimeout(timer);
   }, [campaign, of]);
 
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    const rows = list.current?.children;
+    if (found.at !== undefined && rows?.length) rows[Math.min(found.at, rows.length - 1)]!.querySelector("button")!.focus();
+  }, [found]);
+
   /** What is pressed here shows here at once. */
-  function act(fn: (c: Campaign) => Campaign) {
+  function act(fn: (c: Campaign) => Campaign, at?: number) {
     change(fn);
-    look(useCampaign.getState().campaign!);
+    look(useCampaign.getState().campaign!, at);
   }
   const add = (kind: Kind) => act((c) => {
     const added = addEntity(c, kind, "");
@@ -45,7 +53,7 @@ export function Next() {
       case "name":
         return {
           text: t("next.name", { name: step.name, n: step.times }),
-          actions: [[t("next.place"), () => act((c) => linkName(c, "place", step.name).campaign)], [t("next.person"), () => act((c) => linkName(c, "person", step.name).campaign)]],
+          actions: [[t("next.place"), () => act((c) => linkName(c, "place", step.name).campaign, 0)], [t("next.person"), () => act((c) => linkName(c, "person", step.name).campaign, 0)]],
           no: t("next.no"),
         };
       case "wants":
@@ -71,9 +79,9 @@ export function Next() {
     <section aria-label={t("next")} className={s.next}>
       <details open>
         <summary className={s.title}>{t("next")}</summary>
-        <ul className={s.steps}>
-          {all.map(({ id, text, actions, no }) => {
-            const dismiss = () => act((c) => hush(c, id));
+        <ul ref={list} className={s.steps}>
+          {all.map(({ id, text, actions, no }, i) => {
+            const dismiss = () => act((c) => hush(c, id), i);
             return (
               <li key={id} className={s.step}>
                 <p>{text}</p>

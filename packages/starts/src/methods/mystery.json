@@ -59,14 +59,14 @@
   "things": [
     { "key": "place", "type": "place", "from": "place", "title": "The place", "col": 0, "row": 0, "asks": ["What do you see, hear and smell when you arrive?"] },
     { "key": "first", "type": "scene", "from": "what", "title": "What people notice", "col": 0, "row": 2, "holds": ["place", "who"], "leads": ["one", "two", "three"], "asks": ["How do the heroes hear about it, and why does it matter to them?"] },
-    { "key": "who", "type": "person", "from": "who", "title": "The one who hides it", "col": 0, "row": 4, "asks": ["What would make them tell the truth?"] },
+    { "key": "who", "type": "person", "from": "who", "title": "Someone who lives here", "col": 0, "row": 4, "asks": ["What would make them tell the truth?"] },
     { "key": "one", "type": "scene", "from": "where.0", "title": "The first place to look", "col": 1, "row": 0, "holds": ["clueA", "clueB"], "leads": ["end"], "asks": ["What stands between the heroes and the clues here?"] },
     { "key": "two", "type": "scene", "from": "where.1", "title": "The second place to look", "col": 1, "row": 2, "holds": ["clueB", "clueC"], "leads": ["end"], "asks": ["Who is here, and what do they want?"] },
     { "key": "three", "type": "scene", "from": "where.2", "title": "The third place to look", "col": 1, "row": 4, "holds": ["clueC", "clueA", "suspect"], "leads": ["end"], "asks": ["What goes wrong while they are looking?"] },
     { "key": "clueA", "type": "clue", "from": "clues.0", "title": "The first clue", "col": 2, "row": 0.2, "asks": ["What does it tell someone who looks closely?"] },
     { "key": "clueB", "type": "clue", "from": "clues.1", "title": "The second clue", "col": 2, "row": 1.4, "asks": ["What does it tell someone who looks closely?"] },
     { "key": "clueC", "type": "clue", "from": "clues.2", "title": "The third clue", "col": 2, "row": 2.6, "asks": ["What does it tell someone who looks closely?"] },
-    { "key": "suspect", "type": "person", "from": "suspect", "title": "The one who gets the blame", "col": 2, "row": 4, "asks": ["Why don't they just say where they were?"] },
+    { "key": "suspect", "type": "person", "from": "suspect", "title": "Someone others talk about", "col": 2, "row": 4, "asks": ["Why don't they just say where they were?"] },
     { "key": "end", "type": "scene", "title": "The truth comes out", "col": 3, "row": 2, "secretly": ["who"], "secret": "truth", "asks": ["What does the one who hid it do when it comes out?"] }
   ]
 }

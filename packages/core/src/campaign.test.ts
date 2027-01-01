@@ -108,8 +108,9 @@ describe("prompts and what was dismissed", () => {
   it("come back as they were", () => expect(read(asking(["Who lies here?"]))).toEqual(asking(["Who lies here?"])));
   it("needn't be there, as in older campaigns", () => expect(read(c).scenes[id]).not.toHaveProperty("asks"));
   it("are kept to a size that can be read", () => {
-    const asks = read(asking(["a".repeat(5000), ...Array.from({ length: 50 }, () => "b")])).scenes[id]!.asks!;
+    const asks = read(asking(["a".repeat(5000), ...Array.from({ length: 50 }, (_, i) => `b${i}`)])).scenes[id]!.asks!;
     expect(asks).toHaveLength(20);
     expect(asks[0]).toHaveLength(300);
+    expect(read(asking(["a", "b", "a", `${"c".repeat(300)}1`, `${"c".repeat(300)}2`])).scenes[id]!.asks).toHaveLength(3);
   });
 });

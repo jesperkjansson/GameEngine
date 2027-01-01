@@ -1,6 +1,6 @@
 import * as z from "zod/mini";
 import type { Credit } from "@gme/styles";
-import { SLOTS, type Method, type Slot } from "./method";
+import { SLOTS, examplesOf, type Method, type Slot } from "./method";
 import type { Answers } from "./story";
 
 /** Ideas for one kind of story: lists of words, and the patterns that put them together. */
@@ -67,12 +67,12 @@ const article = (next: string) => (/^(hon|hour|heir)|^(?!one|uni[^nm]|us[eu]|eu)
 export type Roll = { text: string; from?: string };
 const firstWord = (s: string) => s.split(/[\s,]/, 1)[0];
 
-/** An idea that isn't one of `not`, as long as there is another. */
+/** An idea that isn't one of `not`, as long as there is another. If not, it still isn't the last of them: the one that is there now. */
 export function roll(slot: Slot, table: Table | null, examples: readonly string[], not: readonly string[] = [], random: Random = dice): Roll {
   const seen = (s: string) => not.includes(s) || (slot === "person" && not.some((n) => firstWord(n) === firstWord(s)));
   if (!table) {
     const fresh = examples.filter((e) => !not.includes(e));
-    return { text: pick(fresh.length ? fresh : examples, random) };
+    return { text: pick(fresh.length ? fresh : examples.filter((e) => e !== not.at(-1)), random) };
   }
   let made: Roll = { text: "" };
   for (let i = 0; i < 20 && (!made.text || seen(made.text)); i++) {
@@ -96,7 +96,7 @@ export const slotOf = (q: Method["questions"][number], field: number): Slot => (
 export function rollAll(m: Method, table: Table | null, random: Random = dice): { answers: Answers; from: string[] } {
   const given: string[] = [], from = new Set<string>();
   const answers = Object.fromEntries(m.questions.map((q) => [q.id, (q.fields ?? [""]).map((_, i) => {
-    const r = roll(slotOf(q, i), table, q.examples, given, random);
+    const r = roll(slotOf(q, i), table, examplesOf(q, i), given, random);
     given.push(r.text);
     if (r.from) from.add(r.from);
     return r.text;

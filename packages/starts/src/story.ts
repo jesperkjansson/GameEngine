@@ -29,7 +29,7 @@ function answer(m: Method, a: Answers, from: string | undefined): string {
 }
 
 type Said = { title: string; note: string; text: string[] };
-/** What something is called, and what there is to write about it. */
+/** What something is called, and what there is to write about it. Notes are for the game master, and so is the text of all but scenes. */
 function said(m: Method, a: Answers, t: Thing): Said {
   const whole = answer(m, a, t.from);
   const more = (t.adds ?? []).map((from) => answer(m, a, from)).filter(Boolean);
@@ -55,17 +55,20 @@ export function lead(m: Method, question: number, a: Answers): string {
   return missing ? line.without : text;
 }
 
-export type Spot = { key: string; type: "scene" | Kind; label: string; col: number; row: number; state: "drawn" | "open" | "waiting"; question?: number; field?: number };
+export type Spot = { key: string; type: "scene" | Kind; label: string; col: number; row: number; state: "drawn" | "open" | "waiting"; /** The questions it's made of, the first first. */ sources: { question: number; field: number }[] };
 export type Sketch = { things: Spot[]; paths: { from: string; to: string; type: "way" | "with"; drawn: boolean }[] };
+
+/** Every answer that becomes a part of this. */
+const parts = (t: Thing): string[] => [t.from, t.secret, ...(t.adds ?? [])].filter((from) => from !== undefined);
 
 /** The story as it is so far. `now` is the question being asked; without it the story is finished. */
 export function sketch(m: Method, a: Answers, now?: number): Sketch {
   const things = m.things.map((t): Spot => {
-    const from = t.from ?? t.secret ?? t.adds?.[0];
-    const s = from === undefined ? null : source(m, from);
+    const from = parts(t), sources = from.map((f) => source(m, f)!);
     const done = now === undefined;
-    const state = (s ? answer(m, a, from) !== "" : done) || (done && t.type === "scene") ? "drawn" : s && !done && (s.question === now || (t.type === "scene" && s.question < now)) ? "open" : "waiting";
-    return { key: t.key, type: t.type, label: said(m, a, t).title, col: t.col, row: t.row, state, ...s };
+    const isDrawn = from.some((f) => answer(m, a, f)) || (done && (t.type === "scene" || !from.length));
+    const isOpen = !done && sources.some((s) => s.question === now || (t.type === "scene" && s.question < now));
+    return { key: t.key, type: t.type, label: said(m, a, t).title, col: t.col, row: t.row, state: isDrawn ? "drawn" : isOpen ? "open" : "waiting", sources };
   });
   const state = new Map(things.map((t) => [t.key, t.state]));
   const paths = m.things.flatMap((t) => [
@@ -81,19 +84,22 @@ const paragraphs = (text: string): Node[] => text.split("\n").map((line) => line
 export function build(m: Method, a: Answers, name: string, styleId: string): Campaign {
   const ids = new Map<string, Id>(m.things.map((t) => [t.key, newId()]));
   const made = new Map<string, Entity>();
-  const skipped = new Map<string, string>();
-  const questionOf = (from: string) => m.questions[source(m, from)!.question]!.ask;
+  const skipped = new Map<string, string[]>();
+  /** What was asked about this and not answered. */
+  const unanswered = (t: Thing) => parts(t).filter((from) => !answer(m, a, from)).map((from) => m.questions[source(m, from)!.question]!.ask);
 
   for (const t of m.things) {
     if (t.type === "scene") continue;
-    if (t.from !== undefined && !answer(m, a, t.from)) {
-      skipped.set(t.key, questionOf(t.from));
+    const open = unanswered(t);
+    if (open.length && open.length === parts(t).length) {
+      skipped.set(t.key, open);
       continue;
     }
     const { title, note, text } = said(m, a, t);
-    const secret = paragraphs(answer(m, a, t.secret));
-    const content = [...text.flatMap(paragraphs), ...(secret.length ? [{ type: "secret", content: secret }] : [])];
-    made.set(t.key, { id: ids.get(t.key)!, kind: t.type, name: title, note, body: content.length ? { type: "doc", content } : emptyDoc(), ...(t.asks && { asks: t.asks }) });
+    // Too long for a note, it's still only for the game master: who hides what is often in the same sentence.
+    const secret = [...text, answer(m, a, t.secret)].flatMap(paragraphs);
+    const asks = [...new Set([...open, ...(t.asks ?? [])])];
+    made.set(t.key, { id: ids.get(t.key)!, kind: t.type, name: title, note, body: secret.length ? { type: "doc", content: [{ type: "secret", content: secret }] } : emptyDoc(), ...(asks.length && { asks }) });
   }
 
   /** "Ingrid, Saltholm", each a link. */
@@ -107,9 +113,8 @@ export function build(m: Method, a: Answers, name: string, styleId: string): Cam
     const { title, text } = said(m, a, t);
     const secret = [...paragraphs(answer(m, a, t.secret)), ...named(t.secretly)];
     const content = [...text.flatMap(paragraphs), ...named(t.holds), ...(secret.length ? [{ type: "secret", content: secret }] : [])];
-    const own = [t.from, ...(t.adds ?? []), t.secret].filter((from) => from !== undefined && !answer(m, a, from)).map((from) => questionOf(from!));
     const others = [...(t.holds ?? []), ...(t.secretly ?? [])].flatMap((k) => (skipped.has(k) && !asked.has(k) && asked.add(k) ? skipped.get(k)! : []));
-    const asks = [...new Set([...own, ...others, ...(t.asks ?? [])])];
+    const asks = [...new Set([...unanswered(t), ...others, ...(t.asks ?? [])])];
     return {
       id: ids.get(t.key)!, title, summary: "", body: content.length ? { type: "doc", content } : emptyDoc(),
       at: { x: t.col * SPACE.x, y: (t.row * SPACE.y) / 2 }, ...(asks.length && { asks }),

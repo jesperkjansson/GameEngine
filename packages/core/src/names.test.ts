@@ -51,6 +51,12 @@ describe("linkName", () => {
     expect(bodies(campaign).map(mentionsIn)).toEqual([[id], [id]]);
     expect(plain(bodies(campaign)[1]!, campaign.entities)).toBe("Saltholmers of Saltholm's harbour.");
   });
+  it("leaves longer names alone", () => {
+    const { campaign, id } = linkName(story("To York. She left New York. New York is far from York. In York's streets, Near York."), "place", "York");
+    const words = bodies(campaign)[0]!.content[0]!.content!.map((n) => (n.type === "mention" ? "@" : n.text)).join("");
+    expect(mentionsIn(bodies(campaign)[0]!)).toEqual([id]);
+    expect(words).toBe("To @. She left New York. New York is far from @. In @'s streets, Near York.");
+  });
   it("links inside secrets and lists, and keeps how it was written", () => {
     const bold: Node = { type: "paragraph", content: [{ type: "text", text: "see Skarv now", marks: [{ type: "bold" }] }] };
     const { campaign, id } = linkName(story([{ type: "secret", content: [bold] }]), "place", "Skarv");

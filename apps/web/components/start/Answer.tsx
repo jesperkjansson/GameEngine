@@ -19,12 +19,14 @@ type Props = Fields & { id: string; field: number; /** What it's called, when th
 export function Answer({ id, field, name, ask, autoFocus, onEnter, draft, source, onChange, onRoll, onBringBack }: Props) {
   const [rolls, setRolls] = useState(0);
   const key = `${id}.${field}`, text = draft.answers[id]?.[field] ?? "";
-  const isRolled = !!text && draft.rolled.includes(text);
+  const from = draft.rolled.includes(text) ? source[key] : undefined;
+  const hasMine = draft.mine[key]?.some((mine) => mine !== text);
   function onKeyDown(e: KeyboardEvent) {
     // A new line with Shift, as in most places that send on Enter. Some languages use Enter while a word is being written.
     if (e.key !== "Enter" || e.shiftKey || e.nativeEvent.isComposing) return;
     e.preventDefault();
-    onEnter();
+    // Held down, it would run past the questions that follow.
+    if (!e.repeat) onEnter();
   }
   return (
     <div className={s.answer}>
@@ -35,10 +37,10 @@ export function Answer({ id, field, name, ask, autoFocus, onEnter, draft, source
           <IconButton label={name ? t("start.rollFor", { name }) : t("start.roll")} icon={<Dices />} onPress={() => { setRolls(rolls + 1); onRoll(id, field); }} />
         </div>
       </div>
-      {isRolled && (source[key] || draft.mine[key]) && (
+      {(from || hasMine) && (
         <div className={s.under}>
-          {source[key] && <small className={s.source}>{t("start.from", { source: source[key] })}</small>}
-          {draft.mine[key] && <Button kind="quiet" onPress={() => onBringBack(id, field)}><Undo2 aria-hidden />{t("start.bringBack")}</Button>}
+          {from && <small className={s.source}>{t("start.from", { source: from })}</small>}
+          {hasMine && <Button kind="quiet" onPress={() => onBringBack(id, field)}><Undo2 aria-hidden />{t("start.bringBack")}</Button>}
         </div>
       )}
     </div>

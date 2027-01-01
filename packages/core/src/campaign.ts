@@ -157,7 +157,7 @@ function mend(c: Campaign): Campaign {
   if (chapters.length === 0) chapters.push({ id: newId(), title: "", sceneIds: [] });
   chapters[0]!.sceneIds.push(...Object.keys(c.scenes).filter((s) => !placed.has(s)));
   const keyed = <T extends { id: Id; body: Doc } & Asks>(all: Record<Id, T>, and = (x: T) => x) =>
-    Object.fromEntries(Object.entries(all).map(([key, value]) => [key, and({ ...value, id: key, body: written(value.body), ...(value.asks && { asks: value.asks.slice(0, 20).map((ask) => ask.slice(0, 300)) }) })]));
+    Object.fromEntries(Object.entries(all).map(([key, value]) => [key, and({ ...value, id: key, body: written(value.body), ...(value.asks && { asks: [...new Set(value.asks.slice(0, 20).map((ask) => ask.slice(0, 300)))] }) })]));
   return {
     ...c,
     updatedAt: c.updatedAt >= 0 && c.updatedAt <= LATEST ? c.updatedAt : Date.now(),

@@ -44,7 +44,7 @@
       "ask": "What is at the end, and what do they win?",
       "lead": { "text": "This is what the whole evening has led to.", "without": "This is what the whole evening has led to." },
       "fields": ["At the end", "What they win"],
-      "examples": ["The one behind it all, and no way out", "A choice between two friends", "A promise from someone powerful", "The truth about the old days"],
+      "examples": [["The one behind it all, and no way out", "A choice between two friends", "What was under the floor all along"], ["A promise from someone powerful", "The truth about the old days", "A place to call their own"]],
       "ideas": ["finale", "reward"]
     }
   ],

@@ -56,7 +56,7 @@ Press **New campaign** and it's there.
 | `ask` | the question. Short, and about the story, never about the engine |
 | `lead` | a line above the question that carries the story on. `{goal}` is the name of the thing with that key, from an earlier answer. `without` is for when that was skipped, or is too long for a sentence. Names are the only thing that may be put into your sentences |
 | `fields` | two or three names, for a question with several answers |
-| `examples` | three to eight, of the kind you hope for. The first three are shown, and the die uses them all when no kind of story is chosen |
+| `examples` | three to eight, of the kind you hope for. The first ones are shown, and the die uses them all when no kind of story is chosen. With `fields` that ask for different things, a list for each field: `[["…"], ["…"]]` |
 | `ideas` | what the die gives: `place`, `trouble`, `person`, `group`, `goal`, `obstacle`, `setback`, `secret`, `clue`, `find` (a place to look), `step` (something that happens next), `doom` (the worst end), `finale`, `reward`, `turn`, `price`, `choice` or `after`. With `fields`, one for all or a list with one for each |
 
 Six to eight questions is about right. Every one can be skipped, so the story has to hold without any of them.
@@ -70,7 +70,7 @@ What the answers become, in the order they're drawn. The first scene here is whe
 | `key` | a short name of its own |
 | `type` | `scene`, `person`, `place`, `item`, `group`, `clue` or `handout` |
 | `from` | the question whose answer it is. `clues.1` is the second field of `clues`; counting starts at 0 |
-| `title` | what it's called when the answer is skipped, or is too long for a title |
+| `title` | what it's called when the answer is skipped, or is too long for a title. Players can see it, so don't say who the villain is |
 | `as` | `"text"` when the answer should always be text under your own title |
 | `adds` | more questions whose answers become text here |
 | `secret` | a question whose answer only the game master may see |
@@ -79,6 +79,8 @@ What the answers become, in the order they're drawn. The first scene here is whe
 | `holds`, `secretly` | who and what is named in a scene, openly or in its secret part |
 | `leads` | the scenes this one leads to |
 | `asks` | what is still to decide. Shown beside the text until something is written there |
+
+For scenes the text is open, unless it comes from `secret`. For everyone and everything else only the name is: what comes after the first comma is a note, and longer text a secret.
 
 A skipped scene is still made, with your title, as the way goes through it. A skipped person, place or clue isn't, and its question is asked again beside the scene that would have named it.
 

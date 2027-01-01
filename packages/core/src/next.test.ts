@@ -39,6 +39,9 @@ describe("What's next", () => {
     const { c, ids } = make(["a", ""], { oil: "clue" });
     expect(nextSteps(c)).toEqual([{ id: `unfound:${ids["oil"]}`, type: "unfound", entity: ids["oil"] }]);
     expect(types(make(["the @oil", ""], { oil: "clue" }).c)).toEqual([]);
+    // Written without a link, it can be found just as well.
+    expect(types(make(["There is Oil on the floor", ""], { oil: "clue" }).c)).toEqual([]);
+    expect(types(make(["The water boils", ""], { oil: "clue" }).c)).toEqual(["unfound"]);
   });
 
   it("finds a scene nothing leads to, once the story has arrows", () => {

@@ -86,7 +86,7 @@ describe("a story from answers", () => {
   it("keeps someone whose name is a whole story", () => {
     const long = "someone who has lived on the island for so long that no one remembers their name any more";
     const made = Object.values(build(mystery, { who: [long] }, "", "paper").entities)[0]!;
-    expect(made.name).toBe("The one who hides it");
+    expect(made.name).toBe("Someone who lives here");
     expect(plain(made.body)).toBe(long);
   });
   it("holds together when everything is skipped, and asks instead", () => {
@@ -119,17 +119,17 @@ describe("the map", () => {
   });
   it("draws what is answered and opens what is asked", () => {
     const now = see({ place: full["place"]!, what: full["what"]! }, 2);
-    expect(now).toMatchObject({ place: ["drawn", "Saltholm"], first: ["drawn", "The light goes out"], who: ["open", "The one who hides it"], one: ["waiting", "The first place to look"] });
+    expect(now).toMatchObject({ place: ["drawn", "Saltholm"], first: ["drawn", "The light goes out"], who: ["open", "Someone who lives here"], one: ["waiting", "The first place to look"] });
     expect(sketch(mystery, full, 2).paths.find((p) => p.from === "first" && p.to === "place")).toMatchObject({ drawn: true, type: "with" });
   });
   it("leaves a skipped scene open, as the way goes through it, and a skipped person out", () => {
-    expect(see({ place: full["place"]! }, 3)).toMatchObject({ first: ["open", "What people notice"], who: ["waiting", "The one who hides it"] });
+    expect(see({ place: full["place"]! }, 3)).toMatchObject({ first: ["open", "What people notice"], who: ["waiting", "Someone who lives here"] });
   });
   it("is whole at the end, and knows which question each thing came from", () => {
     const { things, paths } = sketch(mystery, { ...full, suspect: [] });
     expect(things.filter((t) => t.state === "drawn").map((t) => t.key)).toEqual(mystery.things.map((t) => t.key).filter((k) => k !== "suspect"));
     expect(paths.filter((p) => p.type === "way").every((p) => p.drawn)).toBe(true);
-    expect(things.find((t) => t.key === "clueB")).toMatchObject({ question: 4, field: 1 });
+    expect(things.find((t) => t.key === "clueB")).toMatchObject({ sources: [{ question: 4, field: 1 }] });
   });
   it("never says the secret", () => expect(JSON.stringify(sketch(mystery, full))).not.toContain("She put it out"));
 });

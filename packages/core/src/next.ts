@@ -1,5 +1,5 @@
-import type { Campaign, Id, Kind } from "./campaign";
-import { namesIn } from "./names";
+import type { Campaign, Entity, Id, Kind } from "./campaign";
+import { namesIn, written } from "./names";
 import { mentionsIn, plain } from "./text";
 
 /** Something that would make the story better. Found by plain rules, and always true when it is said. */
@@ -26,6 +26,9 @@ export function nextSteps(c: Campaign): Step[] {
   const reached = new Set(c.links.map((l) => l.to));
   const begun = scenes.filter((s) => plain(s.body)).length >= 2;
 
+  /** Found in a scene, with a link or without. */
+  const isFound = (e: Entity) => named.has(e.id) || (e.name.trim() !== "" && scenes.some((s) => plain(s.body).search(written(e.name.trim(), "iu")) >= 0));
+
   const ways: (() => Step | undefined)[] = [
     () => namesIn(c).map(({ name, times }): Step => ({ id: `name:${name.toLocaleLowerCase("en")}`, type: "name", name, times })).find((s) => !quiet.has(s.id)),
     () =>
@@ -33,7 +36,7 @@ export function nextSteps(c: Campaign): Step[] {
         .filter((e) => e.kind === "person" && (named.get(e.id) ?? 0) >= 2 && !e.note && !e.asks && !plain(e.body))
         .map((e): Step => ({ id: `wants:${e.id}`, type: "wants", entity: e.id, scenes: named.get(e.id)! }))
         .find((s) => !quiet.has(s.id)),
-    () => entities.filter((e) => e.kind === "clue" && !named.has(e.id)).map((e): Step => ({ id: `unfound:${e.id}`, type: "unfound", entity: e.id })).find((s) => !quiet.has(s.id)),
+    () => entities.filter((e) => e.kind === "clue" && !quiet.has(`unfound:${e.id}`) && !isFound(e)).map((e): Step => ({ id: `unfound:${e.id}`, type: "unfound", entity: e.id })).find((s) => !quiet.has(s.id)),
     () => (c.links.length ? scenes.slice(1) : []).filter((s) => !reached.has(s.id)).map((s): Step => ({ id: `unreached:${s.id}`, type: "unreached", scene: s.id })).find((s) => !quiet.has(s.id)),
     () => (begun && !asksWho() && !has("person") && !quiet.has("nobody") ? { id: "nobody", type: "nobody" } : undefined),
     () => (begun && !asksWho() && !has("place") && !quiet.has("nowhere") ? { id: "nowhere", type: "nowhere" } : undefined),

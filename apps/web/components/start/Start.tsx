@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { newCampaign, type Campaign } from "@gme/core";
-import { KINDS_OF_STORY, METHODS, build, loadTable, roll, rollAll, sketch, slotOf, type Method } from "@gme/starts";
+import { KINDS_OF_STORY, METHODS, build, examplesOf, loadTable, roll, rollAll, sketch, slotOf, type Method } from "@gme/starts";
 import { styleById } from "@gme/styles";
 import { Button, Dialog, Notice, TextField } from "@gme/ui";
-import { dropDraft, keepDraft, readDraft, type Draft } from "@/lib/draft";
+import { dropDraft, isOwn, keepDraft, readDraft, type Draft } from "@/lib/draft";
 import { list, t, type MessageKey } from "@/lib/i18n";
 import { save } from "@/lib/storage";
 import { fetchTextEditor } from "../LazyTextEditor";
@@ -21,6 +21,8 @@ import s from "./Start.module.css";
 const isBlank = (texts: string[] | undefined) => !texts?.some((text) => text.trim());
 /** How many steps of this have been added to the browser's history. */
 const depth = () => Number((history.state as { start?: number } | null)?.start ?? 0);
+/** More of someone's own words than this aren't kept under the die. */
+const MINE = 10;
 const ideas = (kind: string) => loadTable(kind).catch(() => null);
 
 /** From nothing to a story: a method, a kind of story, and the questions. Each step is an address, so Back works. */
@@ -71,8 +73,12 @@ export function Start() {
     const steps = depth();
     setLeaving(true);
     if (!steps) return router.replace(to);
-    addEventListener("popstate", () => router.replace(to), { once: true });
+    let gone = false;
+    const on = () => { if (!gone) { gone = true; router.replace(to); } };
+    addEventListener("popstate", on, { once: true });
     history.go(-steps);
+    // A browser remembers only so many steps, and doesn't move at all if there aren't enough.
+    setTimeout(on, 1000);
   }
   async function open(c: Campaign, scene = "", then?: () => void) {
     if (busy.current) return;
@@ -85,47 +91,52 @@ export function Start() {
     busy.current = false;
     setName(null);
     setProblem("save.cannotStore");
+    scrollTo(0, 0);
   }
   const startEmpty = () => open({ ...newCampaign(name?.trim() || t("campaign.untitled")), styleId: style.id });
 
-  function openStory(called: string) {
-    const c = build(method!, draft!.answers, called.trim() || t("campaign.untitled"), style.id);
+  function openStory() {
+    const c = build(method!, draft!.answers, draft!.name.trim() || t("campaign.untitled"), style.id);
     void open(c, c.chapters[0]!.sceneIds[0], dropDraft);
   }
 
   function choose(m: Method) {
-    keep({ method: m.id, kind: "", styleId: "paper", answers: {}, rolled: [], mine: {} });
+    keep({ method: m.id, kind: "", styleId: "paper", answers: {}, rolled: [], mine: {}, name: "" });
     go("?kind");
   }
+  /** What was written by hand here, with what stands there now if that was too. */
+  const own = (d: Draft, key: string, now: string) => (isOwn(d, now) ? [...(d.mine[key] ?? []).filter((text) => text !== now), now].slice(-MINE) : (d.mine[key] ?? []));
   const answer = (id: string, field: number, text: string) => change((d) => put(d, method!, id, field, text));
   async function rollFor(id: string, field: number) {
     const q = method!.questions.find((x) => x.id === id)!;
     const table = await ideas(draft!.kind);
     change((d) => {
       const now = d.answers[id]?.[field] ?? "", key = `${id}.${field}`;
-      const { text, from } = roll(slotOf(q, field), table, q.examples, [...Object.values(d.answers).flat(), ...d.rolled.slice(-8)]);
+      const { text, from } = roll(slotOf(q, field), table, examplesOf(q, field), [...Object.values(d.answers).flat(), ...d.rolled.slice(-8), now]);
       setSource((all) => ({ ...all, [key]: from }));
-      const mine = now.trim() && !d.rolled.includes(now) ? { ...d.mine, [key]: now } : d.mine;
-      return { ...put(d, method!, id, field, text), rolled: [...d.rolled, text].slice(-200), mine };
+      return { ...put(d, method!, id, field, text), rolled: [...d.rolled, text].slice(-200), mine: { ...d.mine, [key]: own(d, key, now) } };
     });
   }
   function bringBack(id: string, field: number) {
-    const { [`${id}.${field}`]: mine, ...rest } = draft!.mine;
-    change((d) => ({ ...put(d, method!, id, field, mine ?? ""), mine: rest }));
+    const key = `${id}.${field}`;
+    change((d) => {
+      const now = d.answers[id]?.[field] ?? "", all = (d.mine[key] ?? []).filter((text) => text !== now), back = all.at(-1);
+      // What stands there goes to the bottom, so that pressing again goes through them all.
+      return back === undefined ? d : { ...put(d, method!, id, field, back), mine: { ...d.mine, [key]: [...(isOwn(d, now) ? [now] : []), ...all.slice(0, -1)] } };
+    });
   }
   async function surprise() {
     const { answers } = rollAll(method!, await ideas(draft!.kind));
     change((d) => {
       // What was written by hand stays.
-      const own = (id: string, i: number) => { const text = d.answers[id]?.[i] ?? ""; return text.trim() && !d.rolled.includes(text) ? text : ""; };
-      const all = Object.fromEntries(Object.entries(answers).map(([id, texts]) => [id, texts.map((text, i) => own(id, i) || text)]));
+      const all = Object.fromEntries(Object.entries(answers).map(([id, texts]) => [id, texts.map((text, i) => { const now = d.answers[id]?.[i] ?? ""; return isOwn(d, now) ? now : text; })]));
       return { ...d, answers: all, rolled: [...d.rolled, ...Object.values(answers).flat()].slice(-200) };
     });
     setPlaying(true);
     go("?done");
   }
   function next() {
-    const added = sketch(method!, draft!.answers, asked).things.filter((x) => x.question === asked && x.state === "drawn");
+    const added = sketch(method!, draft!.answers, asked).things.filter((x) => x.sources.some((from) => from.question === asked) && x.state === "drawn");
     setSaid(added.length ? t("start.added", { what: list(added.map((x) => `${x.label}, ${t(`start.a.${x.type}`)}`)) }) : "");
     setPlaying(false);
     go(asked + 1 < method!.questions.length ? `?q=${asked + 1}` : "?done");
@@ -133,7 +144,10 @@ export function Start() {
   const back = () => (depth() ? history.back() : history.replaceState(null, "", step === "done" ? `/new?q=${method!.questions.length - 1}` : asked > 0 ? `/new?q=${asked - 1}` : "/new?kind"));
   const carryOn = () => {
     const open = method!.questions.findIndex((q) => isBlank(draft!.answers[q.id]));
-    go(open < 0 ? "?done" : `?q=${open}`);
+    // Every step on the way there, so that Back goes one question back.
+    go("?kind");
+    for (let q = 0; q < (open < 0 ? method!.questions.length : open + 1); q++) go(`?q=${q}`);
+    if (open < 0) go("?done");
   };
 
   const fields = { draft: draft!, source, onChange: answer, onRoll: (id: string, field: number) => void rollFor(id, field), onBringBack: bringBack };
@@ -159,10 +173,10 @@ export function Start() {
           />
         )}
         {step === "question" && (
-          <Question method={method!} index={asked} style={style} {...fields} onNext={next} onBack={back} onPick={(q) => go(`?q=${q}`)} onSurprise={() => void surprise()} />
+          <Question method={method!} index={asked} style={style} {...fields} onNext={next} onBack={back} onPick={(q) => q !== asked && go(`?q=${q}`)} onSurprise={() => void surprise()} />
         )}
         {step === "done" && (
-          <Finish method={method!} style={style} playing={playing} onPlayed={() => setPlaying(false)} {...fields} onBack={back} onOpen={openStory} />
+          <Finish method={method!} style={style} playing={playing} onPlayed={() => setPlaying(false)} {...fields} onBack={back} onName={(called) => change((d) => ({ ...d, name: called }))} onOpen={openStory} />
         )}
         <p role="status" className={s.said}>{said}</p>
       </main>

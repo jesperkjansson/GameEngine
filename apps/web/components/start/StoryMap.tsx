@@ -39,6 +39,8 @@ type Props = {
   onPick: (spot: Spot) => void;
 };
 
+const isAbout = (x: Spot, question: number | undefined) => x.sources.some((s) => s.question === question);
+
 /** The story so far. It scrolls as any page does, so fingers, wheels and keys work, and the browser moves it smoothly by itself. */
 export function StoryMap({ sketch: { things, paths }, style, now, whole, follow, onPick }: Props) {
   const view = useRef<HTMLElement>(null);
@@ -59,7 +61,7 @@ export function StoryMap({ sketch: { things, paths }, style, now, whole, follow,
   }, [whole, width, height]);
 
   const visible = things.filter((x) => x.state !== "waiting");
-  const asked = things.filter((x) => x.question === now && x.state !== "waiting");
+  const asked = things.filter((x) => isAbout(x, now) && x.state !== "waiting");
   const middle = follow ? visible.slice(-1) : whole ? [] : asked.length ? asked : visible.slice(-1);
   const mean = (axis: "x" | "y") => (middle.length ? (middle.reduce((sum, x) => sum + place(x)[axis], 0) / middle.length) * scale : 0);
   const x = mean("x"), y = mean("y");
@@ -80,7 +82,7 @@ export function StoryMap({ sketch: { things, paths }, style, now, whole, follow,
             {paths.map((p) => p.drawn && <path key={`${p.from} ${p.to}`} pathLength={1} data-type={p.type} d={draw(all.get(p.from)!, all.get(p.to)!, style)} />)}
           </svg>
           <ul className={s.things}>
-            {visible.map((x) => <Thing key={x.key} spot={x} isNow={x.question === now} onPick={onPick} />)}
+            {visible.map((x) => <Thing key={x.key} spot={x} isNow={isAbout(x, now)} onPick={onPick} />)}
           </ul>
         </div>
       </div>
@@ -100,7 +102,9 @@ function Thing({ spot, isNow, onPick }: { spot: Spot; isNow: boolean; onPick: (s
         data-now={isNow || undefined}
         data-scene={spot.type === "scene" || undefined}
         aria-label={`${spot.label}, ${t(isOpen ? "start.stillOpen" : `start.a.${spot.type}`)}`}
-        onClick={() => onPick(spot)}
+        // What no question is about can't be changed here.
+        aria-disabled={!spot.sources.length || undefined}
+        onClick={() => spot.sources.length && onPick(spot)}
       >
         {(isOpen || spot.type !== "scene") && <Sign aria-hidden className={s.sign} />}
         <span className={s.label}>{spot.label}</span>

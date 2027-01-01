@@ -1,4 +1,4 @@
-import { useRef, type FocusEvent, type ReactNode } from "react";
+import { useEffect, useRef, type FocusEvent, type ReactNode } from "react";
 import { X } from "lucide-react";
 import { dropAsk, plain, type Doc, type Id } from "@gme/core";
 import { IconButton } from "@gme/ui";
@@ -12,6 +12,17 @@ type Props = { of: { scene: Id } | { entity: Id }; asks: string[] | undefined; b
 export function Asks({ of, asks, body, children }: Props) {
   const change = useCampaign((c) => c.change);
   const before = useRef(body);
+  const list = useRef<HTMLUListElement>(null), text = useRef<HTMLDivElement>(null);
+  /** What was put away last, so focus can go to what comes after it. */
+  const gone = useRef<{ at: number; byKey: boolean } | null>(null);
+  useEffect(() => {
+    if (!gone.current) return;
+    const { at, byKey } = gone.current, buttons = [...(list.current?.querySelectorAll("button") ?? [])];
+    gone.current = null;
+    if (buttons.length) buttons[Math.min(at, buttons.length - 1)]!.focus();
+    // Not after a touch, where it would bring up the keyboard.
+    else if (byKey) text.current!.querySelector<HTMLElement>("[contenteditable]")?.focus();
+  }, [asks]);
   function onBlur(e: FocusEvent) {
     if (!asks?.length || e.currentTarget.contains(e.relatedTarget) || body === before.current || !plain(body)) return;
     // One step with what was written, when that was just now.
@@ -20,16 +31,16 @@ export function Asks({ of, asks, body, children }: Props) {
   return (
     <>
       {!!asks?.length && (
-        <ul aria-label={t("asks")} className={s.asks}>
+        <ul ref={list} aria-label={t("asks")} className={s.asks}>
           {asks.map((ask, i) => (
             <li key={ask} className={s.ask}>
               <span>{ask}</span>
-              <IconButton label={t("asks.drop", { ask })} icon={<X />} onPress={() => change((c) => dropAsk(c, of, i))} />
+              <IconButton label={t("asks.drop", { ask })} icon={<X />} onPress={({ pointerType }) => { gone.current = { at: i, byKey: pointerType === "keyboard" || pointerType === "virtual" }; change((c) => dropAsk(c, of, i)); }} />
             </li>
           ))}
         </ul>
       )}
-      <div onFocus={() => void (before.current = body)} onBlur={onBlur}>{children}</div>
+      <div ref={text} onFocus={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) before.current = body; }} onBlur={onBlur}>{children}</div>
     </>
   );
 }

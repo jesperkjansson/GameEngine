@@ -145,6 +145,51 @@ test.describe("answering", () => {
     await expect(field(page)).toHaveValue("My own aunt");
     await expect(page.getByRole("button", { name: "Bring back mine" })).toHaveCount(0);
   });
+  test("what was written comes back even after the idea has been changed and rolled again", async ({ page }) => {
+    await begin(page, "A villain", "Fantasy");
+    const die = page.getByRole("button", { name: "Roll an idea" }), mine = page.getByRole("button", { name: "Bring back mine" });
+    await field(page).fill("My own aunt");
+    await die.click();
+    await expect(field(page)).not.toHaveValue("My own aunt");
+    await field(page).press("End");
+    await field(page).pressSequentially(" of old");
+    await expect(mine).toBeVisible();
+    const changed = await field(page).inputValue();
+    await die.click();
+    await expect(field(page)).not.toHaveValue(changed);
+    await mine.click();
+    await expect(field(page)).toHaveValue(changed);
+    await mine.click();
+    await expect(field(page)).toHaveValue("My own aunt");
+    await field(page).fill("");
+    await mine.click();
+    await expect(field(page)).toHaveValue(changed);
+  });
+  test("carrying on, Back goes one question back", async ({ page }) => {
+    await begin(page);
+    for (const text of ["Saltholm", "The light goes out", "Ingrid"]) await answer(page, text);
+    await page.goto("/new");
+    await main(page, "Carry on").click();
+    await expect(page.getByText("Question 4 of 7")).toBeVisible();
+    await main(page, "Back").click();
+    await expect(page.getByText("Question 3 of 7")).toBeVisible();
+    await expect(field(page)).toHaveValue("Ingrid");
+    // Pressing what is being asked already isn't a step.
+    await map(page).getByRole("button", { name: "Ingrid" }).click();
+    await page.goBack();
+    await expect(page.getByText("Question 2 of 7")).toBeVisible();
+  });
+  test("holding Enter doesn't run past the questions", async ({ page }) => {
+    await begin(page);
+    for (let i = 0; i < 4; i++) await page.keyboard.down("Enter");
+    await page.keyboard.up("Enter");
+    await expect(page.getByText("Question 2 of 7")).toBeVisible();
+  });
+  test("several fields say what they're about", async ({ page }) => {
+    await begin(page);
+    for (const [i, texts] of MYSTERY.slice(0, 4).entries()) { await expect(page.getByText(`Question ${i + 1} of 7`)).toBeVisible(); await answer(page, ...texts); }
+    await expect(page.getByRole("group", { name: "Which three things point there?" }).getByRole("textbox")).toHaveCount(3);
+  });
   test("by keyboard alone", async ({ page }) => {
     test.skip(isNarrow(page), "a phone has none");
     await page.goto("/new");
@@ -230,6 +275,22 @@ test.describe("finishing", () => {
     await main(page, "New campaign").click();
     await expect(main(page, "Carry on")).toHaveCount(0);
   });
+  test("a card shows everything it's made of", async ({ page }) => {
+    await begin(page, "A villain", "Fantasy");
+    await field(page).fill("Ingrid");
+    await main(page, "Surprise me").click();
+    await page.keyboard.press("Shift");
+    await map(page).getByRole("button", { name: "Ingrid, a person" }).click();
+    const sheet = page.getByRole("dialog");
+    await expect(sheet.getByRole("textbox", { name: "Who wants something they shouldn't have?" })).toHaveValue("Ingrid");
+    await expect(sheet.getByRole("textbox", { name: /^What do they want/ })).not.toHaveValue("");
+  });
+  test("opens the story after more steps than a browser remembers", async ({ page }) => {
+    await begin(page, "A mystery");
+    await page.evaluate(() => { for (let i = 0; i < 70; i++) history.pushState({ start: i + 4 }, "", "/new?q=1"); history.pushState({ start: 75 }, "", "/new?done"); });
+    await main(page, "Open the story").click();
+    await expect(page.getByRole("textbox", { name: "Title" })).toBeVisible();
+  });
   test("a press shows it all at once", async ({ page }) => {
     await begin(page, "Three acts", "Space");
     await main(page, "Surprise me").click();
@@ -258,7 +319,10 @@ test.describe("finishing", () => {
     await main(page, "Surprise me").click();
     await main(page, "Open the story").click();
     await expect(page.getByRole("main").getByRole("alert")).toContainText("can't store campaigns");
+    await expect(page.getByRole("main").getByRole("alert")).toBeInViewport();
+    await page.getByLabel("Name your campaign").fill("Kept");
     await page.reload();
+    await expect(page.getByLabel("Name your campaign")).toHaveValue("Kept");
     await expect(map(page).getByRole("button", { name: "Redhill" })).toBeVisible();
   });
 });

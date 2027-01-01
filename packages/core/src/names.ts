@@ -32,7 +32,8 @@ function lines(doc: Doc): string[] {
 
 const noEnding = (name: string) => name.replace(/['’]s$/u, "");
 
-export function namesIn(c: Campaign): { name: string; times: number }[] {
+/** How often each name is written inside a sentence, and every name that begins one. */
+function found(c: Campaign): { inside: Map<string, number>; first: string[] } {
   const inside = new Map<string, number>(), first: string[] = [];
   const look = (line: string) => {
     for (const found of line.matchAll(NAME)) {
@@ -44,12 +45,18 @@ export function namesIn(c: Campaign): { name: string; times: number }[] {
   };
   for (const s of Object.values(c.scenes)) [s.summary, ...lines(s.body)].forEach(look);
   for (const e of Object.values(c.entities)) [e.note, ...lines(e.body)].forEach(look);
+  return { inside, first };
+}
+/** First in a sentence, "To York" is York, unless there is a To York in the story too. */
+const known = (name: string, inside: Map<string, number>) => [name, name.slice(name.indexOf(" ") + 1)].find((n) => inside.has(n));
 
+export function namesIn(c: Campaign): { name: string; times: number }[] {
+  const { inside, first } = found(c);
   // First in a sentence any word has a capital, so there a name counts only if it's known from elsewhere.
   const times = new Map(inside);
   for (const name of first) {
-    const known = [name, name.slice(name.indexOf(" ") + 1)].find((n) => inside.has(n));
-    if (known) times.set(known, times.get(known)! + 1);
+    const it = known(name, inside);
+    if (it) times.set(it, times.get(it)! + 1);
   }
   const taken = new Set(Object.values(c.entities).flatMap((e) => [key(e.name), ...e.name.split(/\s+/).map(key)]));
   return [...times]
@@ -58,16 +65,31 @@ export function namesIn(c: Campaign): { name: string; times: number }[] {
     .toSorted((a, b) => b.times - a.times);
 }
 
-/** Makes someone or something by that name, and links every place the name is written. */
+/** A name as a whole word, wherever it's written. */
+export const written = (name: string, flags: string) => new RegExp(String.raw`(?<![\p{L}\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)}(?![\p{L}\p{N}])`, flags);
+
+/** Makes someone or something by that name, and links every place the name is written. Not inside a longer name: New York isn't York. */
 export function linkName(c: Campaign, kind: Kind, name: string): { campaign: Campaign; id: Id } {
   const entity: Entity = { id: newId(), kind, name, note: "", body: emptyDoc() };
-  const whole = new RegExp(String.raw`(?<![\p{L}\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)}(?![\p{L}\p{N}])`, "gu");
+  const whole = written(name, "gu");
+  const { inside } = found(c);
+  const places = (text: string) => {
+    const names = [...text.matchAll(NAME)];
+    return [...text.matchAll(whole)].map((m) => m.index).filter((at) => {
+      const around = names.find((n) => n.index <= at && n.index + n[0].length >= at + name.length);
+      if (!around) return true;
+      const full = noEnding(around[0]);
+      return full === name || (known(full, inside) === name && FIRST.test(text.slice(Math.max(0, around.index - 12), around.index)));
+    });
+  };
   const link = (nodes: Node[]): Node[] =>
     nodes.flatMap((node) => {
       if (node.content) return [{ ...node, content: link(node.content) }];
-      if (node.type !== "text" || node.text!.search(whole) < 0) return [node];
+      const at = node.type === "text" ? places(node.text!) : [];
+      if (!at.length) return [node];
       const marks = node.marks ? { marks: node.marks } : {};
-      return node.text!.split(whole).flatMap((text, i): Node[] => [
+      const between = [...at, node.text!.length].map((end, i) => node.text!.slice(i ? at[i - 1]! + name.length : 0, end));
+      return between.flatMap((text, i): Node[] => [
         ...(i ? [{ type: "mention", attrs: { id: entity.id, label: name }, ...marks }] : []),
         ...(text ? [{ type: "text", text, ...marks }] : []),
       ]);

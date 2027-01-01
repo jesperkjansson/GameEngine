@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { SLOTS } from "./method";
-import { KINDS_OF_STORY, METHODS, loadTable, parseTable, roll, rollAll, type Table } from "./index";
+import { KINDS_OF_STORY, METHODS, examplesOf, loadTable, parseTable, roll, rollAll, type Table } from "./index";
 import { CREDITS } from "./credits";
 
 const tables = await Promise.all(KINDS_OF_STORY.filter((k) => k.id !== "other").map(async (k) => [k.id, (await loadTable(k.id))!] as const));
@@ -47,13 +47,23 @@ describe("a roll", () => {
   });
   it("gives the examples when no kind of story is chosen, and each in turn", () => {
     expect(roll("place", null, ["a", "b"], ["a"])).toEqual({ text: "b" });
-    expect(["a", "b"]).toContain(roll("place", null, ["a", "b"], ["a", "b"]).text);
+    // When all have been given: any but the one that is there now, which comes last.
+    for (let i = 0; i < 30; i++) expect(["a", "b"]).toContain(roll("place", null, ["a", "b", "c"], ["a", "b", "c"]).text);
   });
   it("is the same for the same dice", () => expect(roll("person", table, [], [], () => 0)).toEqual(roll("person", table, [], [], () => 0)));
   it("writes a or an as it's said", () => {
     const t = { ...table, lists: { x: { credit: 0, items: ["honest man", "old man", "useful man", "hunter", "one-eyed man", "unusual man"] } }, ideas: { ...table.ideas, goal: ["{a} {x}"] } };
     const seen = new Set(Array.from({ length: 200 }, () => roll("goal", t, []).text));
     expect([...seen].toSorted()).toEqual(["A hunter", "A one-eyed man", "A useful man", "An honest man", "An old man", "An unusual man"]);
+  });
+  it("gives each field examples of its own kind", () => {
+    const acts = METHODS.find((m) => m.id === "acts")!, win = acts.questions.find((q) => q.id === "win")!;
+    for (let i = 0; i < 30; i++) {
+      const [what, cost] = rollAll(acts, null).answers["win"]!;
+      expect(examplesOf(win, 0)).toContain(what);
+      expect(examplesOf(win, 1)).toContain(cost);
+    }
+    expect(examplesOf(win, 0).some((e) => examplesOf(win, 1).includes(e))).toBe(false);
   });
   it("never gives the same answer twice in one story", () => {
     for (const m of METHODS) for (let i = 0; i < 30; i++) {

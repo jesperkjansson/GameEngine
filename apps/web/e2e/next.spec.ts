@@ -41,6 +41,11 @@ test.describe("prompts", () => {
     await check(page);
     await page.getByRole("button", { name: `Put away: ${ASKS[0]}` }).click();
     await expect(asks).toHaveText([ASKS[1]!]);
+    // Focus stays where the work is.
+    await expect(page.getByRole("button", { name: `Put away: ${ASKS[1]}` })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(body(page)).toBeFocused();
+    await page.getByRole("button", { name: "Undo" }).click();
     await page.getByRole("button", { name: "Undo" }).click();
     await expect(asks).toHaveText(ASKS);
   });
@@ -59,6 +64,15 @@ test.describe("prompts", () => {
     await expect(asks).toHaveCount(0);
     await saved(page);
     expect((await stored(page))[0]!.scenes[one]!.asks).toBeUndefined();
+  });
+  test("go away too when the tools were used last", async ({ page }) => {
+    const { c, one } = asked();
+    await start(page, c, `&scene=${one}`);
+    await body(page).click();
+    await page.keyboard.type("Rain. ");
+    await page.getByRole("button", { name: "Bold" }).focus();
+    await page.getByRole("textbox", { name: "Title" }).click();
+    await expect(page.getByRole("list", { name: "Still to decide" })).toHaveCount(0);
   });
   test("are for people too, and never in a text file", async ({ page }) => {
     const { c, ingrid } = asked();
@@ -124,6 +138,7 @@ test.describe("what's next", () => {
     await box(page).getByRole("button", { name: "No", exact: true }).click();
     await expect(box(page)).not.toContainText("Saltholm");
     await expect(box(page)).toContainText("Ingrid is in 2 scenes");
+    await expect(box(page).getByRole("button", { name: "Write it" })).toBeFocused();
     await saved(page);
     await page.reload();
     await expect(box(page)).toContainText("Ingrid is in 2 scenes");

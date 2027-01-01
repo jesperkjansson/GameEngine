@@ -13,6 +13,8 @@ export type Slot = (typeof SLOTS)[number];
 const key = z.string().check(z.regex(/^[a-zA-Z][a-zA-Z0-9-]{0,39}$/, "must be a short word"));
 const words = (most: number) => z.string().check(z.minLength(1), z.maxLength(most));
 
+const examples = z.array(words(80)).check(z.minLength(3), z.maxLength(8));
+
 const schema = z.object({
   id: z.string().check(z.regex(/^[a-z0-9-]{1,40}$/)),
   name: words(40),
@@ -26,8 +28,8 @@ const schema = z.object({
     lead: z.optional(z.object({ text: words(200), without: words(200) })),
     /** Several answers to one question, and what each field is called. */
     fields: z.optional(z.array(words(40)).check(z.minLength(2), z.maxLength(3))),
-    /** Shown below the field. Also what the die gives when no kind of story is chosen. */
-    examples: z.array(words(80)).check(z.minLength(3), z.maxLength(8)),
+    /** Shown below the field. Also what the die gives when no kind of story is chosen. A list for each field, when they ask for different things. */
+    examples: z.union([examples, z.array(examples)]),
     /** What the die gives. One for each field, or the same for all. */
     ideas: z.union([z.enum(SLOTS), z.array(z.enum(SLOTS))]),
   })).check(z.minLength(1), z.maxLength(12)),
@@ -69,6 +71,10 @@ export function source(m: Method, from: string): { question: number; field: numb
   const n = Number(field);
   return question >= 0 && Number.isInteger(n) && n >= 0 && n < (m.questions[question]!.fields?.length ?? 1) ? { question, field: n } : null;
 }
+/** The examples for one field of a question. */
+export const examplesOf = (q: Method["questions"][number], field: number): string[] => (areLists(q.examples) ? q.examples[field]! : q.examples);
+const areLists = (x: string[] | string[][]): x is string[][] => Array.isArray(x[0]);
+
 export const MARK = /\{([a-zA-Z][a-zA-Z0-9-]*)\}/g;
 
 /** What doesn't hang together, in words. */
@@ -79,6 +85,9 @@ function wrong(m: Method): string | null {
 
   const uneven = m.questions.find((q) => Array.isArray(q.ideas) && q.ideas.length !== (q.fields?.length ?? 1));
   if (uneven) return `${uneven.id}: there has to be one kind of idea for each field`;
+
+  const short = m.questions.find((q) => areLists(q.examples) && q.examples.length !== (q.fields?.length ?? 1));
+  if (short) return `${short.id}: there have to be examples for each field`;
 
   const heard = new Set<number>();
   for (const t of m.things) {

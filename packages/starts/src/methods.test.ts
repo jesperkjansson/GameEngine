@@ -38,6 +38,21 @@ describe.each(METHODS.map((m) => [m.name, m] as const))("%s", (_, m) => {
     const asks = scenes(c).flatMap((s) => s.asks!);
     for (const q of m.questions) if (!(m.id === "villain" && q.id === "want")) expect(asks).toContain(q.ask);
   });
+  it("keeps an answer that is the only one, and draws it", () => {
+    for (const [id, i] of fields(m)) {
+      const texts = all(m)[id]!.map((text, n) => (n === i ? text : "")), c = build(m, { [id]: texts }, "", "paper");
+      holdsTogether(c);
+      const said = [...scenes(c).flatMap((s) => [s.title, plain(s.body)]), ...Object.values(c.entities).flatMap((e) => [e.name, plain(e.body)])].join("\n");
+      expect(said).toContain(texts[i]);
+      const { things } = sketch(m, { [id]: texts }, m.questions.length - 1);
+      expect(things.filter((x) => x.state === "drawn" && x.sources.some((s) => m.questions[s.question]!.id === id)).length, `${id} ${i}`).toBeGreaterThan(0);
+    }
+  });
+  it("tells players no more when an answer about someone is long", () => {
+    const long = Object.fromEntries(m.questions.map((q) => [q.id, (q.fields ?? [""]).map((_, i) => `${q.id} ${i} ${"and more that is mine to know ".repeat(4)}`)]));
+    const c = build(m, long, "", "paper"), seen = JSON.stringify(playerView(c));
+    for (const x of m.things) if (x.type !== "scene" && x.from) { const [id, i = "0"] = x.from.split("."); expect(seen).not.toContain(`${id} ${i} and more`); }
+    for (const e of Object.values(c.entities)) expect(e.name).not.toMatch(/hides|villain|blame|helpers|against|dare/i);  });
   it.each(KINDS_OF_STORY.map((k) => k.id))("holds together by dice alone: %s", async (kind) => {
     const table = await loadTable(kind);
     for (let i = 0; i < 20; i++) {

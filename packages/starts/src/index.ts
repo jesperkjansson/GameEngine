@@ -4,7 +4,7 @@ import evening from "./methods/evening.json";
 import mystery from "./methods/mystery.json";
 import villain from "./methods/villain.json";
 
-export { parseMethod, type Method, type Slot } from "./method";
+export { examplesOf, parseMethod, type Method, type Slot } from "./method";
 export { build, lead, sketch, split, type Answers, type Sketch, type Spot } from "./story";
 export { KINDS_OF_STORY, loadTable, parseTable, roll, rollAll, slotOf, type Roll, type Table, type TableCredit } from "./table";
 

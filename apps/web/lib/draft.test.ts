@@ -6,7 +6,7 @@ beforeEach(() => {
   kept.clear();
   vi.stubGlobal("localStorage", { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) });
 });
-const draft: Draft = { method: "mystery", kind: "space", styleId: "star", answers: { place: ["Saltholm"], clues: ["a", "", "c"] }, rolled: ["a"], mine: { "place.0": "Home" } };
+const draft: Draft = { method: "mystery", kind: "space", styleId: "star", answers: { place: ["Saltholm"], clues: ["a", "", "c"] }, rolled: ["a"], mine: { "place.0": ["Home"] }, name: "" };
 
 describe("a story under way", () => {
   it("comes back as it was kept", () => {
@@ -20,6 +20,7 @@ describe("a story under way", () => {
     ["a method that isn't there", JSON.stringify({ ...draft, method: "opera" })],
     ["answers that aren't words", JSON.stringify({ ...draft, answers: { place: [4] } })],
     ["an answer that isn't a list", JSON.stringify({ ...draft, answers: { place: "x" } })],
+    ["own words that aren't words", JSON.stringify({ ...draft, mine: { a: "x" } })],
     ["no answers", JSON.stringify({ ...draft, answers: undefined })],
   ])("is nothing when it's %s", (_, text) => {
     kept.set("gme-start", text);

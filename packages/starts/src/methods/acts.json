@@ -37,7 +37,7 @@
       "ask": "What do they win on the way, and what does it cost?",
       "lead": { "text": "For a while, things go well.", "without": "For a while, things go well." },
       "fields": ["What they win", "What it costs"],
-      "examples": ["An ally nobody expected", "The first half of the map", "A friendship breaks", "Now everyone knows their names"],
+      "examples": [["An ally nobody expected", "The first half of the map", "A ship of their own"], ["A friendship breaks", "Now everyone knows their names", "Someone stays behind"]],
       "ideas": ["reward", "price"]
     },
     {
@@ -66,7 +66,7 @@
     { "key": "before", "type": "place", "from": "before", "title": "Where it starts", "col": 0, "row": 0, "asks": ["What would the heroes miss about it?"] },
     { "key": "change", "type": "scene", "from": "change", "title": "Everything changes", "chapter": 0, "col": 0, "row": 2, "holds": ["before"], "leads": ["noreturn"], "asks": ["Why does this matter to each of the heroes?"] },
     { "key": "noreturn", "type": "scene", "from": "noreturn", "title": "No way back", "chapter": 0, "col": 1, "row": 3, "holds": ["against"], "leads": ["win"], "asks": ["What do they have to leave behind?"] },
-    { "key": "against", "type": "person", "from": "against", "title": "The one against them", "col": 1, "row": 5, "asks": ["What are they right about?"] },
+    { "key": "against", "type": "person", "from": "against", "title": "Someone they meet", "col": 1, "row": 5, "asks": ["What are they right about?"] },
     { "key": "win", "type": "scene", "from": "win.0", "title": "Something won", "chapter": 1, "col": 2, "row": 1, "leads": ["cost"], "asks": ["What is fun about this? Let the heroes show what they can do."] },
     { "key": "cost", "type": "scene", "from": "win.1", "title": "What it costs", "chapter": 1, "col": 3, "row": 3, "leads": ["lost"], "asks": ["Who pays for it?"] },
     { "key": "lost", "type": "scene", "from": "lost", "title": "All seems lost", "chapter": 1, "col": 4, "row": 4, "leads": ["choose"], "asks": ["What small hope is left?"] },
