@@ -25,11 +25,11 @@ Opening the engine should feel like sitting down at a table where a game is alre
 - a long scene is tiring to read,
 - or there is decoration that isn't for anything. Every object on the table can be used.
 
-**Not in this version:** materials for the other eight looks, pictures of one's own, sounds, points or medals, sharing with players, the map maker.
+**Not in this version:** materials for the other eight looks, pictures of one's own, points or medals, sharing with players, the map maker. The only sound is the dice.
 
 ## Approaches
 
-1. **Ready-drawn pieces under an ordinary page. Chosen.** The wood, paper, books, tiles and tray are small pictures, stretched and repeated without blurring. Words, buttons and fields stay real ones on top. Only the dice are drawn live, on a small canvas.
+1. **Ready-drawn pieces under an ordinary page. Chosen.** The wood, paper, books, tiles and tray are small pictures, stretched and repeated without blurring. Words, buttons and fields stay real ones on top. Only the dice are live: they are the 3D dice of Miracles & magicians, in a layer of their own.
 2. Everything on one canvas, like a game. Most freedom, but writing, selecting text, screen readers and zoom would all have to be made again, and it costs the phone the most.
 3. Colours and shadows in CSS alone. Lightest, but that is the flat look we're leaving.
 
@@ -75,12 +75,17 @@ Rule sets are booklets, and looks are small covers showing the look itself. The 
 
 ## The dice
 
-- The six solids and the 34 materials of Miracles & magicians, from Ember to Wine. Ten-sided pairs make a hundred, and Fate's dice have plus, minus and blank sides.
-- They're drawn as pixel art on a small canvas, without WebGL or physics. The game's other, heavy 3D dice engine isn't taken along.
-- The roll is decided first, fairly, as today. Then the dice tumble in, bounce, and land on it, in at most 1.2 seconds. A press skips to the end.
-- The number always lands upright and readable. The result is also written, and read out to screen readers.
-- Up to twelve dice are shown. Beyond that the tray shows twelve, and the note the whole sum.
-- The dice are one's own, kept in the browser and not in the campaign.
+**The dice engine from Miracles & magicians is used as it is:** real 3D dice with weight, that knock into each other, its 34 materials from Ember to Wine, the dust they shed and the sound of the throw. It has been tried in the drawn tray, on a computer and a phone, and the pictures above show real throws.
+
+- **The dice that are seen decide.** The number comes from the die that landed, and the result is worked out from it. Nothing is rolled in secret.
+- On a sheet they fall in the tray. On the first page they roll across the whole table.
+- Dice of different kinds in one throw can have different colours, such as Ironsworn's one black and two red.
+- The result is written on the note when the last die has landed, and read out to screen readers.
+- **What the engine lacks:** Fate's dice get their own faces on a six-sided die. Dice no table has, such as one with seven sides, are shown flat with their number, as today.
+- At most twenty dice are thrown at once. In a larger roll, the rest are shown flat.
+- Where 3D can't start, and for those who have chosen less movement, the dice are shown flat with a fair number, as Miracles & magicians does when 3D can't start.
+- The sound can be turned off beside the tray. What's chosen is kept in the browser and not in the campaign.
+- There is one set of dice for the whole visit, moved to where it's needed, as in Miracles & magicians. Starting several is what once stopped the dice from being drawn there.
 
 ## The pictures
 
@@ -116,15 +121,16 @@ Rule sets are booklets, and looks are small covers showing the look itself. The 
 | A card is opened or put back | it's lifted and grows into the sheet, and returns |
 | Someone or something is added | the card is laid on the table |
 | A track is pressed | the piece is set in or taken out |
-| A roll | the dice tumble and land, then the note appears |
+| A roll | the dice are thrown and land, then the note appears |
 | A scene is tied to another | the string is drawn between them |
 
-Nothing moves by itself. Each takes under 0.3 seconds, apart from the dice. With less movement chosen on the device, everything simply changes, and the dice lie where they landed.
+Nothing moves by itself. Each takes under 0.3 seconds, apart from the dice. With less movement chosen on the device, everything simply changes.
 
 ## Speed
 
 - Sizes are whole: one drawn pixel is 2 screen points on phones, 3 on computers and 4 on very large screens. So the art is sharp and alike everywhere.
-- The limits for script per page stay as they are: 200, 200, 240 and 480 KB. The dice and the picture chooser are fetched when they're first needed.
+- The limits for script per page stay as they are: 200, 200, 240 and 480 KB. The picture chooser is fetched when it's first needed.
+- The dice are about 570 KB, beside those limits. They're fetched when the page has settled and been quiet, or when a sheet is opened, never before the page can be used. A throw before they have come is shown flat.
 - Pictures: at most 200 KB before a page can be used. Others come as they're scrolled to.
 - On a processor four times slower than the test machine, no step over 100 ms when a card is opened, the board is moved or dice are thrown, with 300 scenes.
 - Only movement that the browser can do without laying out the page again.
@@ -156,7 +162,8 @@ It goes live as a whole, when the owner says so.
 
 - Everything today's tests do, in the new interface, on computer and phone.
 - Opening campaigns of versions 1 and 2, and files with unknown pictures.
-- The dice always land on what was rolled, for all kinds, 1,000 throws each.
+- What is written is always what the dice show, for each kind of die and each rule set's rolls, and the flat dice take over when 3D can't start.
+- Each kind of die is thrown 1,000 times, to see that no side comes up more than it should.
 - The speed limits above, in the same test that holds the sizes today.
 - The whole of each page with a keyboard only, and with an automatic accessibility check, in all nine looks.
 - Screens of each page in all nine looks, looked at one by one.
