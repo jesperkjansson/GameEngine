@@ -226,3 +226,50 @@ test("what's changed is kept in the file, and names too long aren't", async ({ p
   await page.reload();
   await expect(sheet(page).getByRole("button", { name: "Throw" })).toBeVisible();
 });
+
+test("a new part doesn't have what was filled in on one that's gone", async ({ page }) => {
+  await sheetFor(page, "empty");
+  await edit(page);
+  await add(page, "Add something", "A number", "Strength");
+  await done(page);
+  await sheet(page).getByRole("spinbutton", { name: "Strength" }).fill("14");
+  await edit(page);
+  await menu(page, "Strength", "Remove");
+  await add(page, "Add something", "A number", "Luck");
+  await done(page);
+  await expect(sheet(page).getByRole("spinbutton", { name: "Luck" })).toHaveValue("0");
+});
+
+test("names for numbers stay where they're written", async ({ page }) => {
+  await sheetFor(page, "empty");
+  await edit(page);
+  await add(page, "Add something", "A number", "Skill");
+  const names = sheet(page).getByRole("group", { name: "Names for numbers" }), more = () => sheet(page).getByRole("button", { name: "Add a name for a number" }).click();
+  for (const [n, word] of [["3", "Good"], ["1", "Average"], ["12", "Mythical"]] as const) {
+    await more();
+    await names.getByRole("spinbutton").last().click();
+    await page.keyboard.press("ControlOrMeta+a");
+    await page.keyboard.type(n);
+    if (n === "12") await expect(names.getByRole("spinbutton").last()).toHaveValue("12");
+    await names.getByRole("textbox").last().click();
+    await page.keyboard.type(word);
+  }
+  await expect(names.getByRole("textbox")).toHaveCount(3);
+  await saved(page);
+  const parts = (await stored(page))[0]!.rules!["empty"]!.sheets[0]!.sections.flatMap((s) => s.parts);
+  expect(parts.find((p) => p.name === "Skill")).toMatchObject({ words: { 1: "Average", 3: "Good", 12: "Mythical" } });
+});
+
+test("while something is broken the rest can still be named, and a space too many does no harm", async ({ page }) => {
+  await sheetFor(page, "fifth", { strength: 16 });
+  await edit(page);
+  await menu(page, "Strength", "Remove");
+  await page.getByRole("button", { name: "Remove it" }).click();
+  await line(page, "Strength modifier").click();
+  await field(page, "Name").fill("Brawn ");
+  await expect(field(page, "Name")).toHaveValue("Brawn ");
+  await formula(page).fill("3");
+  await expect(field(page, "Name")).toHaveValue("Brawn");
+  await field(page, "Name").fill("x".repeat(70));
+  await expect(field(page, "Name")).toHaveAccessibleDescription("That can't be kept. It may be too long or too large.");
+});

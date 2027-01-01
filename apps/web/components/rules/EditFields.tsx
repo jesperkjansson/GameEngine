@@ -3,8 +3,8 @@ import { useState, type ReactNode } from "react";
 import { ArrowUp, Plus, X } from "lucide-react";
 import { NOTHING, say, withSign, type Names } from "@gme/rules";
 import { findPart } from "@gme/rules";
-import { formulaFrom, formulaTo, namesFor } from "@gme/rules/edit";
-import { Button, IconButton, SuggestField, TextField } from "@gme/ui";
+import { formulaFrom, formulaTo, namesFor, tidyName } from "@gme/rules/edit";
+import { Button, IconButton, SuggestField, TextField, type TextFieldProps } from "@gme/ui";
 import { problemWords, suggestNames } from "@/lib/formula";
 import { tr } from "@/lib/rulesWords";
 import { useEditing, type Editing } from "./editing";
@@ -51,6 +51,12 @@ export function Formula({ label, of, formula, onKeep, optional = false, answer, 
   }
   const said = answer === undefined ? hint : tr("edit.formula.for", { name: editing.who, value: answer === null ? NOTHING : signed ? withSign(answer) : answer });
   return <SuggestField label={label} value={text} onChange={write} suggest={suggestNames(names, valueOf)} error={mine?.error ?? undefined} hint={said} onLeave={() => { if (!mine?.error) setDraft(null); }} />;
+}
+
+/** Text in the rules. What can't be kept isn't, and it says why. `isName`: spaces nobody sees are gone once it's left. */
+export function Kept({ value, onKeep, isName = false, ...rest }: Omit<TextFieldProps, "onChange" | "error" | "onBlur"> & { onKeep: (text: string) => string | null; isName?: boolean }) {
+  const [why, setWhy] = useState<string | null>(null);
+  return <TextField {...rest} value={value} onChange={(text) => setWhy(onKeep(text))} onBlur={() => { setWhy(null); if (isName && tidyName(value) !== value) onKeep(tidyName(value)); }} {...(why && { error: why })} />;
 }
 
 /** A number, or none. */

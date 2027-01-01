@@ -1,12 +1,12 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { editOptions } from "@gme/core";
 import { LIMITS, type Cell, type Part, type Shown } from "@gme/rules";
 import { addColumn, editPart, turnInto, type Patch } from "@gme/rules/edit";
 import { Checks, NumberField, Select, TextField } from "@gme/ui";
 import { tr } from "@/lib/rulesWords";
 import { EditRoll } from "./EditRoll";
-import { Formula, Lines, MaybeNumber, up, without } from "./EditFields";
+import { Formula, Kept, Lines, MaybeNumber, up, without } from "./EditFields";
 import { Rows } from "./EditRows";
 import { useEditing } from "./editing";
 import s from "./Edit.module.css";
@@ -25,10 +25,10 @@ export function EditPart({ part, id, isNew }: { part: Part; id: string; isNew: b
   const places = [!!part.joined, !!part.wide].flatMap((on, i) => (on ? [i] : []));
   return (
     <div className={s.form}>
-      <TextField label={tr("edit.name")} value={part.name} onChange={(v) => put({ name: v })} inputRef={name} />
+      <Kept isName label={tr("edit.name")} value={part.name} onKeep={(v) => put({ name: v })} inputRef={name} />
       {part.type !== "list" && part.type !== "roll" && <Kinds part={part} id={id} />}
       <Own part={part} id={id} put={put} />
-      {!inList && part.type !== "roll" && <div className={s.whole}><TextField label={tr("edit.hint")} value={part.hint ?? ""} onChange={(v) => put({ hint: v || undefined })} /></div>}
+      {!inList && part.type !== "roll" && <div className={s.whole}><Kept label={tr("edit.hint")} value={part.hint ?? ""} onKeep={(v) => put({ hint: v || undefined })} /></div>}
       {!inList && part.type !== "list" && <div className={s.whole}><Checks label={tr("edit.place")} options={[tr("edit.joined"), tr("edit.wide")]} chosen={places} onChange={(on) => put({ joined: on.includes(0) || undefined, wide: on.includes(1) || undefined })} /></div>}
     </div>
   );
@@ -83,18 +83,31 @@ function Own({ part, id, put }: { part: Part; id: string; put: Put }) {
 }
 const Signed = ({ part, put }: { part: Kind<"number"> | Kind<"worked">; put: Put }) => <Checks label={tr("edit.shown")} options={[tr("edit.signed")]} chosen={part.signed ? [0] : []} onChange={(on) => put({ signed: on.length > 0 || undefined })} />;
 
-/** "+3 is Good". */
+type Word = { n: number; word: string };
+const sorted = (words: Record<string, string>): Word[] => Object.entries(words).map(([n, word]) => ({ n: Number(n), word })).toSorted((a, b) => a.n - b.n);
+/** "+3 is Good". The lines stay where they are while they're written in, and stand in order the next time. */
 export function Words({ words = {}, put }: { words?: Record<string, string> | undefined; put: (words: Record<string, string> | undefined) => string | null }) {
-  const all = Object.entries(words).map(([n, word]) => ({ n: Number(n), word })).toSorted((a, b) => a.n - b.n);
-  const keep = (next: typeof all) => put(next.length ? Object.fromEntries(next.map((x) => [String(x.n), x.word])) : undefined);
+  const now = JSON.stringify(sorted(words));
+  // `at` is what is kept: changed from elsewhere, such as by undo, these lines no longer count.
+  const [draft, setDraft] = useState<{ lines: Word[]; at: string; why: string | null } | null>(null);
+  const mine = draft?.at === now ? draft : null, lines = mine?.lines ?? sorted(words);
+  /** `i`: the line that's changed. If another has its number already, that one keeps it until this one has its own. */
+  function keep(next: Word[], i?: number) {
+    const twice = i !== undefined && next.some((x, k) => k !== i && x.n === next[i]!.n);
+    const all = next.filter((x, k) => !(twice && k === i) && next.findIndex((y, m) => y.n === x.n && !(twice && m === i)) === k);
+    const kept = Object.fromEntries(all.toSorted((a, b) => a.n - b.n).map((x) => [String(x.n), x.word])), why = put(all.length ? kept : undefined);
+    setDraft(why ? { lines, at: now, why } : { lines: next, at: JSON.stringify(sorted(kept)), why: twice ? tr("edit.words.twice", { n: next[i]!.n }) : null });
+    return why;
+  }
   return (
     <div className={s.whole}>
-      <Lines label={tr("edit.words")} items={all} nameOf={(x) => x.word || String(x.n)} add={tr("edit.words.add")} onAdd={() => keep([...all, { n: (all.at(-1)?.n ?? -1) + 1, word: "" }])} onRemove={(i) => keep(without(all, i))}>
+      <Lines label={tr("edit.words")} items={lines} nameOf={(x) => x.word || String(x.n)} add={tr("edit.words.add")} onAdd={() => keep([...lines, { n: Math.max(-1, ...lines.map((x) => x.n)) + 1, word: "" }])} onRemove={(i) => keep(without(lines, i))}>
         {(x, i) => <>
-          <NumberField label={tr("edit.words.number")} value={x.n} least={-1e6} most={1e6} onChange={(n) => { if (!all.some((y) => y.n === n)) keep(all.map((y, k) => (k === i ? { ...y, n: Math.trunc(n) } : y))); }} />
-          <TextField label={tr("edit.words.word")} value={x.word} onChange={(word) => keep(all.map((y, k) => (k === i ? { ...y, word } : y)))} />
+          <NumberField label={tr("edit.words.number")} value={x.n} least={-1e6} most={1e6} onChange={(n) => keep(lines.map((y, k) => (k === i ? { ...y, n: Math.trunc(n) } : y)), i)} />
+          <TextField label={tr("edit.words.word")} value={x.word} onChange={(word) => keep(lines.map((y, k) => (k === i ? { ...y, word } : y)), i)} />
         </>}
       </Lines>
+      {mine?.why && <p role="alert" className={s.why}>{mine.why}</p>}
     </div>
   );
 }
@@ -111,7 +124,7 @@ function Options({ part, id }: { part: Kind<"choice">; id: string }) {
         onUp={(i) => put(up(options, i), up(all, i))}
         {...(options.length > 1 && { onRemove: (i: number) => put(without(options, i), without(all, i)) })}
       >
-        {(option, i) => <TextField hideLabel label={tr("edit.options.one", { n: i + 1 })} value={option} onChange={(v) => change((r) => editPart(r, sheet.id, id, { options: options.map((o, k) => (k === i ? v : o)) }), `rules:${sheet.id}:${id}:${i}`)} />}
+        {(option, i) => <Kept hideLabel label={tr("edit.options.one", { n: i + 1 })} value={option} onKeep={(v) => change((r) => editPart(r, sheet.id, id, { options: options.map((o, k) => (k === i ? v : o)) }), `rules:${sheet.id}:${id}:${i}`)} />}
       </Lines>
     </div>
   );
@@ -122,7 +135,7 @@ function Columns({ list, id }: { list: Kind<"list">; id: string }) {
   return (
     <div className={s.whole}>
       <span className={s.label}>{tr("edit.columns")}</span>
-      <Rows parts={list.parts} under={`${id}.`} place={`add:${id}`} name={list.name} kinds={CELLS} add={(r, type, name) => addColumn(r, sheet.id, id, type as Cell["type"], name)} />
+      <Rows parts={list.parts} under={`${id}.`} place={`add:${id}`} name={list.name} kinds={CELLS} add={(r, type, name, used) => addColumn(r, sheet.id, id, type as Cell["type"], name, used)} />
     </div>
   );
 }

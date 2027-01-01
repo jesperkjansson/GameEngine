@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { chooseRules, newCampaign } from "@gme/core";
 import { loadSet, type Rules } from "@gme/rules";
-import { fromRulesFile, isOurs, mine, ready, rulesFile } from "./rulesFile";
+import { LICENCES, canBeKept, fromRulesFile, isOurs, mine, ready, rulesFile } from "./rulesFile";
 
 const file = (data: unknown) => new File([typeof data === "string" ? data : JSON.stringify(data)], "x.json");
 const empty = newCampaign("x");
@@ -55,6 +55,26 @@ describe("saving", () => {
       rules = ready({ ...read.rules, about: `By ${author}` }, sign(author));
     }
     expect(rules.credits.map((c) => c.author)).toEqual(["Ada", "Bo", "Cy"]);
+  });
+  it("passed on and on, it can still be opened, until it says it can't", async () => {
+    let rules = await loadSet("fate");
+    for (let i = 0; i < 90; i++) {
+      const signed = ready(rules, { name: "Passed on", author: `Maker ${i}`, licence: LICENCES[i % 3]!, source: "" });
+      const read = await fromRulesFile(file(signed), empty);
+      if (!read.ok) throw new Error(`${i}: ${read.reason}`);
+      rules = read.rules;
+    }
+    for (let i = 0; i < 30; i++) {
+      const signed = ready(rules, { name: "Passed on", author: `More ${i}`, licence: "CC0 1.0", source: "" });
+      if (!canBeKept(signed)) return;
+      rules = ((await fromRulesFile(file(signed), empty)) as { rules: Rules }).rules;
+    }
+    throw new Error("Never said");
+  });
+  it("names someone who changes it again and again once", async () => {
+    let rules = await loadSet("fate");
+    for (let i = 0; i < 5; i++) rules = ((await fromRulesFile(file(ready(rules, { name: "Dark Fate", author: "Ada", licence: "CC0 1.0", source: "" })), empty)) as { rules: Rules }).rules;
+    expect(rules.credits.map((c) => c.author)).toEqual(["Evil Hat Productions, LLC", "Ada"]);
   });
   it("gives a file that can be opened", async () => {
     const own = ready(await loadSet("empty"), { name: "Low Tide", author: "Ada", licence: "CC0 1.0", source: "" }), { name, blob } = rulesFile(own);

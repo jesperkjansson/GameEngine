@@ -53,6 +53,8 @@ export function readFormula(formula: string): Parsed {
 }
 
 const BUSY = Symbol();
+/** How far one may lead to another that leads to another. Far past what anyone makes, and well short of what a browser can follow. */
+const FARTHEST = 2000;
 
 export function show(sheet: Sheet, values: Values): Shown {
   const cells = new Map<string, Cell>(), lists = new Map<string, List>();
@@ -63,6 +65,16 @@ export function show(sheet: Sheet, values: Values): Shown {
     } else if (part.type !== "roll") cells.set(part.id, part);
   }
   const answers = new Map<string, Answer | typeof BUSY>();
+  const rows = new Map<string, { all: Row[]; ids: Set<string> }>(), columns = new Map<string, Got>();
+  const rowsIn = (list: string) => {
+    let found = rows.get(list);
+    if (!found) {
+      const all = rowsOf(values, list);
+      rows.set(list, (found = { all, ids: new Set(all.map((r) => r.id)) }));
+    }
+    return found;
+  };
+  let far = 0;
 
   /** Each is worked out once. One met again while it's being worked out leads back to itself. */
   function answer(key: string, formula: string, row?: Row): Answer {
@@ -70,8 +82,10 @@ export function show(sheet: Sheet, values: Values): Shown {
     if (found === BUSY) return { ok: false, why: "nothing" };
     if (found) return found;
     answers.set(key, BUSY);
-    const read = readFormula(formula);
-    const a: Answer = read.ok ? work(read.tree, (id) => get(id, row)) : { ok: false, why: "unreadable" };
+    const read = readFormula(formula), steps = read.ok ? read.steps + 5 : 0;
+    far += steps;
+    const a: Answer = !read.ok ? { ok: false, why: "unreadable" } : far > FARTHEST ? { ok: false, why: "too-long" } : work(read.tree, (id) => get(id, row));
+    far -= steps;
     answers.set(key, a);
     return a;
   }
@@ -79,7 +93,7 @@ export function show(sheet: Sheet, values: Values): Shown {
   const inRow = (id: string, row?: Row): Values | null => {
     const dot = id.indexOf(".");
     if (dot < 0) return values;
-    return row && rowsOf(values, id.slice(0, dot)).some((r) => r.id === row.id) ? row.values : null;
+    return row && rowsIn(id.slice(0, dot)).ids.has(row.id) ? row.values : null;
   };
   const key = (what: string, id: string, row?: Row) => `${what} ${id} ${id.includes(".") ? row?.id : ""}`;
 
@@ -97,13 +111,17 @@ export function show(sheet: Sheet, values: Values): Shown {
   }
   function get(id: string, row?: Row): Got {
     const list = lists.get(id);
-    if (list) return rowsOf(values, id).map(() => 1);
+    if (list) return rowsIn(id).all.map(() => 1);
     const cell = cells.get(id);
     if (!cell) return null;
     const where = inRow(id, row);
     if (!where) {
-      const all = rowsOf(values, id.slice(0, id.indexOf("."))).map((r) => get(id, r));
-      return all.includes(null) && cell.type !== "text" ? null : all.flatMap((n) => n ?? []);
+      const found = columns.get(id);
+      if (found !== undefined) return found;
+      const all = rowsIn(id.slice(0, id.indexOf("."))).all.map((r) => get(id, r));
+      const got = all.includes(null) && cell.type !== "text" ? null : all.flatMap((n) => n ?? []);
+      columns.set(id, got);
+      return got;
     }
     switch (cell.type) {
       case "text": return textOf(where, cell.id) ? NaN : null; // there, but not a number

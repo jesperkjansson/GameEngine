@@ -3,9 +3,10 @@ import { createContext, memo, useCallback, useContext, useLayoutEffect, useRef, 
 import { ChevronDown, Ellipsis } from "lucide-react";
 import { say, type Part, type Rules } from "@gme/rules";
 import { movePart, removePart, usedBy } from "@gme/rules/edit";
-import { editRules } from "@gme/core";
+import { editRules, usedIds } from "@gme/core";
 import { Button, Dialog, Menu } from "@gme/ui";
 import { tr } from "@/lib/rulesWords";
+import { useCampaign } from "@/lib/store";
 import { EditPart } from "./EditPart";
 import { useEditing } from "./editing";
 import s from "./Edit.module.css";
@@ -17,12 +18,12 @@ export const useOpened = () => useContext(OpenedContext)!;
 const called = (part: Part) => part.name || tr("sheet.noName");
 
 /** The parts of a section, or the columns of a list: each opens where it stands. */
-export function Rows({ parts, under = "", place, name, kinds, add }: { parts: Part[]; under?: string; /** What the page calls where more is added, for focus to go there. */ place: string; name: string; kinds: readonly Part["type"][]; add: (r: Rules, type: Part["type"], name: string) => { rules: Rules; id: string } }) {
+export function Rows({ parts, under = "", place, name, kinds, add }: { parts: Part[]; under?: string; /** What the page calls where more is added, for focus to go there. */ place: string; name: string; kinds: readonly Part["type"][]; add: (r: Rules, type: Part["type"], name: string, used: string[]) => { rules: Rules; id: string } }) {
   const { rules, sheet, shown, values, change, campaign } = useEditing(), { open, setOpen, fresh, setFresh, focus } = useOpened();
   const [asking, setAsking] = useState<{ id: string; name: string; by: string[] } | null>(null);
 
   function addOne(type: Part["type"]) {
-    const added = add(rules, type, tr(`new.${type}`));
+    const added = add(rules, type, tr(`new.${type}`), usedIds(useCampaign.getState().campaign!, sheet.id));
     if (!added.id || change(() => added.rules)) return;
     setFresh(added.id);
     setOpen(added.id);

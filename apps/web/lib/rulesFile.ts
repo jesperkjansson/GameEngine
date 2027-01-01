@@ -15,6 +15,8 @@ const EMPTY = "The empty sheet";
 export const LICENCES = ["CC BY 4.0", "CC BY-SA 4.0", "CC0 1.0"] as const;
 
 export type OpenedRules = { ok: true; rules: Rules; /** What doesn't add up in it, in words. */ faults: string[] } | { ok: false; reason: "broken" | "not-rules" | "newer" | "no-licence" | "too-large" };
+/** Each thing someone did, said one time. */
+const once = (all: RulesCredit[]) => [...new Map(all.map((c) => [JSON.stringify(c), c])).values()];
 const same = (a: Rules, b: Rules) => JSON.stringify({ ...a, id: "" }) === JSON.stringify({ ...b, id: "" });
 
 /** What's in the file, with an id that is free in this campaign: what is there already is never written over. */
@@ -33,7 +35,7 @@ export async function fromRulesFile(file: File, campaign: Campaign): Promise<Ope
     return { ok: false, reason: read.reason === "broken" && unsigned ? "no-licence" : read.reason };
   }
   // From here on it's someone else's: whoever changes it now is named after them, never instead.
-  const from = { ...read.rules, credits: read.rules.credits.map((c) => ({ ...c, what: c.what === tr("rulesFile.own") ? read.rules.name : c.what === tr("rulesFile.changes") ? tr("rulesFile.changesTo", { name: read.rules.name }) : c.what })) };
+  const from = { ...read.rules, credits: once(read.rules.credits.map((c) => ({ ...c, what: c.what === tr("rulesFile.own") ? read.rules.name : c.what === tr("rulesFile.changes") ? tr("rulesFile.changesTo", { name: read.rules.name }) : c.what }))) };
   const has = Object.values(campaign.rules ?? {}), known = has.find((r) => !OURS.includes(r.id) && same(r, from));
   const rules = known ?? { ...from, id: newId(read.rules.name, [...OURS, ...has.map((r) => r.id)]) };
   const faults = checkRules(rules).map((f) => `${"part" in f && f.part ? `${f.part}: ` : ""}${faultWords(f, rules.sheets.find((s) => s.name === f.sheet) ?? null)}`);
@@ -53,7 +55,9 @@ export const mine = (rules: Rules): RulesCredit | undefined => {
 /** The rules with the game master's name on what is theirs, after everyone whose work it's made from. */
 export function ready(rules: Rules, { name, author, licence, source }: Signature): Rules {
   const others = rules.credits.filter((c) => !OWN().includes(c.what) && c.what !== EMPTY);
-  const credits = [...others, { what: tr(others.length ? "rulesFile.changes" : "rulesFile.own"), author: author.trim(), source: source.trim() || tr("rulesFile.nowhere"), licence }];
+  const credits = once([...others, { what: tr(others.length ? "rulesFile.changes" : "rulesFile.own"), author: author.trim(), source: source.trim() || tr("rulesFile.nowhere"), licence }]);
   return { ...rules, name: name.trim(), licence: [...new Set(credits.map((c) => c.licence))].join(", "), credits };
 }
+/** Whether it can be opened again. So many names may be on it that there is no room for another. */
+export const canBeKept = (rules: Rules) => readRules(rules).ok;
 export const rulesFile = (rules: Rules) => ({ name: `${slug(rules.name)}.rules.json`, blob: new Blob([JSON.stringify(rules, null, 2)], { type: "application/json" }) });

@@ -24,6 +24,8 @@ export type NumberFieldProps = {
 };
 
 const shown = (n: number, signed?: boolean) => `${n < 0 ? "−" : signed && n > 0 ? "+" : ""}${Math.abs(n)}`;
+/** 1.1 less 1 is 0.1, not 0.10000000000000009. */
+const round = (n: number) => Number(n.toFixed(6));
 /** Written with a real minus or a hyphen, a comma or a point. */
 function written(text: string): number | null {
   const plain = text.trim().replace(/^[−–]/, "-").replace(",", ".");
@@ -52,7 +54,7 @@ export function NumberField({ label, hideLabel, lined, value, onChange, least = 
   }
   function step(by: number) {
     setDraft(null);
-    set(Math.max(least, Math.min(most, value + by)));
+    set(Math.max(least, Math.min(most, round(value + by))));
   }
   function keys(e: KeyboardEvent) {
     const by = { ArrowUp: 1, ArrowDown: -1 }[e.key];

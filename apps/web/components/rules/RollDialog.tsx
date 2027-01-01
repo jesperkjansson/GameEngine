@@ -59,6 +59,8 @@ export function RollDialog({ chosen, first, onClose, ...setup }: Props) {
   const { part, sheet, values } = setup, { roll } = part, all = ways(part, sheet, values);
   const [at, setAt] = useState(() => find(all, chosen));
   const [asked, setAsked] = useState<Record<string, string>>(() => Object.fromEntries((roll.ask ?? []).map((a) => [a.id, begin(a)])));
+  // A field settles its number on the same Enter that rolls, before the page is drawn again.
+  const latest = useRef(asked);
   const [out, setOut] = useState<{ n: number; outcome: Outcome | null }>({ n: 0, outcome: first });
   const way = all[at], { outcome } = out;
   const said = outcome && "said" in outcome ? outcome.said : "";
@@ -68,13 +70,13 @@ export function RollDialog({ chosen, first, onClose, ...setup }: Props) {
   useEffect(() => { aloud.current!.textContent = said; }, [said, out.n]);
 
   function go() {
-    const answers = Object.fromEntries((roll.ask ?? []).map((a) => [a.id, answer(a, asked[a.id]!)]));
+    const answers = Object.fromEntries((roll.ask ?? []).map((a) => [a.id, answer(a, latest.current[a.id]!)]));
     const unclear = Object.values(answers).includes(undefined);
     setOut({ n: out.n + 1, outcome: unclear ? null : perform(setup, way, answers as Record<string, number | null>) });
   }
   // Enter in a field is as good as the button.
   const enter = (e: KeyboardEvent) => { if (e.key === "Enter" && (e.target as Element).tagName === "INPUT") go(); };
-  const set = (id: string, text: string) => setAsked((a) => ({ ...a, [id]: text }));
+  const set = (id: string, text: string) => setAsked((latest.current = { ...latest.current, [id]: text }));
 
   return (
     <Dialog

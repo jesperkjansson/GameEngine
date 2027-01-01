@@ -21,6 +21,7 @@
   "sheet.why.divided": "It divides by nothing.",
   "sheet.why.not-a-number": "It needs one number and was given many.",
   "sheet.why.too-large": "The number is too large.",
+  "sheet.why.too-long": "It's worked out from too many others in a row.",
   "sheet.why.unreadable": "Its formula can't be read.",
   "sheet.why.dice": "That many dice, or such a die, can't be rolled.",
   "roll": "Roll",
@@ -93,6 +94,7 @@
   "edit.words": "Names for numbers",
   "edit.words.number": "Number",
   "edit.words.word": "Its name",
+  "edit.words.twice": "{n} has a name already, which it keeps. Write another number here.",
   "edit.words.add": "Add a name for a number",
   "edit.options": "To choose from",
   "edit.options.hint": "In a formula the first counts as 0, the next as 1, and so on.",
@@ -191,5 +193,6 @@
   "rulesFile.newer": "These rules were made with a newer version of the engine. Update this one to open them.",
   "rulesFile.no-licence": "The file doesn't say who made the rules or what others may do with them, so it can't be used. Ask whoever made it.",
   "rulesFile.too-large": "The file is too large to be rules.",
+  "rulesFile.full": "There are too many names on these rules already to add another.",
   "rulesFile.odd": "The rules are opened, but something in them doesn't add up: {what}"
 }

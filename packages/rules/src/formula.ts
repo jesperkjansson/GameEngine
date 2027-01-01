@@ -15,11 +15,12 @@ export type Problem =
   | { type: "unexpected"; word: string }
   | { type: "arguments"; fn: Fn }
   | { type: "unfinished" | "bracket" | "too-long" | "too-deep" };
-export type Parsed = { ok: true; tree: Tree } | { ok: false; at: number; problem: Problem };
+/** `steps`: how far in its innermost part lies. */
+export type Parsed = { ok: true; tree: Tree; steps: number } | { ok: false; at: number; problem: Problem };
 
 /** What a part has: a number, many (a list's column, a pool of dice), or nothing. */
 export type Got = number | number[] | null;
-export type Why = "nothing" | "divided" | "not-a-number" | "too-large";
+export type Why = "nothing" | "divided" | "not-a-number" | "too-large" | "too-long";
 export type Worked = { ok: true; value: number } | { ok: false; why: Why };
 
 const LONGEST = 20_000, MOST_PIECES = 200, DEEPEST = 20, LARGEST = 1e6;
@@ -41,12 +42,15 @@ class Stop extends Error {
 export function parse(text: string, names: Names = []): Parsed {
   if (text.length > LONGEST) return { ok: false, at: 0, problem: { type: "too-long" } };
   try {
-    return { ok: true, tree: read(text, names) };
+    const tree = read(text, names);
+    return { ok: true, tree, steps: stepsIn(tree) };
   } catch (e) {
     if (e instanceof Stop) return { ok: false, at: e.at, problem: e.problem };
     throw e;
   }
 }
+
+const stepsIn = (tree: Tree): number => 1 + Math.max(0, ...(tree[0] === "call" ? tree[2] : tree.slice(1).filter((t): t is Tree => Array.isArray(t))).map(stepsIn));
 
 function read(text: string, all: Names): Tree {
   const names = all.filter((n) => /\p{L}/u.test(n.name)).toSorted((a, b) => b.name.length - a.name.length);

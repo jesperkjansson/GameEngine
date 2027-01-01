@@ -1,5 +1,5 @@
 import * as z from "zod/mini";
-import { rulesSchema, valueSchema, type Row, type Rules, type Value, type Values } from "@gme/rules/format";
+import { LIMITS, rulesSchema, type Row, type Rules, type Value, type Values } from "@gme/rules/format";
 
 /** What a campaign is: one plain object, kept as it is in the browser and in files. */
 
@@ -157,16 +157,20 @@ function apart<T extends { id: Id }>(all: T[]): T[] {
 
 const eachOf = <T, U>(all: Record<string, T>, fn: (x: T, key: string) => U | undefined): Record<string, U> =>
   Object.fromEntries(Object.entries(all).flatMap(([key, x]) => { const y = fn(x, key); return y === undefined ? [] : [[key, y]]; }));
-const isRows = (v: Value): v is Row[] => Array.isArray(v) && typeof v[0] === "object";
-const mendValues = (values: Record<string, unknown>): Values =>
-  eachOf(values, (raw) => {
-    const read = valueSchema.safeParse(raw);
-    return read.success ? (isRows(read.data) ? apart(read.data) : read.data) : undefined;
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const isNumber = (v: unknown): v is number => typeof v === "number" && Math.abs(v) <= LIMITS.number;
+/** What was filled in. Only what can't be understood is let go of, never what stands beside it, and text may be as long as anyone writes. */
+const mendValues = (values: Record<string, unknown>, inRow = false): Values =>
+  eachOf(values, (raw): Value | undefined => {
+    if (typeof raw === "string" || isNumber(raw)) return raw;
+    if (!Array.isArray(raw)) return undefined;
+    if (!raw.some(isObject)) return raw.filter(isNumber);
+    return inRow ? undefined : apart(raw.flatMap((r: unknown): Row[] => (isObject(r) && typeof r["id"] === "string" && r["id"] && isObject(r["values"]) ? [{ id: r["id"], values: mendValues(r["values"], true) }] : [])).slice(0, LIMITS.rows));
   });
 
 function mend(raw: z.output<typeof campaign>): Campaign {
   const rules = eachOf(raw.rules ?? {}, (x, key) => { const read = rulesSchema.safeParse(x); return read.success && read.data.id === key ? read.data : undefined; });
-  const entities = eachOf(raw.entities, ({ sheets, ...e }): Entity => ({ ...e, ...(sheets && { sheets: eachOf(sheets, ({ sheet, values }) => ({ sheet, values: eachOf(values, mendValues) })) }) }));
+  const entities = eachOf(raw.entities, ({ sheets, ...e }): Entity => ({ ...e, ...(sheets && { sheets: eachOf(sheets, ({ sheet, values }) => ({ sheet, values: eachOf(values, (v) => mendValues(v)) })) }) }));
   const c: Campaign = { ...raw, version: 2, entities, rules: raw.rules && rules, rulesId: Object.hasOwn(rules, raw.rulesId ?? "") ? raw.rulesId : null };
   const has = (sceneId: Id) => Object.hasOwn(c.scenes, sceneId);
   const placed = new Set<Id>();

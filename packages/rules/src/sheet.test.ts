@@ -86,3 +86,26 @@ describe("rows", () => {
     expect(rowsOf(values, "gear")).toHaveLength(200);
   });
 });
+
+describe("a sheet made to be too much", () => {
+  const worked = (id: string, formula: string) => ({ id, name: id, type: "worked" as const, formula });
+  it("each needing the next, two hundred long, says so and doesn't fall over", () => {
+    const parts = Array.from({ length: 200 }, (_, i) => worked(`p${i}`, (i < 199 ? `{p${i + 1}}` : "1") + "+0".repeat(90)));
+    const shown = show({ id: "s", name: "S", sections: [{ id: "a", title: "", parts }] }, {});
+    expect(shown.worked("p0").ok).toBe(false);
+    expect(parts.map((p) => shown.worked(p.id))).toContainEqual({ ok: false, why: "too-long" });
+    expect(shown.worked("p199")).toEqual({ ok: true, value: 1 });
+  });
+  it("as many as anyone would make of their own still work", () => {
+    const parts = Array.from({ length: 40 }, (_, i) => worked(`p${i}`, i < 39 ? `{p${i + 1}} + 1` : "1"));
+    expect(show({ id: "s", name: "S", sections: [{ id: "a", title: "", parts }] }, {}).worked("p0")).toEqual({ ok: true, value: 40 });
+  });
+  it("columns that add each other up are worked out in no time", () => {
+    const columns = Array.from({ length: 11 }, (_, i) => worked(`c${i}`, Array.from({ length: 60 }, () => "sum({l.n})").join("+")));
+    const sheet = { id: "s", name: "S", sections: [{ id: "a", title: "", parts: [{ id: "l", name: "L", type: "list" as const, parts: [{ id: "n", name: "N", type: "number" as const }] }, { id: "m", name: "M", type: "list" as const, parts: columns }] }] };
+    const of = (list: string) => Array.from({ length: 200 }, (_, i) => ({ id: `${list}${i}`, values: { n: 1 } })), rows = of("m"), values = { l: of("l"), m: rows };
+    const from = performance.now(), shown = show(sheet, values);
+    for (const c of columns) for (const row of rows) expect(shown.worked(`m.${c.id}`, row)).toEqual({ ok: true, value: 12_000 });
+    expect(performance.now() - from).toBeLessThan(400);
+  });
+});

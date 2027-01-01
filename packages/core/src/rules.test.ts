@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { rowsOf, setValue, type Rules, type Values } from "@gme/rules";
+import { loadSet, rowsOf, setValue, type Rules, type Values } from "@gme/rules";
 import { newCampaign, parseCampaign, type Campaign } from "./campaign";
 import { toMarkdown } from "./markdown";
 import { addEntity, editEntity } from "./ops";
-import { chooseRules, editOptions, editRules, editValues, giveSheet, rulesOf, sheetOf } from "./rules";
+import { chooseRules, editOptions, editRules, editValues, giveSheet, rulesOf, sheetOf, usedIds, usedSheets } from "./rules";
 import { playerView } from "./text";
 
 const game = (id: string): Rules => ({
@@ -136,4 +136,24 @@ describe("changing what can be chosen", () => {
     expect(of(after)).toEqual([[2, [0], 0], [undefined, [0], 0]]);
   });
   it("leaves it all alone when there is no such part", () => { const { c } = made(); expect(editOptions(c, "hero", "might", ["x"], [0])).toBe(c); });
+});
+
+describe("whatever the page takes, a reload gives back", () => {
+  const back = (c: Campaign): Campaign => { const read = parseCampaign(JSON.parse(JSON.stringify(c))); if (!read.ok) throw new Error(read.reason); return read.campaign; };
+  const long = "Spell after spell. ".repeat(2000);
+  it("text of any length, also in a list", async () => {
+    const made = addEntity(chooseRules(newCampaign("x"), await loadSet("fifth")), "hero", "Ada"), { id } = made, c = editValues(made.campaign, id, (v) => ({ ...v, spells: long, gear: [{ id: "r", values: { what: long } }, { id: "s", values: { what: "Rope" } }] }));
+    expect(back(c)).toEqual(c);
+  });
+  it("one row or value that can't be doesn't cost the others", async () => {
+    const made = addEntity(chooseRules(newCampaign("x"), await loadSet("fifth")), "hero", "Ada"), { id } = made, c = editValues(made.campaign, id, () => ({ a: 5, b: { no: 1 }, c: null, rows: [{ id: "r", values: { what: "Rope", odd: {}, deep: [{ id: "x", values: {} }] } }, 7, { id: 3 }], picks: [1, "x", 2] }) as never);
+    expect(sheetOf(back(c), id)!.values).toEqual({ a: 5, rows: [{ id: "r", values: { what: "Rope" } }], picks: [1, 2] });
+  });
+});
+it("knows every id someone has something under, so a new part isn't given an old one's values", async () => {
+  const made = addEntity(chooseRules(newCampaign("x"), await loadSet("empty")), "hero", "Ada"), { id } = made, c = editValues(made.campaign, id, (v) => ({ ...v, number: 14, gear: [{ id: "r", values: { weight: 2 } }] }));
+  const sheet = sheetOf(c, id)!.sheet.id;
+  expect(usedIds(c, sheet)).toEqual(expect.arrayContaining(["number", "gear", "gear.weight"]));
+  expect(usedSheets(c)).toContain(sheet);
+  expect(usedIds(c, "other")).toEqual([]);
 });

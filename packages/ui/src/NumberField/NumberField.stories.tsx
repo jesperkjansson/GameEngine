@@ -55,6 +55,13 @@ export const OnTheWay: Story = {
     await expect(args.onChange).toHaveBeenLastCalledWith(12);
   },
 };
+export const Fractions: Story = {
+  args: { value: 1.1 },
+  play: async ({ canvas }) => {
+    await userEvent.type(field(canvas), "{ArrowDown}");
+    await expect(field(canvas).value).toBe("0.1");
+  },
+};
 export const Signed: Story = {
   args: { label: "Skill", signed: true, value: 3, word: "Good", least: -4 },
   play: async ({ canvas }) => {

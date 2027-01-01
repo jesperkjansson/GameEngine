@@ -27,6 +27,8 @@ export function newId(name: string, taken: Iterable<string>): string {
 /** What no part, question or pool of dice on a sheet may be called again. */
 export const taken = (sheet: Sheet): string[] => ["it", "total", ...partsOf(sheet).flatMap((p) => [p.id, ...(p.type === "roll" ? [...(p.roll.ask ?? []), ...p.roll.dice].map((x) => x.id) : [])])];
 
+/** Without spaces nobody sees. */
+export const tidyName = (name: string): string => name.trim().replace(/\s+/g, " ");
 const named = (name: string) => name.slice(0, LIMITS.name);
 const inSheet = (rules: Rules, sheetId: string, fn: (s: Sheet) => Sheet): Rules => ({ ...rules, sheets: rules.sheets.map((s) => (s.id === sheetId ? fn(s) : s)) });
 const inParts = (sheet: Sheet, fn: (parts: Part[], section: Section) => Part[]): Sheet => ({ ...sheet, sections: sheet.sections.map((s) => ({ ...s, parts: fn(s.parts, s) })) });
@@ -45,9 +47,10 @@ function swapped<T>(all: T[], from: number, by: number): T[] {
 
 // Sheets and sections
 
-export function addSheet(rules: Rules, name: string): Added {
+/** `used`: ids that someone has something under, though what had them is gone. */
+export function addSheet(rules: Rules, name: string, used: string[] = []): Added {
   if (rules.sheets.length >= LIMITS.sheets) return { rules, id: rules.sheets.at(-1)!.id };
-  const id = newId(name, rules.sheets.map((s) => s.id));
+  const id = newId(name, [...used, ...rules.sheets.map((s) => s.id)]);
   return { rules: { ...rules, sheets: [...rules.sheets, { id, name: named(name), sections: [{ id: "first", title: "", parts: [] }] }] }, id };
 }
 export const editSheet = (rules: Rules, sheetId: string, name: string): Rules => inSheet(rules, sheetId, (s) => ({ ...s, name: named(name) }));
@@ -86,16 +89,16 @@ function fresh(type: Part["type"], id: string, name: string, used: string[]): Pa
     }
   }
 }
-export function addPart(rules: Rules, sheetId: string, sectionId: string, type: Part["type"], name: string): Added {
+export function addPart(rules: Rules, sheetId: string, sectionId: string, type: Part["type"], name: string, gone: string[] = []): Added {
   const sheet = rules.sheets.find((s) => s.id === sheetId);
   if (!sheet?.sections.some((s) => s.id === sectionId) || partsOf(sheet).length >= LIMITS.parts) return { rules, id: "" };
-  const used = taken(sheet), id = newId(name, used), part = fresh(type, id, name, used);
+  const used = [...taken(sheet), ...gone], id = newId(name, used), part = fresh(type, id, name, used);
   return { rules: inSheet(rules, sheetId, (s) => inParts(s, (parts, section) => (section.id === sectionId ? [...parts, part] : parts))), id };
 }
-export function addColumn(rules: Rules, sheetId: string, listId: string, type: CellType, name: string): Added {
+export function addColumn(rules: Rules, sheetId: string, listId: string, type: CellType, name: string, gone: string[] = []): Added {
   const sheet = rules.sheets.find((s) => s.id === sheetId), list = sheet && findPart(sheet, listId);
   if (list?.type !== "list" || list.parts.length >= LIMITS.columns) return { rules, id: "" };
-  const id = newId(name, list.parts.map((c) => c.id)), cell = fresh(type, id, name, []) as Cell;
+  const id = newId(name, [...list.parts.map((c) => c.id), ...gone.flatMap((g) => (g.startsWith(`${listId}.`) ? [g.slice(listId.length + 1)] : []))]), cell = fresh(type, id, name, []) as Cell;
   return { rules: inSheet(rules, sheetId, (s) => inPart(s, listId, (p) => ({ ...p, parts: [...(p as List).parts, cell] }))), id: `${listId}.${id}` };
 }
 
@@ -189,7 +192,7 @@ export function namesFor(sheet: Sheet, id: string, itself = false): Names {
   });
   if (self?.type === "roll") names.unshift(...ofRoll(self));
   const seen = new Map<string, number>();
-  return names.map((n) => {
+  return names.map(({ id, name }) => ({ id, name: tidyName(name) })).map((n) => {
     const key = n.name.toLowerCase(), nth = (seen.get(key) ?? 0) + 1;
     seen.set(key, nth);
     return nth === 1 ? n : { ...n, name: `${n.name} (${nth})` };
@@ -212,15 +215,20 @@ export function formulaTo(formula: string, names: Names): string {
   const read = readFormula(formula);
   return read.ok ? write(read.tree, names) : formula;
 }
+/** With ids for names, so that a fault is the same fault whatever things are called. */
+const unnamed = (rules: Rules): Rules => ({
+  ...rules,
+  sheets: rules.sheets.map((s) => ({ ...inParts(s, (parts) => parts.map((p) => (p.type === "list" ? { ...p, name: p.id, parts: p.parts.map((c) => ({ ...c, name: `${p.id}.${c.id}` })) } : { ...p, name: p.id }))), name: s.id })),
+});
 /** What was looked through after one change is what the next is compared with. */
-const seen = new WeakMap<Rules, Fault[]>();
-function faultsOf(rules: Rules): Fault[] {
-  const faults = seen.get(rules) ?? checkRules(rules);
+const seen = new WeakMap<Rules, string[]>();
+function faultsOf(rules: Rules): string[] {
+  const faults = seen.get(rules) ?? checkRules(unnamed(rules)).map((f) => JSON.stringify(f));
   seen.set(rules, faults);
   return faults;
 }
 /** What a change would break that wasn't broken before. */
 export function newFault(before: Rules, after: Rules): Fault | null {
-  const had = new Set(faultsOf(before).map((f) => JSON.stringify(f)));
-  return faultsOf(after).find((f) => !had.has(JSON.stringify(f))) ?? null;
+  const had = new Set(faultsOf(before)), at = faultsOf(after).findIndex((f) => !had.has(f));
+  return at < 0 ? null : checkRules(after)[at]!; // the same, in the same order, with the names people see
 }

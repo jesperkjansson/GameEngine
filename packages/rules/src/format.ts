@@ -52,7 +52,7 @@ export type Sheet = { id: string; name: string; sections: Section[] };
 export type RulesCredit = { what: string; author: string; source: string; licence: string; /** Word for word as the source asks for it. */ notice?: string | undefined; changes?: string | undefined };
 export type Rules = { format: "gme-rules"; version: 1; id: string; name: string; about: string; licence: string; credits: RulesCredit[]; sheets: Sheet[] };
 
-export const LIMITS = { sheets: 8, sections: 20, parts: 200, columns: 12, rows: 200, options: 60, name: 60, text: 10_000, number: 1e6, clock: 24, dice: 50, sides: 1000 } as const;
+export const LIMITS = { sheets: 8, sections: 20, parts: 200, columns: 12, rows: 200, options: 60, name: 60, text: 10_000, number: 1e6, clock: 24, dice: 50, sides: 1000, credits: 100 } as const;
 
 const text = (most: number) => z.string().check(z.maxLength(most));
 const filled = (most: number) => text(most).check(z.refine((s) => s.trim() !== ""));
@@ -110,8 +110,8 @@ export const rulesSchema: z.ZodMiniType<Rules> = z.object({
   id,
   name: filled(LIMITS.name),
   about: text(600),
-  licence: filled(200),
-  credits: list(z.object({ what: filled(200), author: filled(600), source: filled(300), licence: filled(200), notice: z.optional(text(2000)), changes: z.optional(text(1000)) }), 20, 1),
+  licence: filled(5000), // each of its credits' licences
+  credits: list(z.object({ what: filled(200), author: filled(600), source: filled(300), licence: filled(200), notice: z.optional(text(2000)), changes: z.optional(text(1000)) }), LIMITS.credits, 1),
   sheets: list(sheet, LIMITS.sheets, 1),
 });
 

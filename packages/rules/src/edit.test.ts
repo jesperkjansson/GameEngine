@@ -163,3 +163,21 @@ it("any changes one after another leave something that can be opened", () => {
     expect(checkRules(r).filter((f) => f.type === "twice")).toEqual([]);
   }
 });
+
+it("new things don't take an id that someone has something under", () => {
+  const r = small();
+  expect(addPart(r, "hero", "main", "number", "Number", ["number", "number-2"]).id).toBe("number-3");
+  expect(addSheet(r, "Ship", ["ship"]).id).toBe("ship-2");
+  const list = addPart(r, "hero", "main", "list", "Gear");
+  expect(addColumn(list.rules, "hero", list.id, "number", "Number", [`${list.id}.number`, "number-2"]).id).toBe(`${list.id}.number-2`);
+});
+it("what was broken before doesn't stop anything from being given a name", () => {
+  const broken = removePart(small(), "hero", "might");
+  expect(newFault(broken, rename(broken, "hero", "bonus", "Extra"))).toBeNull();
+  expect(newFault(broken, editSheet(broken, "hero", "Person"))).toBeNull();
+});
+it("a space nobody sees in a name makes no difference in a formula", () => {
+  const r = rename(small(), "hero", "might", " Great  might "), names = namesFor(r.sheets[0]!, "bonus");
+  expect(formulaFrom("(Great might-10)/2", names)).toEqual({ ok: true, formula: "({might} - 10) / 2" });
+  expect(formulaTo("{might} + 1", names)).toBe("Great might + 1");
+});

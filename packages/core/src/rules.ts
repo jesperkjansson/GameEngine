@@ -49,6 +49,14 @@ export function editValues(c: Campaign, id: Id, fn: (values: Values) => Values):
   return { ...c, entities: { ...c.entities, [id]: { ...entity, sheets: { ...entity.sheets, [has.rules.id]: { ...mine, values: { ...mine.values, [has.sheet.id]: fn(has.values) } } } } } };
 }
 
+/** Every sheet someone has something on, also those that are gone from the rules. */
+const filledIn = (c: Campaign): { sheet: string; values: Values }[] =>
+  c.rulesId === null ? [] : Object.values(c.entities).flatMap((e) => Object.entries(own(e.sheets ?? {}, c.rulesId)?.values ?? {}).map(([sheet, values]) => ({ sheet, values })));
+/** What a new kind of sheet, or a new part, may not be called: someone would find an old one's values in it. */
+export const usedSheets = (c: Campaign): string[] => [...new Set(filledIn(c).map((f) => f.sheet))];
+export const usedIds = (c: Campaign, sheetId: string): string[] =>
+  [...new Set(filledIn(c).filter((f) => f.sheet === sheetId).flatMap(({ values }) => Object.keys(values).flatMap((id) => [id, ...rowsOf(values, id).flatMap((row) => Object.keys(row.values).map((column) => `${id}.${column}`))])))];
+
 /** Changes the campaign's own copy of its rules, for every sheet at once. */
 export function editRules(c: Campaign, fn: (rules: Rules) => Rules): Campaign {
   const rules = rulesOf(c);

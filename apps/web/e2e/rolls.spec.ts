@@ -137,3 +137,13 @@ test("a roll fits a small phone and can be read", async ({ page }) => {
   await noSidewaysScroll(page);
   expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0]!.html}`)).toEqual([]);
 });
+
+test("Enter rolls what the field settles on", async ({ page }) => {
+  await sheetFor(page, "empty");
+  await page.getByRole("region", { name: "Sheet" }).getByRole("button", { name: "Roll dice" }).click();
+  const many = page.getByRole("dialog").getByRole("spinbutton", { name: "How many dice" });
+  await many.fill("60");
+  await many.press("Enter");
+  await expect(many).toHaveValue("50");
+  expect((await page.getByRole("dialog").getByRole("status").textContent())!.match(/\d+/g)!.length).toBeGreaterThanOrEqual(50);
+});

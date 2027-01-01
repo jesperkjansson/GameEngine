@@ -1,13 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
-import { editRules, giveSheet, type Id } from "@gme/core";
+import { editRules, giveSheet, usedSheets, type Id } from "@gme/core";
 import { readRules, type Rules, type Sheet, type Shown, type Values } from "@gme/rules";
 import { addPart, addSection, addSheet, editSection, editSheet, moveSection, newFault, removeSection, removeSheet, usedBy } from "@gme/rules/edit";
-import { Button, Dialog, IconButton, TextField } from "@gme/ui";
+import { Button, Dialog, IconButton } from "@gme/ui";
 import { faultWords } from "@/lib/formula";
 import { tr } from "@/lib/rulesWords";
 import { useCampaign } from "@/lib/store";
+import { Kept } from "./EditFields";
 import { CELLS } from "./EditPart";
 import { OpenedContext, Rows } from "./EditRows";
 import { EditingContext, type Editing } from "./editing";
@@ -61,20 +62,20 @@ export function EditSheet({ id, rules, sheet, values, shown, who }: { id: Id; ru
             return (
               <div key={section.id} role="group" aria-label={title} className={s.section}>
                 <div className={s.heading} data-place={`section:${section.id}`}>
-                  <TextField hideLabel look="line" label={tr("edit.section")} placeholder={tr("edit.section.none")} value={section.title} onChange={(v) => editing.change((r) => editSection(r, sheet.id, section.id, v), `rules:${sheet.id}:section:${section.id}`)} />
+                  <Kept isName hideLabel look="line" label={tr("edit.section")} placeholder={tr("edit.section.none")} value={section.title} onKeep={(v) => editing.change((r) => editSection(r, sheet.id, section.id, v), `rules:${sheet.id}:section:${section.id}`)} />
                   <IconButton label={tr("edit.options.up", { name: title })} icon={<ArrowUp />} isDisabled={i === 0} onPress={() => swap(section.id, -1)} />
                   <IconButton label={`${title}: ${tr("edit.down")}`} icon={<ArrowDown />} isDisabled={i === sheet.sections.length - 1} onPress={() => swap(section.id, 1)} />
                   <IconButton label={tr("edit.options.remove", { name: title })} icon={<X />} onPress={() => { if (section.parts.length) setAsking({ id: section.id, name: title, by: usedBy(sheet, section.parts.map((p) => p.id)) }); else remove(section.id); }} />
                 </div>
-                <Rows parts={section.parts} place={`add:section:${section.id}`} name={section.title} kinds={KINDS} add={(r, type, name) => addPart(r, sheet.id, section.id, type, name)} />
+                <Rows parts={section.parts} place={`add:section:${section.id}`} name={section.title} kinds={KINDS} add={(r, type, name, used) => addPart(r, sheet.id, section.id, type, name, used)} />
               </div>
             );
           })}
           <div data-place="section:add"><Button onPress={() => { const added = addSection(rules, sheet.id, tr("edit.section.new")); if (!editing.change(() => added.rules)) focus(`section:${added.id}`); }}><Plus aria-hidden />{tr("edit.section.add")}</Button></div>
           <div className={s.kinds}>
-            <TextField label={tr("edit.sheet")} value={sheet.name} onChange={(v) => editing.change((r) => editSheet(r, sheet.id, v), `rules:${sheet.id}:name`)} />
+            <Kept isName label={tr("edit.sheet")} value={sheet.name} onKeep={(v) => editing.change((r) => editSheet(r, sheet.id, v), `rules:${sheet.id}:name`)} />
             <div className={s.buttons}>
-              <Button kind="quiet" onPress={() => campaign((c) => { const added = addSheet(rules, tr("edit.sheet.new", { n: rules.sheets.length + 1 })); return giveSheet(editRules(c, () => added.rules), id, added.id); })}><Plus aria-hidden />{tr("edit.sheet.add")}</Button>
+              <Button kind="quiet" onPress={() => campaign((c) => { const added = addSheet(rules, tr("edit.sheet.new", { n: rules.sheets.length + 1 }), usedSheets(c)); return giveSheet(editRules(c, () => added.rules), id, added.id); })}><Plus aria-hidden />{tr("edit.sheet.add")}</Button>
               {rules.sheets.length > 1 && <Button kind="quiet" onPress={() => campaign((c) => { const left = removeSheet(rules, sheet.id); return giveSheet(editRules(c, () => left), id, left.sheets[0]!.id); })}>{tr("edit.sheet.remove")}</Button>}
             </div>
           </div>
