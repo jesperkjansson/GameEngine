@@ -1,0 +1,60 @@
+{
+  "id": "evening",
+  "name": "One evening's adventure",
+  "about": "Five steps from the first sign of trouble to what they win. The quickest way to a game.",
+  "length": "One session",
+  "chapters": [""],
+  "questions": [
+    {
+      "id": "place",
+      "ask": "Where does it happen?",
+      "examples": ["Redhill, a town with one road in", "The old lighthouse, empty for years", "A market that is only open at night"],
+      "ideas": "place"
+    },
+    {
+      "id": "wrong",
+      "ask": "What has gone wrong there?",
+      "lead": { "text": "The heroes have just arrived in {place}.", "without": "The heroes have just arrived." },
+      "examples": ["Someone has been missing since last night", "The well has run dry", "A wedding guest no one invited"],
+      "ideas": "trouble"
+    },
+    {
+      "id": "asker",
+      "ask": "Who asks for help?",
+      "lead": { "text": "Not everyone in {place} dares to say it out loud.", "without": "Not everyone dares to say it out loud." },
+      "examples": ["Tessa, who runs the inn", "Old Marek, who never asks for anything", "Jon, aged nine, with all his savings"],
+      "ideas": "person"
+    },
+    {
+      "id": "first",
+      "ask": "What stands in the way first?",
+      "lead": { "text": "{asker} points out the way. It doesn't look easy.", "without": "They know where to go. It doesn't look easy." },
+      "examples": ["A guard who can't be bribed", "A bridge that won't hold them all", "A door with no handle"],
+      "ideas": "obstacle"
+    },
+    {
+      "id": "worse",
+      "ask": "What makes it worse?",
+      "lead": { "text": "Just as it seems to be going well…", "without": "Just as it seems to be going well…" },
+      "examples": ["Someone else is after the same thing", "The way back closes behind them", "They were told a lie"],
+      "ideas": "setback"
+    },
+    {
+      "id": "end",
+      "ask": "What is at the end, and what do they win?",
+      "lead": { "text": "This is what the whole evening has led to.", "without": "This is what the whole evening has led to." },
+      "fields": ["At the end", "What they win"],
+      "examples": ["The one behind it all, and no way out", "A choice between two friends", "A promise from someone powerful", "The truth about the old days"],
+      "ideas": ["finale", "reward"]
+    }
+  ],
+  "things": [
+    { "key": "place", "type": "place", "from": "place", "title": "The place", "col": 0, "row": 0, "asks": ["What do you see, hear and smell when you arrive?"] },
+    { "key": "start", "type": "scene", "from": "wrong", "title": "Something is wrong", "col": 0, "row": 2, "holds": ["place", "asker"], "leads": ["way"], "asks": ["What is happening right now, as the heroes step in?"] },
+    { "key": "asker", "type": "person", "from": "asker", "title": "The one who asks for help", "col": 0, "row": 4, "asks": ["What aren't they telling the heroes?"] },
+    { "key": "way", "type": "scene", "from": "first", "title": "The first thing in the way", "col": 1, "row": 1, "leads": ["worse"], "asks": ["What are two different ways past this?"] },
+    { "key": "worse", "type": "scene", "from": "worse", "title": "It gets worse", "col": 2, "row": 3, "leads": ["end"], "asks": ["What can the heroes lose here?"] },
+    { "key": "end", "type": "scene", "from": "end.0", "title": "The big moment", "col": 3, "row": 1, "leads": ["after"], "asks": ["What happens if the heroes fail?"] },
+    { "key": "after", "type": "scene", "from": "end.1", "as": "text", "title": "Afterwards", "col": 4, "row": 2, "asks": ["What loose end could lead to another evening?"] }
+  ]
+}

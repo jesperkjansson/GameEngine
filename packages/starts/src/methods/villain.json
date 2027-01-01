@@ -1,0 +1,67 @@
+{
+  "id": "villain",
+  "name": "A villain with a plan",
+  "about": "Someone wants something badly, and things happen step by step unless they are stopped.",
+  "length": "A few sessions",
+  "chapters": [""],
+  "questions": [
+    {
+      "id": "who",
+      "ask": "Who wants something they shouldn't have?",
+      "examples": ["Lady Corvane, whom nobody says no to", "Aldous, a healer who lost a patient", "The mayor, loved by everyone"],
+      "ideas": "person"
+    },
+    {
+      "id": "want",
+      "ask": "What do they want, and why do they think they're right?",
+      "lead": { "text": "Nobody thinks of themselves as the villain. {who} doesn't either.", "without": "Nobody thinks of themselves as the villain." },
+      "examples": ["To bring back someone who died, whatever it costs", "To rule the town, as no one else keeps it safe", "To be paid what they are owed, by everyone"],
+      "ideas": "goal"
+    },
+    {
+      "id": "helpers",
+      "ask": "Who helps them?",
+      "lead": { "text": "{who} can't do this alone.", "without": "They can't do this alone." },
+      "examples": ["The night watch, paid to look away", "Three cousins who owe a favour", "A choir that meets in the cellar"],
+      "ideas": "group"
+    },
+    {
+      "id": "sign",
+      "ask": "What is the first sign?",
+      "lead": { "text": "It has already begun. Most people think nothing of it.", "without": "It has already begun. Most people think nothing of it." },
+      "examples": ["The bells have been taken down", "Someone buys every lamp in town", "A friend stops answering letters"],
+      "ideas": "trouble"
+    },
+    {
+      "id": "next",
+      "ask": "What happens next, if no one stops them?",
+      "lead": { "text": "Two more steps, each worse than the one before.", "without": "Two more steps, each worse than the one before." },
+      "fields": ["After that", "And then"],
+      "examples": ["The gates are closed at sunset", "The only witness disappears", "People start to take sides", "A trusted friend changes sides"],
+      "ideas": "step"
+    },
+    {
+      "id": "win",
+      "ask": "How does it end if they win?",
+      "lead": { "text": "This is what the heroes are racing against.", "without": "This is what the heroes are racing against." },
+      "examples": ["Nobody remembers that the town was ever free", "The sea takes the harbour", "Everyone obeys, and calls it peace"],
+      "ideas": "doom"
+    },
+    {
+      "id": "stopper",
+      "ask": "Who could stop them, but doesn't dare?",
+      "lead": { "text": "Somebody close to {who} knows enough.", "without": "Somebody knows enough." },
+      "examples": ["Her brother, who still hopes she'll change", "The old judge, who made a mistake once", "Pim, who delivers the letters"],
+      "ideas": "person"
+    }
+  ],
+  "things": [
+    { "key": "who", "type": "person", "from": "who", "secret": "want", "title": "The villain", "col": 2, "row": 0, "asks": ["What do people like about them?"] },
+    { "key": "sign", "type": "scene", "from": "sign", "title": "The first sign", "col": 0, "row": 1, "holds": ["helpers"], "leads": ["second"], "asks": ["How does this touch someone the heroes care about?"] },
+    { "key": "helpers", "type": "group", "from": "helpers", "title": "The helpers", "col": 0, "row": 3, "asks": ["Why do they help, and what would make them stop?"] },
+    { "key": "second", "type": "scene", "from": "next.0", "title": "It goes further", "col": 1, "row": 2, "holds": ["stopper"], "leads": ["third"], "asks": ["What changes in the world, whether the heroes act or not?"] },
+    { "key": "stopper", "type": "person", "from": "stopper", "title": "The one who doesn't dare", "col": 1, "row": 4, "asks": ["What would give them courage?"] },
+    { "key": "third", "type": "scene", "from": "next.1", "title": "Almost too late", "col": 2, "row": 2, "holds": ["who"], "leads": ["last"], "asks": ["What does the villain offer the heroes?"] },
+    { "key": "last", "type": "scene", "secret": "win", "title": "The last step", "col": 3, "row": 1, "asks": ["What can still be done to stop it?"] }
+  ]
+}

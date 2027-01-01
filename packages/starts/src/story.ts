@@ -39,8 +39,8 @@ function said(m: Method, a: Answers, t: Thing): Said {
   return isShort(rest, NOTE) || !rest ? { title: name, note: rest, text: more } : { title: name, note: "", text: [rest, ...more] };
 }
 
-/** "The Hotel Astoria" in the middle of a sentence. */
-const midway = (name: string) => name.replace(/^(The|An?) (?=.)/, (_, article: string) => `${article.toLowerCase()} `);
+/** "The Hotel Astoria", or "A great library", in the middle of a sentence and no longer new. */
+const midway = (name: string) => name.replace(/^(The|An?) (?=.)/, "the ");
 
 export function lead(m: Method, question: number, a: Answers): string {
   const line = m.questions[question]?.lead;

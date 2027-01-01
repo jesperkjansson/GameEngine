@@ -1,0 +1,570 @@
+{
+  "id": "fantasy",
+  "credits": [
+    {"what": "Ideas written for this engine", "author": "The Game Master engine", "source": "https://github.com/jesperkjansson/GameEngine", "licence": "Unlicense", "own": true},
+    {"what": "Ironsworn", "author": "Shawn Tomkin", "source": "https://www.ironswornrpg.com", "licence": "CC-BY-4.0", "notice": "This work is based on Ironsworn (found at www.ironswornrpg.com), created by Shawn Tomkin, and licensed for our use under the Creative Commons Attribution 4.0 International license.", "changes": "Chosen and shortened, and put together in our own ways."},
+    {"what": "The Lazy GM's Resource Document", "author": "Michael E. Shea", "source": "https://slyflourish.com/lazy_gm_resource_document.html", "licence": "CC-BY-4.0", "notice": "This work includes material taken from the Lazy GM's Resource Document by Michael E. Shea of SlyFlourish.com, available under a Creative Commons Attribution 4.0 International License.", "changes": "Chosen and shortened, and put together in our own ways."}
+  ],
+  "ideas": {
+    "place": ["{town}, {townIs}", "{town}, {townIs}", "{start}, {townIs}"],
+    "trouble": ["{trouble}", "{trouble}", "{trouble2}"],
+    "person": ["{name}, {a} {nature} {role}", "{name2} {byname}, {a} {nature} {role}", "{name}, {who}", "{name2} {byname}, {who}"],
+    "group": ["{group}, {groupIs}", "{group2}, {groupIs}"],
+    "goal": ["{goal}", "{anyGoal}"],
+    "obstacle": ["{obstacle}", "{anyObstacle}"],
+    "setback": ["{setback}", "{anySetback}"],
+    "secret": ["{secret}", "{anySecret}"],
+    "clue": ["{clue}", "{anyClue}"],
+    "find": ["{find}"],
+    "step": ["{step}"],
+    "doom": ["{doom}"],
+    "finale": ["{finale}"],
+    "reward": ["{reward}", "{anyReward}"],
+    "turn": ["{turn}"],
+    "price": ["{price}"],
+    "choice": ["{choice}"],
+    "after": ["{after}"]
+  },
+  "lists": {
+    "town": {
+      "credit": 1,
+      "items": [
+        "Highmount", "Brackwater", "Frostwood", "Redcrest", "Grimtree", "Stoneford", "Deepwater", "Whitefall", "Graycliff", "Three Rivers", "Whitebridge", "Lonefort", "Highcairn", "Darkwell", "Timberwall", "Thornhall", "Cinderhome", "Ravencliff", "Bearmark", "Wolfcrag", "Eaglespire", "Foxhollow", "Elderwatch", "Elkfield", "Fool's Fall", "Firstmeet", "Lostwater", "Lastmarch", "Winterhome", "Windhaven", "Stormrest", "Duskmoor", "Icebreak", "Summersong"
+      ]
+    },
+    "townIs": {
+      "credit": 0,
+      "items": [
+        "a village at the end of the road",
+        "a town with walls far too large for it",
+        "where the river turns black in autumn",
+        "built on the back of something older",
+        "a market town that closes its doors at dusk",
+        "where two roads meet and nobody stays",
+        "a harbour that freezes in winter",
+        "ruled by three families who don't speak",
+        "known for its bells",
+        "where strangers are counted",
+        "half empty since the war",
+        "on an island that isn't always there"
+      ]
+    },
+    "start": {
+      "credit": 2,
+      "items": [
+        "A mining outpost",
+        "A frontier outpost",
+        "A holy temple",
+        "A fortress under siege",
+        "A great library",
+        "A crumbling fortress",
+        "An adventurers' guild",
+        "The beach by a recent shipwreck"
+      ]
+    },
+    "trouble": {
+      "credit": 1,
+      "items": [
+        "Strangers are turned away at the gate",
+        "An old wound between two families is reopened",
+        "Something important is lost",
+        "Someone is missing",
+        "The mine has stopped",
+        "A debt comes due",
+        "An innocent is accused",
+        "The raiders are back",
+        "The caravan never arrived",
+        "A dark secret is out",
+        "A beast is on the hunt",
+        "The truce is broken",
+        "The trade road is blocked",
+        "A dangerous tradition begins again",
+        "The stores are almost empty",
+        "The leader has fallen"
+      ]
+    },
+    "trouble2": {
+      "credit": 0,
+      "items": [
+        "The dead are seen walking on the moor",
+        "The well has started to whisper",
+        "It hasn't been light for two days",
+        "All the swords in town are rusting",
+        "The river runs the wrong way",
+        "A tree has grown through the hall overnight"
+      ]
+    },
+    "name": {
+      "credit": 1,
+      "items": [
+        "Solana", "Keelan", "Cadigan", "Kodroth", "Katja", "Artiga", "Bastien", "Maura", "Haleema", "Abella", "Wulan", "Farina", "Pearce", "Wynne", "Aeddon", "Khinara", "Milla", "Nakata", "Kynan", "Kiah", "Jaggar", "Beca", "Ikram", "Melia", "Sidan", "Deshi", "Tessa", "Sibila", "Morien", "Mona", "Padma", "Naila", "Cera", "Zhan", "Kaivan", "Valeri", "Edda", "Lestara", "Elstan", "Saskia", "Caldas", "Serene", "Themon", "Alban", "Jelma", "Nadira", "Amara", "Razeena", "Mira", "Perella", "Myrick", "Qamar", "Kormak", "Brynn", "Tegan", "Pendry", "Fanir", "Emelyn", "Leela", "Temir", "Sabine"
+      ]
+    },
+    "nature": {
+      "credit": 1,
+      "items": [
+        "stoic", "generous", "smug", "clever", "brave", "bold", "jealous", "angry", "suspicious", "talented", "ambitious", "proud", "stern", "wary", "quirky", "cheery", "stingy", "timid", "wild", "bitter", "cunning", "remorseful", "kind", "charming", "cautious", "resourceful", "weary", "wounded", "anxious", "quiet", "honest", "infamous", "reclusive", "confident", "friendly", "wise", "young", "loyal", "stubborn", "greedy", "old"
+      ]
+    },
+    "role": {
+      "credit": 1,
+      "items": [
+        "healer", "bandit", "guide", "miner", "mercenary", "outcast", "forester", "traveller", "mystic", "priest", "sailor", "pilgrim", "thief", "forager", "guard", "artisan", "scout", "herder", "fisher", "warrior", "hunter", "raider", "trader", "farmer", "singer"
+      ]
+    },
+    "name2": {
+      "credit": 2,
+      "items": [
+        "Osborne", "Halstein", "Rycheld", "Symond", "Tansa", "Beneger", "Vesta", "Avelin", "Sighard", "Somerhild", "Radolf", "Judithe", "Sulen", "Cullive", "Arnald", "Gerland", "Lowell", "Bellinda", "Leofwen", "Hildegard", "Raffe", "Meryll", "Godebert", "Randwulf", "Bryde", "Sabra", "Hilda", "Reothine", "Jeger", "Albin", "Isemeine", "Toril", "Aisa", "Turstin", "Margry", "Taran", "Cunovin", "Florens", "Wynefreede"
+      ]
+    },
+    "byname": {
+      "credit": 2,
+      "items": [
+        "Brightwhisper", "Redspur", "Goosewalker", "Goldbane", "Thornhelm", "Swordbuckle", "Graywillow", "Cloudlover", "Sharpwhisker", "Macebound", "Fireheart", "Anvilcloud", "Lightblade", "Whitetail", "Bronzestone", "Moongazer", "Catfinger", "Lawknocker", "Rainsoother", "Swiftcaller", "Mudteeth", "Flamestar", "Millhand"
+      ]
+    },
+    "who": {
+      "credit": 0,
+      "items": [
+        "who hasn't slept for three nights",
+        "who knows everyone's name",
+        "who used to be someone else",
+        "who never sits with their back to a door",
+        "who laughs at the wrong moment",
+        "who owes the wrong person a favour",
+        "who is waiting for a letter",
+        "who has never told anyone why they came",
+        "who keeps a list of everything",
+        "who says less than they know",
+        "who once did something brave",
+        "who always pays in exact change",
+        "who lost something here long ago",
+        "who can't say no",
+        "who is leaving tomorrow",
+        "who remembers every face",
+        "who sings when they're afraid",
+        "who has just come into money",
+        "who sees more than they let on",
+        "who was there the last time it happened"
+      ]
+    },
+    "group": {
+      "credit": 2,
+      "items": [
+        "The thieves' guild",
+        "The mages' guild",
+        "A mercenary army",
+        "Rival adventurers",
+        "A cult that waits for the last day",
+        "A noble lord and his men"
+      ]
+    },
+    "groupIs": {
+      "credit": 0,
+      "items": [
+        "who swore an oath they regret",
+        "who are paid twice what they're worth",
+        "who wear the same grey cloak",
+        "who were promised land",
+        "who have nowhere else to go",
+        "who think it's all for the king"
+      ]
+    },
+    "group2": {
+      "credit": 0,
+      "items": [
+        "The Ferrymen",
+        "The Lanternbearers",
+        "The Silent Order",
+        "The Seven of Ashmoor",
+        "The Wolfsworn",
+        "The King's Tallymen",
+        "The Sisters of the Well",
+        "The Crowfeeders"
+      ]
+    },
+    "goal": {
+      "credit": 0,
+      "items": [
+        "To wake what sleeps under the mountain, and be its master",
+        "To sit on a throne that was stolen from their family",
+        "To break the peace, as war made them someone",
+        "To live for ever, and never be alone in it",
+        "To close the last door to the other side",
+        "To own every well, and then the water",
+        "To make the old gods listen again",
+        "To undo a curse by passing it on",
+        "To gather the nine keys before winter",
+        "To burn the one book that tells the truth"
+      ]
+    },
+    "anyGoal": {
+      "credit": 0,
+      "items": [
+        "To bring back someone who died, whatever it costs",
+        "To be paid what they are owed, by everyone",
+        "To keep a terrible secret, for everybody's good",
+        "To be remembered, as their family never was",
+        "To prove that they were right all along",
+        "To make sure that nobody is ever hurt like that again",
+        "To get even with those who stood by and watched",
+        "To hold on to what they have, as it's slipping away",
+        "To finish what their teacher began",
+        "To make everyone as safe as birds in a cage"
+      ]
+    },
+    "obstacle": {
+      "credit": 0,
+      "items": [
+        "A river too wild to cross",
+        "A gate that opens to a song",
+        "A beast that guards what it doesn't understand",
+        "Thorns that grow back as they're cut",
+        "A maze where the walls move at night",
+        "A knight who has sworn that none shall pass",
+        "Mist that leads everyone back to where they began",
+        "A dragon's shadow, and maybe the dragon",
+        "A ferryman who wants a memory as payment",
+        "Statues that turn their heads"
+      ]
+    },
+    "anyObstacle": {
+      "credit": 0,
+      "items": [
+        "A guard who can't be bribed",
+        "A bridge that won't hold them all",
+        "Someone who remembers them, and not fondly",
+        "A door that opens only from the inside",
+        "A crowd that mustn't know why they're here",
+        "A toll that isn't paid in money",
+        "Two people who each tell a different story",
+        "A way in that is only open for an hour",
+        "Somebody asleep right where they need to pass",
+        "A question they have to answer truthfully"
+      ]
+    },
+    "setback": {
+      "credit": 0,
+      "items": [
+        "The map was drawn by the enemy",
+        "The sword breaks at the first blow",
+        "The spell wakes the wrong one",
+        "Winter comes a month early",
+        "The king believes the traitor",
+        "The guide has been dead for years",
+        "The army at the gates isn't coming to help",
+        "The curse passes to one of them",
+        "The oath they swore binds them to the enemy",
+        "The mountain begins to move"
+      ]
+    },
+    "anySetback": {
+      "credit": 0,
+      "items": [
+        "The one they trusted was lying all along",
+        "They are caught, and the plan with them",
+        "They come too late",
+        "Someone else is after the same thing",
+        "What they were looking for isn't here",
+        "They have led the enemy straight to it",
+        "The way back closes behind them",
+        "One of them changes sides",
+        "It was all to get them away from home",
+        "They won, and that was the mistake"
+      ]
+    },
+    "secret": {
+      "credit": 0,
+      "items": [
+        "The old king never died, and he isn't old any more",
+        "The hero in the songs was the one who did it",
+        "The curse was a bargain, and someone here made it",
+        "The beast is someone's child, and they know it",
+        "The god they pray to has been gone for years",
+        "The war was started by a forged letter",
+        "The chosen one was swapped as a baby",
+        "The treasure is what keeps it asleep",
+        "The mage's apprentice has worn his face since spring",
+        "The ghost is telling the truth"
+      ]
+    },
+    "anySecret": {
+      "credit": 0,
+      "items": [
+        "It was an accident, and someone panicked",
+        "It was done for money, and it went too far",
+        "It was done out of love, and that made it worse",
+        "Two people did it, and neither knows about the other",
+        "It was meant for someone else",
+        "The one who asked for help is the one who did it",
+        "It happened long ago, and someone has found out",
+        "Everybody here had a part in it",
+        "It was done to stop something worse",
+        "Nothing was taken. Something was left behind"
+      ]
+    },
+    "clue": {
+      "credit": 0,
+      "items": [
+        "A crown with one stone missing",
+        "Ashes that are always warm",
+        "A spell written in a child's hand",
+        "An arrow with the king's own feathers",
+        "A wolf's print, and then a bare foot",
+        "A song with one verse nobody will sing",
+        "A ring that fits only one finger in town",
+        "A shield with the coat of arms scraped off",
+        "Salt along every window",
+        "A candle that burns without getting shorter"
+      ]
+    },
+    "anyClue": {
+      "credit": 0,
+      "items": [
+        "A burnt letter",
+        "Wet shoes on a dry night",
+        "Two cups on the table, one still warm",
+        "A name scratched out of a list",
+        "A key that fits nothing here",
+        "A torn page from a diary",
+        "A receipt with the wrong date",
+        "A picture with one face cut out",
+        "A knot that only sailors tie",
+        "Footprints that go in, and not out",
+        "A clock that stopped at ten past four",
+        "The same flower in three places"
+      ]
+    },
+    "find": {
+      "credit": 0,
+      "items": [
+        "The crypt below the chapel",
+        "The witch's hut, with the fire still lit",
+        "The old king's hunting lodge",
+        "The mill by the black water",
+        "The top of the broken tower",
+        "The smithy after the last hammer falls",
+        "The hermit's cave behind the waterfall",
+        "The library no one has the key to",
+        "The camp of the travelling players",
+        "The standing stones at moonrise",
+        "The cellar of the Laughing Boar",
+        "The dry bed of the old moat",
+        "The burial mounds outside the wall",
+        "The captain's cabin in the wreck",
+        "The bee garden of the silent monks",
+        "The tunnel that the miners closed",
+        "The gallows hill, by daylight",
+        "The tent of the woman who reads hands",
+        "The stable where the horses won't sleep",
+        "The queen's rose garden in winter"
+      ]
+    },
+    "step": {
+      "credit": 0,
+      "items": [
+        "The gates are closed at sunset",
+        "The only witness turns to stone",
+        "The river is dammed, and the fields dry out",
+        "Wolves are seen inside the walls",
+        "The temple changes its prayers",
+        "Every family has to give up its silver",
+        "A new captain takes over the guard",
+        "The moon doesn't rise",
+        "The king signs something he hasn't read",
+        "The first tower falls without a sound",
+        "The old graves are opened one by one",
+        "People with the gift begin to vanish",
+        "The bridge is burned, and nobody saw who did it",
+        "A crown is made for someone new",
+        "The birds leave the forest",
+        "Torches are lit on the far side of the hills",
+        "The dragon is fed",
+        "Songs about the old days are forbidden",
+        "The well is sealed with lead",
+        "An army camps outside, and waits"
+      ]
+    },
+    "doom": {
+      "credit": 0,
+      "items": [
+        "The mountain opens, and what comes out is hungry",
+        "The dead take back their town, street by street",
+        "A new king is crowned, and nobody can remember the old one",
+        "The forest closes over the last road",
+        "Winter stays",
+        "The sea takes the harbour, and the bells ring under the water",
+        "Everyone obeys, and calls it peace",
+        "The gods turn their faces away for good",
+        "Magic dies, and much that it held up falls down",
+        "The gate stays open, from both sides",
+        "Every child is born with the mark",
+        "The stars go out, one each night",
+        "The name of the kingdom is forgotten, and then the people in it",
+        "The old war starts again, where it once stopped",
+        "A single voice speaks out of every mouth",
+        "Nobody grows old, and nobody is born",
+        "The rivers run to the enemy's mills",
+        "The last dragon wakes and finds itself alone",
+        "The walls stand, with nothing inside them",
+        "Gold is worth more than people, by law"
+      ]
+    },
+    "finale": {
+      "credit": 0,
+      "items": [
+        "The one behind it all, and no way out",
+        "The dragon, who only wants to talk",
+        "A throne that somebody has to sit on",
+        "The ritual, with one word left to say",
+        "An old friend in the enemy's armour",
+        "The heart of the mountain, beating",
+        "The gate, half open",
+        "A duel on the frozen lake",
+        "The queen, who has expected them",
+        "The beast, hurt and afraid",
+        "A tower that is falling while they climb it",
+        "The sleeping king opens his eyes",
+        "A banquet where the wine is poisoned",
+        "The last tree of the old forest",
+        "The witch, with a fair offer",
+        "A flood that can be turned only once",
+        "The thief, with the crown already on",
+        "A mirror that shows them as the villains",
+        "The bridge, and an army on the other side",
+        "The cradle that everyone is fighting over"
+      ]
+    },
+    "reward": {
+      "credit": 0,
+      "items": [
+        "A sword that hums when someone lies",
+        "The freedom of the town, and a house by the gate",
+        "A horse that no one else can ride",
+        "A seed from the first tree",
+        "The right to ask the king one question",
+        "A cloak that smells of rain and hides them in it",
+        "A chest of old silver, and who it belongs to",
+        "A song with their names in it",
+        "A spell that works only once",
+        "The key to a door they haven't found yet"
+      ]
+    },
+    "anyReward": {
+      "credit": 0,
+      "items": [
+        "A promise from someone powerful",
+        "A friend for life",
+        "The truth about the old days",
+        "A safe place to sleep, for as long as they like",
+        "An ally nobody expected",
+        "Something that belonged to one of their own family",
+        "A name that opens doors",
+        "A debt is forgiven",
+        "A way to get there before the others",
+        "More questions than answers, and a map"
+      ]
+    },
+    "turn": {
+      "credit": 0,
+      "items": [
+        "They give their word to someone who is dying",
+        "Home isn't there any more",
+        "They are blamed for it",
+        "The road behind them is gone",
+        "Someone they love is taken",
+        "They have seen something they weren't meant to see",
+        "Their names are on a list",
+        "Someone follows them home",
+        "They have spent the money already",
+        "A friend goes on without them",
+        "What they carry can't be put down",
+        "They are the only ones who believe it",
+        "It happens again, closer this time",
+        "The one who sent them is dead",
+        "They open it, and it can't be closed",
+        "A stranger calls them by name",
+        "They find out who was behind it",
+        "Somebody lies to protect them",
+        "The door locks behind them",
+        "They were chosen long before they knew"
+      ]
+    },
+    "price": {
+      "credit": 0,
+      "items": [
+        "A friendship breaks",
+        "Now everyone knows their names",
+        "Someone else pays for it",
+        "A promise has to be broken",
+        "They can never go back there",
+        "An old wound opens again",
+        "Something precious has to be sold",
+        "They owe a favour to the wrong person",
+        "Someone innocent is hurt",
+        "They lose the time they needed",
+        "One of them has to stay behind",
+        "A lie that must be kept for ever",
+        "The enemy learns how they think",
+        "They had to leave someone waiting",
+        "A secret of their own comes out",
+        "Someone stops believing in them",
+        "The way they came is closed",
+        "It takes the best thing they had",
+        "They were not as kind as they wanted to be",
+        "Someone saw them do it"
+      ]
+    },
+    "choice": {
+      "credit": 0,
+      "items": [
+        "Save one friend, or save the town",
+        "Keep the power, or destroy it",
+        "Tell the truth, or keep the peace",
+        "Forgive, or get even",
+        "Go home, or finish what they started",
+        "Trust an enemy, or go alone",
+        "Let one go free, or lose them all",
+        "Keep a promise, or do what is right",
+        "Save what is left, or risk it for everything",
+        "Remember it all, or be allowed to forget",
+        "Be believed, or be safe",
+        "Take the throne, or break it",
+        "Wake it, or let it sleep",
+        "Close the door for ever, or learn what is behind it",
+        "Stop it now, or find out who began it",
+        "Share it with everyone, or hide it from everyone",
+        "Give up the prize, or give up a friend",
+        "Obey, or be hunted",
+        "Mend it, or start again",
+        "Say goodbye, or never let go"
+      ]
+    },
+    "after": {
+      "credit": 0,
+      "items": [
+        "The gates are never closed again",
+        "Someone else sits in the old chair",
+        "Children play games about them",
+        "Nobody talks about it, but everyone knows",
+        "There is an empty place at the table",
+        "A song is made, and it gets it all wrong",
+        "Old enemies share a meal",
+        "The first ship in years comes in",
+        "A name is carved where all can see it",
+        "It grows green where nothing grew",
+        "The bell rings again in the morning",
+        "Someone they thought was lost writes a letter",
+        "The young ones want to hear it all again",
+        "The old law is torn up",
+        "They don't quite fit in any more",
+        "A stranger thanks them, and won't say why",
+        "The map has to be drawn again",
+        "The key hangs on the wall, in case",
+        "It is quiet, and it is a good quiet",
+        "Somewhere else, it begins again"
+      ]
+    }
+  }
+}

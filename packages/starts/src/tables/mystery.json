@@ -1,0 +1,552 @@
+{
+  "id": "mystery",
+  "credits": [
+    {"what": "Ideas written for this engine", "author": "The Game Master engine", "source": "https://github.com/jesperkjansson/GameEngine", "licence": "Unlicense", "own": true}
+  ],
+  "ideas": {
+    "place": ["{town}, {townIs}"],
+    "trouble": ["{trouble}"],
+    "person": ["{name} {family}, {a} {nature} {role}", "{name} {family}, {who}", "{name}, {a} {nature} {role}"],
+    "group": ["{group}, {groupIs}"],
+    "goal": ["{goal}", "{anyGoal}"],
+    "obstacle": ["{obstacle}", "{anyObstacle}"],
+    "setback": ["{setback}", "{anySetback}"],
+    "secret": ["{secret}", "{anySecret}"],
+    "clue": ["{clue}", "{anyClue}"],
+    "find": ["{find}"],
+    "step": ["{step}"],
+    "doom": ["{doom}"],
+    "finale": ["{finale}"],
+    "reward": ["{reward}", "{anyReward}"],
+    "turn": ["{turn}"],
+    "price": ["{price}"],
+    "choice": ["{choice}"],
+    "after": ["{after}"]
+  },
+  "lists": {
+    "town": {
+      "credit": 0,
+      "items": [
+        "The Hotel Astoria",
+        "Pier Fourteen",
+        "Ashdown House",
+        "The Palace Theatre",
+        "The night train north",
+        "The Blue Door",
+        "Saint Agatha's",
+        "The Museum of Clocks",
+        "The Orchid Club",
+        "Millbrook",
+        "The Marlowe Gallery",
+        "Harrow Street",
+        "The Sanatorium",
+        "The Racecourse",
+        "Number Nine, Canal Row",
+        "The Lido",
+        "The Old Customs House",
+        "Wren Island",
+        "The Grand Arcade",
+        "The Observatory"
+      ]
+    },
+    "townIs": {
+      "credit": 0,
+      "items": [
+        "closed since spring",
+        "where everyone knows everyone",
+        "on the last night of the season",
+        "cut off by the snow",
+        "with forty rooms and one guest",
+        "where the lights are never turned off",
+        "up for sale, and nobody will say why",
+        "where the same people sit every evening",
+        "just before the storm",
+        "in the week of the festival"
+      ]
+    },
+    "trouble": {
+      "credit": 0,
+      "items": [
+        "A watch without an owner",
+        "A letter comes, twenty years late",
+        "Nobody remembers last night",
+        "A painting is hanging the wrong way round",
+        "The guest in room nine never checked out",
+        "A light in a house that stands empty",
+        "The safe is open, and nothing is gone",
+        "Someone has paid all her debts",
+        "The same man is seen in two places at once",
+        "A funeral, and the coffin is too light",
+        "The piano plays at night",
+        "A bride doesn't come to her wedding",
+        "Every clock in the house has been stopped",
+        "The dog won't go into the garden",
+        "A photograph of someone who was never here",
+        "A will that leaves it all to a stranger",
+        "The night clerk has vanished, with his shoes still there",
+        "A false name in the guest book",
+        "The ferry came in with one passenger too few",
+        "A key is sent to the police, without a word"
+      ]
+    },
+    "name": {
+      "credit": 0,
+      "items": [
+        "Ada", "Albert", "Agnes", "Arthur", "Beatrice", "Cecil", "Clara", "Conrad", "Daphne", "Desmond", "Dora", "Edith", "Edmund", "Elsa", "Ernest", "Esther", "Felix", "Frances", "George", "Greta", "Harriet", "Henry", "Ida", "Irene", "Ivor", "Josephine", "Julian", "Kamala", "Leon", "Lydia", "Mabel", "Magda", "Max", "Miriam", "Nora", "Oscar", "Otto", "Patience", "Percy", "Philippa", "Ravi", "Rosa", "Rupert", "Samuel", "Selma", "Simon", "Stella", "Thomas", "Vera", "Victor", "Viola", "Walter", "Winifred", "Yusuf"
+      ]
+    },
+    "family": {
+      "credit": 0,
+      "items": [
+        "Abbott", "Ashdown", "Barlow", "Bell", "Blackwood", "Brandt", "Calloway", "Carver", "Crane", "Dalgaard", "Drummond", "Ekström", "Fairfax", "Farouk", "Finch", "Gallagher", "Hallam", "Harker", "Hollis", "Ivarsson", "Jessop", "Keene", "Lindqvist", "Lovell", "Marchetti", "Marlowe", "Merriweather", "Moreau", "Okafor", "Pemberton", "Price", "Quill", "Radcliffe", "Rossi", "Sharma", "Sinclair", "Stone", "Thorne", "Vane", "Whitlock", "Wren", "Zeller"
+      ]
+    },
+    "nature": {
+      "credit": 0,
+      "items": [
+        "nervous", "charming", "tired", "well-dressed", "talkative", "silent", "elderly", "young", "polite", "bitter", "forgetful", "careful", "cheerful", "lonely", "suspicious", "respected", "ruined", "ambitious", "gentle", "stubborn", "secretive", "helpful"
+      ]
+    },
+    "role": {
+      "credit": 0,
+      "items": [
+        "night porter", "retired judge", "doctor", "piano teacher", "pawnbroker", "gardener", "librarian", "widow", "photographer", "ferry captain", "shopkeeper", "priest", "chemist", "actress", "clerk", "private nurse", "butler", "journalist", "watchmaker", "postmistress", "taxi driver", "collector", "landlady", "student", "tailor", "jockey", "telephonist", "auctioneer"
+      ]
+    },
+    "who": {
+      "credit": 0,
+      "items": [
+        "who hasn't slept for three nights",
+        "who knows everyone's name",
+        "who used to be someone else",
+        "who never sits with their back to a door",
+        "who laughs at the wrong moment",
+        "who owes the wrong person a favour",
+        "who is waiting for a letter",
+        "who has never told anyone why they came",
+        "who keeps a list of everything",
+        "who says less than they know",
+        "who once did something brave",
+        "who always pays in exact change",
+        "who lost something here long ago",
+        "who can't say no",
+        "who is leaving tomorrow",
+        "who remembers every face",
+        "who sings when they're afraid",
+        "who has just come into money",
+        "who sees more than they let on",
+        "who was there the last time it happened"
+      ]
+    },
+    "group": {
+      "credit": 0,
+      "items": [
+        "The Thursday Club",
+        "The Ashdown family",
+        "The night shift",
+        "The choir at Saint Agatha's",
+        "The chess society",
+        "The harbour police",
+        "The board of the museum",
+        "The old school friends",
+        "The staff of the Astoria",
+        "The Marchetti brothers",
+        "The Widows' Fund",
+        "The bridge players"
+      ]
+    },
+    "groupIs": {
+      "credit": 0,
+      "items": [
+        "who have agreed what to say",
+        "who all gave the same answer",
+        "who owe him more than money",
+        "who have met in secret for years",
+        "who look away when it's mentioned",
+        "who would rather pay than talk"
+      ]
+    },
+    "goal": {
+      "credit": 0,
+      "items": [
+        "To get the house back, room by room",
+        "To marry well, and bury the past for good",
+        "To clear a name that was ruined on purpose",
+        "To keep the theatre open for one more winter",
+        "To find the one who wrote the letters",
+        "To be the only one left who knows",
+        "To sell the same painting three times",
+        "To protect a brother who doesn't deserve it",
+        "To live quietly under a name that isn't theirs",
+        "To make the whole town pay for its silence"
+      ]
+    },
+    "anyGoal": {
+      "credit": 0,
+      "items": [
+        "To bring back someone who died, whatever it costs",
+        "To be paid what they are owed, by everyone",
+        "To keep a terrible secret, for everybody's good",
+        "To be remembered, as their family never was",
+        "To prove that they were right all along",
+        "To make sure that nobody is ever hurt like that again",
+        "To get even with those who stood by and watched",
+        "To hold on to what they have, as it's slipping away",
+        "To finish what their teacher began",
+        "To make everyone as safe as birds in a cage"
+      ]
+    },
+    "obstacle": {
+      "credit": 0,
+      "items": [
+        "A maid who has been told to say nothing",
+        "A policeman who wants them off the case",
+        "A locked room, and the key on the inside",
+        "A witness who wants money first",
+        "A family that closes ranks",
+        "A dog that knows its job",
+        "A lawyer with a very thick file",
+        "A crowd of reporters on the steps",
+        "A lift that stops between two floors",
+        "A guest list without their names on it"
+      ]
+    },
+    "anyObstacle": {
+      "credit": 0,
+      "items": [
+        "A guard who can't be bribed",
+        "A bridge that won't hold them all",
+        "Someone who remembers them, and not fondly",
+        "A door that opens only from the inside",
+        "A crowd that mustn't know why they're here",
+        "A toll that isn't paid in money",
+        "Two people who each tell a different story",
+        "A way in that is only open for an hour",
+        "Somebody asleep right where they need to pass",
+        "A question they have to answer truthfully"
+      ]
+    },
+    "setback": {
+      "credit": 0,
+      "items": [
+        "The witness takes it all back",
+        "The evidence has been sent to the laundry",
+        "Someone confesses, and it isn't true",
+        "The body has been moved",
+        "Their own room has been searched",
+        "The telephone line is cut",
+        "The film was never in the camera",
+        "The chief of police was at the party",
+        "It happens again, in the same way",
+        "One of them had a reason to do it"
+      ]
+    },
+    "anySetback": {
+      "credit": 0,
+      "items": [
+        "The one they trusted was lying all along",
+        "They are caught, and the plan with them",
+        "They come too late",
+        "Someone else is after the same thing",
+        "What they were looking for isn't here",
+        "They have led the enemy straight to it",
+        "The way back closes behind them",
+        "One of them changes sides",
+        "It was all to get them away from home",
+        "They won, and that was the mistake"
+      ]
+    },
+    "secret": {
+      "credit": 0,
+      "items": [
+        "The dead man is alive, and working downstairs",
+        "The accident was planned, and the plan was an accident",
+        "The heir died abroad, and someone took his place",
+        "She wrote the threatening letters herself",
+        "The jewels were glass, and he had found out",
+        "Nobody was in the room. It was done from the garden",
+        "The alibi is true, for the other twin",
+        "He was blackmailed by the one who loves him",
+        "The will was real. The marriage wasn't",
+        "The doctor signed a paper he hadn't read"
+      ]
+    },
+    "anySecret": {
+      "credit": 0,
+      "items": [
+        "It was an accident, and someone panicked",
+        "It was done for money, and it went too far",
+        "It was done out of love, and that made it worse",
+        "Two people did it, and neither knows about the other",
+        "It was meant for someone else",
+        "The one who asked for help is the one who did it",
+        "It happened long ago, and someone has found out",
+        "Everybody here had a part in it",
+        "It was done to stop something worse",
+        "Nothing was taken. Something was left behind"
+      ]
+    },
+    "clue": {
+      "credit": 0,
+      "items": [
+        "A cigarette of a brand that isn't sold here",
+        "A glove for the left hand only",
+        "A train ticket, one way",
+        "Mud of the wrong colour",
+        "A chair that has been moved and moved back",
+        "A bottle of ink with the label torn off",
+        "Perfume in a room where no one lives",
+        "A telegram that was never delivered",
+        "A button from a uniform",
+        "A crossword filled in with one wrong word"
+      ]
+    },
+    "anyClue": {
+      "credit": 0,
+      "items": [
+        "A burnt letter",
+        "Wet shoes on a dry night",
+        "Two cups on the table, one still warm",
+        "A name scratched out of a list",
+        "A key that fits nothing here",
+        "A torn page from a diary",
+        "A receipt with the wrong date",
+        "A picture with one face cut out",
+        "A knot that only sailors tie",
+        "Footprints that go in, and not out",
+        "A clock that stopped at ten past four",
+        "The same flower in three places"
+      ]
+    },
+    "find": {
+      "credit": 0,
+      "items": [
+        "The back room of the shop",
+        "The archive in the cellar",
+        "The boathouse after dark",
+        "An old friend's kitchen",
+        "The dressing room, behind the mirror",
+        "The last carriage on the train",
+        "The pawnshop on Harrow Street",
+        "The roof of the hotel",
+        "The darkroom",
+        "The churchyard, by the newest grave",
+        "The laundry, below the stairs",
+        "The greenhouse with the broken pane",
+        "The telephone exchange at night",
+        "The doctor's waiting room",
+        "The left-luggage office",
+        "The judge's study",
+        "The wine cellar, behind the third shelf",
+        "The cloakroom, after the last guest",
+        "The summer house across the lake",
+        "The offices of the evening paper"
+      ]
+    },
+    "step": {
+      "credit": 0,
+      "items": [
+        "The only witness leaves on the night train",
+        "A second letter arrives",
+        "The house is sold in a hurry",
+        "An old friend changes her story",
+        "The case is closed by order from above",
+        "A fire, in the one room that mattered",
+        "The wrong man is arrested",
+        "People begin to lock their doors",
+        "Someone empties an account at the bank",
+        "The newspaper prints half the truth",
+        "A new will is found",
+        "The telephone rings, and nobody speaks",
+        "The housekeeper is given notice",
+        "Somebody has been asking about the heroes",
+        "The portrait is taken down",
+        "A doctor is called, and then sent away",
+        "A reward is offered, for the wrong name",
+        "The last page is torn out of the book",
+        "All the guests are asked to stay",
+        "The same car is parked outside every night"
+      ]
+    },
+    "doom": {
+      "credit": 0,
+      "items": [
+        "An innocent person hangs for it",
+        "Everyone in town has a share in the lie",
+        "The house burns, and the truth with it",
+        "The guilty one is thanked in public",
+        "The case is closed, and the file is empty",
+        "Nobody will ever dare to ask again",
+        "The money is gone, and so is the one who counted it",
+        "The one who knew is buried under another name",
+        "A marriage that can't be undone",
+        "The next one is already chosen",
+        "It's told as a ghost story, and nothing more",
+        "The town gets its theatre, and never learns who paid",
+        "The wrong family loses everything",
+        "A clever person learns how easy it is",
+        "The evidence is put on show, and nobody notices",
+        "The letters go on, to somebody new",
+        "The villain writes the book about it",
+        "An old friend is never trusted again",
+        "The police stop coming when they're called",
+        "The truth is told, and nobody believes it"
+      ]
+    },
+    "finale": {
+      "credit": 0,
+      "items": [
+        "Everybody in one room, and the door locked",
+        "The one nobody suspected, holding the lamp",
+        "A confession, with the train about to leave",
+        "The roof, in the rain",
+        "The stage, with the curtain going up",
+        "The dead man, in his own chair",
+        "Two people who both say they did it",
+        "A chase through the empty museum",
+        "The safe, and what was really in it",
+        "A toast, and one glass that shouldn't be touched",
+        "The judge, without his wig",
+        "The last ferry, and only one can be on it",
+        "The missing bride, very much alive",
+        "A game of cards for the truth",
+        "The cellar, as the tide comes in",
+        "An auction with only two bidders",
+        "The twin",
+        "The portrait, and what is behind it",
+        "The inspector, who knew all along",
+        "The garden, at the hour when it happened"
+      ]
+    },
+    "reward": {
+      "credit": 0,
+      "items": [
+        "A letter that clears somebody's name",
+        "A free room at the Astoria, for life",
+        "The inspector's private number",
+        "A small painting that turns out to be real",
+        "The thanks of someone who never thanks anyone",
+        "Their picture in the evening paper",
+        "A box at the theatre",
+        "A notebook full of other people's secrets",
+        "An invitation to the next dinner",
+        "The last page of the book"
+      ]
+    },
+    "anyReward": {
+      "credit": 0,
+      "items": [
+        "A promise from someone powerful",
+        "A friend for life",
+        "The truth about the old days",
+        "A safe place to sleep, for as long as they like",
+        "An ally nobody expected",
+        "Something that belonged to one of their own family",
+        "A name that opens doors",
+        "A debt is forgiven",
+        "A way to get there before the others",
+        "More questions than answers, and a map"
+      ]
+    },
+    "turn": {
+      "credit": 0,
+      "items": [
+        "They give their word to someone who is dying",
+        "Home isn't there any more",
+        "They are blamed for it",
+        "The road behind them is gone",
+        "Someone they love is taken",
+        "They have seen something they weren't meant to see",
+        "Their names are on a list",
+        "Someone follows them home",
+        "They have spent the money already",
+        "A friend goes on without them",
+        "What they carry can't be put down",
+        "They are the only ones who believe it",
+        "It happens again, closer this time",
+        "The one who sent them is dead",
+        "They open it, and it can't be closed",
+        "A stranger calls them by name",
+        "They find out who was behind it",
+        "Somebody lies to protect them",
+        "The door locks behind them",
+        "They were chosen long before they knew"
+      ]
+    },
+    "price": {
+      "credit": 0,
+      "items": [
+        "A friendship breaks",
+        "Now everyone knows their names",
+        "Someone else pays for it",
+        "A promise has to be broken",
+        "They can never go back there",
+        "An old wound opens again",
+        "Something precious has to be sold",
+        "They owe a favour to the wrong person",
+        "Someone innocent is hurt",
+        "They lose the time they needed",
+        "One of them has to stay behind",
+        "A lie that must be kept for ever",
+        "The enemy learns how they think",
+        "They had to leave someone waiting",
+        "A secret of their own comes out",
+        "Someone stops believing in them",
+        "The way they came is closed",
+        "It takes the best thing they had",
+        "They were not as kind as they wanted to be",
+        "Someone saw them do it"
+      ]
+    },
+    "choice": {
+      "credit": 0,
+      "items": [
+        "Save one friend, or save the town",
+        "Keep the power, or destroy it",
+        "Tell the truth, or keep the peace",
+        "Forgive, or get even",
+        "Go home, or finish what they started",
+        "Trust an enemy, or go alone",
+        "Let one go free, or lose them all",
+        "Keep a promise, or do what is right",
+        "Save what is left, or risk it for everything",
+        "Remember it all, or be allowed to forget",
+        "Be believed, or be safe",
+        "Take the throne, or break it",
+        "Wake it, or let it sleep",
+        "Close the door for ever, or learn what is behind it",
+        "Stop it now, or find out who began it",
+        "Share it with everyone, or hide it from everyone",
+        "Give up the prize, or give up a friend",
+        "Obey, or be hunted",
+        "Mend it, or start again",
+        "Say goodbye, or never let go"
+      ]
+    },
+    "after": {
+      "credit": 0,
+      "items": [
+        "The gates are never closed again",
+        "Someone else sits in the old chair",
+        "Children play games about them",
+        "Nobody talks about it, but everyone knows",
+        "There is an empty place at the table",
+        "A song is made, and it gets it all wrong",
+        "Old enemies share a meal",
+        "The first ship in years comes in",
+        "A name is carved where all can see it",
+        "It grows green where nothing grew",
+        "The bell rings again in the morning",
+        "Someone they thought was lost writes a letter",
+        "The young ones want to hear it all again",
+        "The old law is torn up",
+        "They don't quite fit in any more",
+        "A stranger thanks them, and won't say why",
+        "The map has to be drawn again",
+        "The key hangs on the wall, in case",
+        "It is quiet, and it is a good quiet",
+        "Somewhere else, it begins again"
+      ]
+    }
+  }
+}

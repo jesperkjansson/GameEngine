@@ -41,6 +41,7 @@ describe("the line above a question", () => {
     expect(lead(mystery, at("who"), { place: ["one\ntwo"] })).toBe("Someone knows why.");
   });
   it("writes the in the middle of a sentence", () => expect(lead(mystery, at("who"), { place: ["The Hotel Astoria, closed"] })).toBe("Someone in the Hotel Astoria knows why."));
+  it("knows a library once it has been named", () => expect(lead(mystery, at("who"), { place: ["A great library, half empty"] })).toBe("Someone in the great library knows why."));
   it("never reads a name as one of its own marks", () => expect(lead(mystery, at("who"), { place: ["{who} $&"] })).toBe("Someone in {who} $& knows why."));
   it("isn't there for the first question", () => expect(lead(mystery, 0, full)).toBe(""));
 });

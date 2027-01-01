@@ -1,0 +1,577 @@
+{
+  "id": "horror",
+  "credits": [
+    {"what": "Ideas written for this engine", "author": "The Game Master engine", "source": "https://github.com/jesperkjansson/GameEngine", "licence": "Unlicense", "own": true}
+  ],
+  "ideas": {
+    "place": ["{town}, {townIs}"],
+    "trouble": ["{trouble}"],
+    "person": ["{name} {family}, {a} {nature} {role}", "{name} {family}, {who}", "{name}, {a} {nature} {role}"],
+    "group": ["{group}, {groupIs}"],
+    "goal": ["{goal}", "{anyGoal}"],
+    "obstacle": ["{obstacle}", "{anyObstacle}"],
+    "setback": ["{setback}", "{anySetback}"],
+    "secret": ["{secret}", "{anySecret}"],
+    "clue": ["{clue}", "{anyClue}"],
+    "find": ["{find}"],
+    "step": ["{step}"],
+    "doom": ["{doom}"],
+    "finale": ["{finale}"],
+    "reward": ["{reward}", "{anyReward}"],
+    "turn": ["{turn}"],
+    "price": ["{price}"],
+    "choice": ["{choice}"],
+    "after": ["{after}"]
+  },
+  "lists": {
+    "town": {
+      "credit": 0,
+      "items": [
+        "Blackmere",
+        "Hollow Lane",
+        "Saint Dymphna's",
+        "Ravensend",
+        "The Marsh Inn",
+        "Coldwater",
+        "The House on the Hill",
+        "Gallow's Reach",
+        "Thornfield School",
+        "Mourning Bay",
+        "Weir Cottage",
+        "The Old Hospital",
+        "Sallow Green",
+        "The Lighthouse at Fell Point",
+        "Winterbourne",
+        "The Last Station",
+        "Harrowgate Asylum",
+        "Nettle Wood",
+        "Drowned Church",
+        "Lantern Street"
+      ]
+    },
+    "townIs": {
+      "credit": 0,
+      "items": [
+        "where the bell rings by itself",
+        "where nobody goes out after dark",
+        "at the edge of the marsh",
+        "with one window that is always lit",
+        "closed, but never empty",
+        "where the fog comes in and stays",
+        "in the valley that gets no sun in winter",
+        "where all the mirrors are covered",
+        "built twice, on the same ashes",
+        "where the birds don't sing"
+      ]
+    },
+    "trouble": {
+      "credit": 0,
+      "items": [
+        "The bell rings by itself",
+        "Every mirror in the house is covered",
+        "A child talks to someone in the wall",
+        "The dead don't stay where they were put",
+        "All the clocks stop at the same minute",
+        "Somebody is standing in the field, every night",
+        "The fog has not lifted for a week",
+        "A knock comes from inside the coffin",
+        "Everyone has had the same dream",
+        "The well is full of hair",
+        "The family portrait has one more face",
+        "The animals have left",
+        "Someone answers when you whistle",
+        "The snow shows footprints on the roof",
+        "A voice on the telephone that they have buried",
+        "The candles burn blue",
+        "There are fewer stairs going down than up",
+        "A letter in their own handwriting",
+        "The scarecrow has moved closer",
+        "A lullaby comes from the empty house"
+      ]
+    },
+    "name": {
+      "credit": 0,
+      "items": [
+        "Abel", "Agatha", "Aldous", "Alma", "Ambrose", "Anders", "Bridget", "Clement", "Constance", "Cyrus", "Delia", "Dorothea", "Ebba", "Edgar", "Eleanor", "Enoch", "Esme", "Ezra", "Flora", "Gideon", "Hannah", "Hester", "Ingrid", "Isidor", "Jonas", "Judith", "Lavinia", "Lenore", "Lucian", "Mara", "Martha", "Matthias", "Mercy", "Milo", "Morwenna", "Nathaniel", "Odette", "Olof", "Orla", "Phoebe", "Prudence", "Ruth", "Sebastian", "Silas", "Solveig", "Tabitha", "Theodor", "Thora", "Ursula", "Vincent", "Wilhelmina", "Zachary"
+      ]
+    },
+    "family": {
+      "credit": 0,
+      "items": [
+        "Alder", "Ashby", "Blackmere", "Bolt", "Coffin", "Crowe", "Dunmore", "Ekdahl", "Fell", "Gaunt", "Graves", "Hale", "Harrow", "Holloway", "Kell", "Lockwood", "Marsh", "Mortlake", "Nightingale", "Oakes", "Pale", "Pryor", "Ravn", "Redfern", "Sallow", "Sexton", "Shaw", "Tallow", "Thorn", "Usher", "Varga", "Voss", "Warlock", "Weir", "Winter", "Wolfe", "Wyke", "Yarrow"
+      ]
+    },
+    "nature": {
+      "credit": 0,
+      "items": [
+        "pale", "gentle", "silent", "sleepless", "devout", "frail", "smiling", "elderly", "young", "shivering", "grieving", "patient", "superstitious", "watchful", "lonely", "feverish", "soft-spoken", "weathered", "haunted", "kind", "stern", "trembling"
+      ]
+    },
+    "role": {
+      "credit": 0,
+      "items": [
+        "gravedigger",
+        "midwife",
+        "lighthouse keeper",
+        "doctor",
+        "schoolteacher",
+        "priest",
+        "innkeeper",
+        "nurse",
+        "clockmaker",
+        "ferryman",
+        "caretaker",
+        "sexton",
+        "orphan",
+        "sleepwalker",
+        "fisherman",
+        "beekeeper",
+        "doll maker",
+        "bell-ringer",
+        "lodger",
+        "undertaker",
+        "candle maker",
+        "hunter",
+        "piano tuner",
+        "miller",
+        "stationmaster",
+        "widow"
+      ]
+    },
+    "who": {
+      "credit": 0,
+      "items": [
+        "who hasn't slept for three nights",
+        "who knows everyone's name",
+        "who used to be someone else",
+        "who never sits with their back to a door",
+        "who laughs at the wrong moment",
+        "who owes the wrong person a favour",
+        "who is waiting for a letter",
+        "who has never told anyone why they came",
+        "who keeps a list of everything",
+        "who says less than they know",
+        "who once did something brave",
+        "who always pays in exact change",
+        "who lost something here long ago",
+        "who can't say no",
+        "who is leaving tomorrow",
+        "who remembers every face",
+        "who sings when they're afraid",
+        "who has just come into money",
+        "who sees more than they let on",
+        "who was there the last time it happened"
+      ]
+    },
+    "group": {
+      "credit": 0,
+      "items": [
+        "The congregation",
+        "The Night Nurses",
+        "The Harrow family",
+        "The Bell Ringers",
+        "The village council",
+        "The Sewing Circle",
+        "The ones who came back",
+        "The Tallow Street children",
+        "The lodge",
+        "The fishermen of Mourning Bay",
+        "The last patients",
+        "The choir"
+      ]
+    },
+    "groupIs": {
+      "credit": 0,
+      "items": [
+        "who meet when the moon is gone",
+        "who never blink at the same time",
+        "who have kept the promise for generations",
+        "who leave food at the edge of the wood",
+        "who smile when you're not looking",
+        "who all lost someone on the same night"
+      ]
+    },
+    "goal": {
+      "credit": 0,
+      "items": [
+        "To keep it fed, so that it doesn't come for the rest",
+        "To hear a lost voice just once more",
+        "To open the door that their father bricked up",
+        "To give it a body, any body",
+        "To stay in the house for ever, with the whole family",
+        "To finish the ritual that was broken off in 1888",
+        "To find someone who will take their place",
+        "To be forgiven by those who are under the ice",
+        "To let the world feel what they felt",
+        "To wake what the church was built to keep asleep"
+      ]
+    },
+    "anyGoal": {
+      "credit": 0,
+      "items": [
+        "To bring back someone who died, whatever it costs",
+        "To be paid what they are owed, by everyone",
+        "To keep a terrible secret, for everybody's good",
+        "To be remembered, as their family never was",
+        "To prove that they were right all along",
+        "To make sure that nobody is ever hurt like that again",
+        "To get even with those who stood by and watched",
+        "To hold on to what they have, as it's slipping away",
+        "To finish what their teacher began",
+        "To make everyone as safe as birds in a cage"
+      ]
+    },
+    "obstacle": {
+      "credit": 0,
+      "items": [
+        "A corridor that is longer on the way back",
+        "A door that somebody is holding shut",
+        "The dark, and a lamp with an inch of oil",
+        "A nurse who says that visiting hours are over",
+        "A staircase with something sitting on it",
+        "The marsh, and lights that lead the wrong way",
+        "A dog that isn't a dog any longer",
+        "A prayer that has to be said without a mistake",
+        "Fog with voices in it",
+        "A caretaker who won't let them leave"
+      ]
+    },
+    "anyObstacle": {
+      "credit": 0,
+      "items": [
+        "A guard who can't be bribed",
+        "A bridge that won't hold them all",
+        "Someone who remembers them, and not fondly",
+        "A door that opens only from the inside",
+        "A crowd that mustn't know why they're here",
+        "A toll that isn't paid in money",
+        "Two people who each tell a different story",
+        "A way in that is only open for an hour",
+        "Somebody asleep right where they need to pass",
+        "A question they have to answer truthfully"
+      ]
+    },
+    "setback": {
+      "credit": 0,
+      "items": [
+        "The lamp goes out",
+        "One of them has been dead since yesterday",
+        "The door they came in by isn't there",
+        "It knows their names",
+        "The salt line has been broken from the inside",
+        "The voice on the radio is their own",
+        "The grave is empty, and it's theirs",
+        "Nobody else can see it",
+        "The morning doesn't come",
+        "It was only letting them think they had got away"
+      ]
+    },
+    "anySetback": {
+      "credit": 0,
+      "items": [
+        "The one they trusted was lying all along",
+        "They are caught, and the plan with them",
+        "They come too late",
+        "Someone else is after the same thing",
+        "What they were looking for isn't here",
+        "They have led the enemy straight to it",
+        "The way back closes behind them",
+        "One of them changes sides",
+        "It was all to get them away from home",
+        "They won, and that was the mistake"
+      ]
+    },
+    "secret": {
+      "credit": 0,
+      "items": [
+        "They drowned her, and the whole village watched",
+        "The house was built to keep something in",
+        "He died that winter, and nobody has dared to tell him",
+        "One of the heroes was promised to it for a good harvest",
+        "The one in the attic is the real one",
+        "It can come in only if it's asked, and someone asked it",
+        "The doctor never buried them",
+        "There have been others, and their names are in the book",
+        "The family has no reflection, and hides it well",
+        "The bell isn't a warning. It's an invitation"
+      ]
+    },
+    "anySecret": {
+      "credit": 0,
+      "items": [
+        "It was an accident, and someone panicked",
+        "It was done for money, and it went too far",
+        "It was done out of love, and that made it worse",
+        "Two people did it, and neither knows about the other",
+        "It was meant for someone else",
+        "The one who asked for help is the one who did it",
+        "It happened long ago, and someone has found out",
+        "Everybody here had a part in it",
+        "It was done to stop something worse",
+        "Nothing was taken. Something was left behind"
+      ]
+    },
+    "clue": {
+      "credit": 0,
+      "items": [
+        "A doll with a real tooth",
+        "A hymn book with one page blacked out",
+        "Scratches, low down, on the inside of the door",
+        "A row of graves with the same date",
+        "Salt, sewn into the hem of a coat",
+        "A wedding dress, wet",
+        "A diary that goes on after the funeral",
+        "A drawing of this very room, with them in it",
+        "Candle wax on every windowsill",
+        "A tooth, a ring and a key, in a tin box"
+      ]
+    },
+    "anyClue": {
+      "credit": 0,
+      "items": [
+        "A burnt letter",
+        "Wet shoes on a dry night",
+        "Two cups on the table, one still warm",
+        "A name scratched out of a list",
+        "A key that fits nothing here",
+        "A torn page from a diary",
+        "A receipt with the wrong date",
+        "A picture with one face cut out",
+        "A knot that only sailors tie",
+        "Footprints that go in, and not out",
+        "A clock that stopped at ten past four",
+        "The same flower in three places"
+      ]
+    },
+    "find": {
+      "credit": 0,
+      "items": [
+        "The attic, behind the chimney",
+        "The crypt, where one lamp is burning",
+        "The nursery that was locked from the outside",
+        "The chapel in the marsh, at low water",
+        "The cold room under the kitchen",
+        "The asylum's east wing",
+        "The old well",
+        "The hedge maze at dusk",
+        "The bell tower, by the narrow stairs",
+        "The boat shed with the boarded windows",
+        "The burnt schoolhouse",
+        "The caretaker's cottage",
+        "The room that isn't on the plans",
+        "The graveyard on the wrong side of the wall",
+        "The mill, still turning",
+        "The doll maker's workshop",
+        "The tunnel between the church and the inn",
+        "The ice house in the park",
+        "The wardrobe in the guest room",
+        "The last house on Hollow Lane"
+      ]
+    },
+    "step": {
+      "credit": 0,
+      "items": [
+        "The fog reaches the first houses",
+        "Another bed is empty in the morning",
+        "The dogs are all found at the same gate",
+        "The priest stops praying",
+        "Everyone begins to hum the same tune",
+        "The sea gives back what it took",
+        "A second shadow follows the children home",
+        "The doors will no longer stay locked",
+        "It speaks through someone they know",
+        "The names on the gravestones change",
+        "The road out leads back in",
+        "The sleepers don't wake",
+        "Flowers grow in the snow, in the shape of a door",
+        "The bell rings thirteen",
+        "The photographs begin to fade, face by face",
+        "Those who were buried are seen at the window",
+        "The lamps in the street go out, one by one",
+        "It has learned to knock",
+        "Somebody invites it to dinner",
+        "The moon stays full for a second week"
+      ]
+    },
+    "doom": {
+      "credit": 0,
+      "items": [
+        "The village is there, and the people are there, and nobody is home",
+        "It doesn't need the house any longer",
+        "The sun comes up on an empty valley",
+        "Everyone is together again, for ever, whether they want it or not",
+        "It walks into the city wearing a friendly face",
+        "The door stays open",
+        "They are remembered only by the thing that took them",
+        "The bell rings in every town",
+        "The sea comes up to the church steps and stays there",
+        "Winter, and something moving under the ice",
+        "No one dies any more, and it's not a blessing",
+        "The dream goes on, and nobody can wake",
+        "Each child is born with the same old eyes",
+        "Silence, from one end of the valley to the other",
+        "The heroes are in the portrait now",
+        "It learns to use the railway",
+        "The fog covers the map",
+        "A new family moves in",
+        "The last candle goes out",
+        "It's thanked, and given more"
+      ]
+    },
+    "finale": {
+      "credit": 0,
+      "items": [
+        "The thing in the nursery, singing",
+        "The open grave, with a ladder going down",
+        "The one they came to save, smiling far too widely",
+        "A table laid for all of them",
+        "The bell, and one more stroke to come",
+        "The mirror, and what steps out of it",
+        "The mother of it all, asleep",
+        "A wedding without a living guest",
+        "The drowned, at the door, as politely as can be",
+        "The house itself",
+        "The last name in the book, and it's one of theirs",
+        "The frozen lake, breaking",
+        "The child, who only wants to play",
+        "An altar, and a choice",
+        "A face they know, at the wrong side of the window",
+        "The congregation, waiting for the sermon",
+        "The lighthouse, and something climbing it",
+        "The doctor, glad to see new patients",
+        "Dawn, if they can hold the door until then",
+        "The thing that has been walking behind them"
+      ]
+    },
+    "reward": {
+      "credit": 0,
+      "items": [
+        "Morning",
+        "A bell that it's afraid of",
+        "The name of the thing, and so a hold on it",
+        "A house of their own, quiet at last",
+        "The thanks of somebody long dead",
+        "A lamp that never goes out",
+        "A page from the book, with the ending",
+        "One night of sleep without dreams",
+        "Somebody who believes them",
+        "A blessing that works just once"
+      ]
+    },
+    "anyReward": {
+      "credit": 0,
+      "items": [
+        "A promise from someone powerful",
+        "A friend for life",
+        "The truth about the old days",
+        "A safe place to sleep, for as long as they like",
+        "An ally nobody expected",
+        "Something that belonged to one of their own family",
+        "A name that opens doors",
+        "A debt is forgiven",
+        "A way to get there before the others",
+        "More questions than answers, and a map"
+      ]
+    },
+    "turn": {
+      "credit": 0,
+      "items": [
+        "They give their word to someone who is dying",
+        "Home isn't there any more",
+        "They are blamed for it",
+        "The road behind them is gone",
+        "Someone they love is taken",
+        "They have seen something they weren't meant to see",
+        "Their names are on a list",
+        "Someone follows them home",
+        "They have spent the money already",
+        "A friend goes on without them",
+        "What they carry can't be put down",
+        "They are the only ones who believe it",
+        "It happens again, closer this time",
+        "The one who sent them is dead",
+        "They open it, and it can't be closed",
+        "A stranger calls them by name",
+        "They find out who was behind it",
+        "Somebody lies to protect them",
+        "The door locks behind them",
+        "They were chosen long before they knew"
+      ]
+    },
+    "price": {
+      "credit": 0,
+      "items": [
+        "A friendship breaks",
+        "Now everyone knows their names",
+        "Someone else pays for it",
+        "A promise has to be broken",
+        "They can never go back there",
+        "An old wound opens again",
+        "Something precious has to be sold",
+        "They owe a favour to the wrong person",
+        "Someone innocent is hurt",
+        "They lose the time they needed",
+        "One of them has to stay behind",
+        "A lie that must be kept for ever",
+        "The enemy learns how they think",
+        "They had to leave someone waiting",
+        "A secret of their own comes out",
+        "Someone stops believing in them",
+        "The way they came is closed",
+        "It takes the best thing they had",
+        "They were not as kind as they wanted to be",
+        "Someone saw them do it"
+      ]
+    },
+    "choice": {
+      "credit": 0,
+      "items": [
+        "Save one friend, or save the town",
+        "Keep the power, or destroy it",
+        "Tell the truth, or keep the peace",
+        "Forgive, or get even",
+        "Go home, or finish what they started",
+        "Trust an enemy, or go alone",
+        "Let one go free, or lose them all",
+        "Keep a promise, or do what is right",
+        "Save what is left, or risk it for everything",
+        "Remember it all, or be allowed to forget",
+        "Be believed, or be safe",
+        "Take the throne, or break it",
+        "Wake it, or let it sleep",
+        "Close the door for ever, or learn what is behind it",
+        "Stop it now, or find out who began it",
+        "Share it with everyone, or hide it from everyone",
+        "Give up the prize, or give up a friend",
+        "Obey, or be hunted",
+        "Mend it, or start again",
+        "Say goodbye, or never let go"
+      ]
+    },
+    "after": {
+      "credit": 0,
+      "items": [
+        "The gates are never closed again",
+        "Someone else sits in the old chair",
+        "Children play games about them",
+        "Nobody talks about it, but everyone knows",
+        "There is an empty place at the table",
+        "A song is made, and it gets it all wrong",
+        "Old enemies share a meal",
+        "The first ship in years comes in",
+        "A name is carved where all can see it",
+        "It grows green where nothing grew",
+        "The bell rings again in the morning",
+        "Someone they thought was lost writes a letter",
+        "The young ones want to hear it all again",
+        "The old law is torn up",
+        "They don't quite fit in any more",
+        "A stranger thanks them, and won't say why",
+        "The map has to be drawn again",
+        "The key hangs on the wall, in case",
+        "It is quiet, and it is a good quiet",
+        "Somewhere else, it begins again"
+      ]
+    }
+  }
+}

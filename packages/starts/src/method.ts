@@ -7,7 +7,7 @@ import { KINDS } from "@gme/core";
  */
 
 /** What an idea is for. Each table has ideas for every one. */
-export const SLOTS = ["place", "trouble", "person", "group", "goal", "obstacle", "setback", "secret", "clue", "find", "sign", "turn", "victory", "price", "ending"] as const;
+export const SLOTS = ["place", "trouble", "person", "group", "goal", "obstacle", "setback", "secret", "clue", "find", "step", "doom", "finale", "reward", "turn", "price", "choice", "after"] as const;
 export type Slot = (typeof SLOTS)[number];
 
 const key = z.string().check(z.regex(/^[a-zA-Z][a-zA-Z0-9-]{0,39}$/, "must be a short word"));
@@ -28,7 +28,8 @@ const schema = z.object({
     fields: z.optional(z.array(words(40)).check(z.minLength(2), z.maxLength(3))),
     /** Shown below the field. Also what the die gives when no kind of story is chosen. */
     examples: z.array(words(80)).check(z.minLength(3), z.maxLength(8)),
-    ideas: z.enum(SLOTS),
+    /** What the die gives. One for each field, or the same for all. */
+    ideas: z.union([z.enum(SLOTS), z.array(z.enum(SLOTS))]),
   })).check(z.minLength(1), z.maxLength(12)),
   chapters: z.array(z.string().check(z.maxLength(80))).check(z.minLength(1), z.maxLength(12)),
   things: z.array(z.object({
@@ -75,6 +76,9 @@ function wrong(m: Method): string | null {
   const things = new Map(m.things.map((t) => [t.key, t]));
   if (things.size < m.things.length) return "two things have the same key";
   if (new Set(m.questions.map((q) => q.id)).size < m.questions.length) return "two questions have the same id";
+
+  const uneven = m.questions.find((q) => Array.isArray(q.ideas) && q.ideas.length !== (q.fields?.length ?? 1));
+  if (uneven) return `${uneven.id}: there has to be one kind of idea for each field`;
 
   const heard = new Set<number>();
   for (const t of m.things) {

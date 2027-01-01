@@ -1,0 +1,536 @@
+{
+  "id": "space",
+  "credits": [
+    {"what": "Ideas written for this engine", "author": "The Game Master engine", "source": "https://github.com/jesperkjansson/GameEngine", "licence": "Unlicense", "own": true},
+    {"what": "Ironsworn: Starforged", "author": "Shawn Tomkin", "source": "https://www.ironswornrpg.com", "licence": "CC-BY-4.0", "notice": "This work is based on Ironsworn: Starforged (found at www.ironswornrpg.com), created by Shawn Tomkin, and licensed for our use under the Creative Commons Attribution 4.0 International license.", "changes": "Chosen and shortened, and put together in our own ways."}
+  ],
+  "ideas": {
+    "place": ["{town}, {townIs}"],
+    "trouble": ["{trouble}", "{trouble}", "{trouble2}"],
+    "person": ["{name} {family}, {a} {nature} {role}", "{name} {family}, {who}", "{name}, {a} {nature} {role}"],
+    "group": ["The {adjective} {union}, {groupIs}"],
+    "goal": ["{goal}", "{anyGoal}"],
+    "obstacle": ["{obstacle}", "{anyObstacle}"],
+    "setback": ["{setback}", "{anySetback}"],
+    "secret": ["{secret}", "{anySecret}"],
+    "clue": ["{clue}", "{anyClue}"],
+    "find": ["{find}"],
+    "step": ["{step}"],
+    "doom": ["{doom}"],
+    "finale": ["{finale}"],
+    "reward": ["{reward}", "{anyReward}"],
+    "turn": ["{turn}"],
+    "price": ["{price}"],
+    "choice": ["{choice}"],
+    "after": ["{after}"]
+  },
+  "lists": {
+    "town": {
+      "credit": 1,
+      "items": [
+        "Altair", "Amity", "Argosy", "Aurora", "Beacon", "Brink", "Bulwark", "Concord", "Deadrock", "Eris", "Evenfall", "Farpoint", "Felicity", "Forlorn", "Glimmer", "Hearth", "Hypatia", "Lagrange", "Lasthope", "Lastport", "Lodestar", "Meridian", "Nova", "Perchance", "Polaris", "Providence", "Ramshackle", "Redhaven", "Reprise", "Rockhome", "Solitude", "Starfall", "Wayward", "Wellspring"
+      ]
+    },
+    "townIs": {
+      "credit": 0,
+      "items": [
+        "a station where half the lights are off",
+        "a mining rock with one landing pad",
+        "a colony that stopped answering last year",
+        "built out of six ships that couldn't leave",
+        "the last stop before the dark",
+        "a moon where it's always evening",
+        "where nobody asks for papers",
+        "a ring that turns a little slower each day",
+        "a greenhouse the size of a town",
+        "in orbit around something that shouldn't be there",
+        "owned by a company that no longer exists",
+        "where everyone was born somewhere else"
+      ]
+    },
+    "trouble": {
+      "credit": 1,
+      "items": [
+        "No trade gets through the blockade",
+        "Bounty hunters have come for someone",
+        "Communication is down all over the sector",
+        "Ships regularly go missing here",
+        "An old signal has started again",
+        "Sickness spreads from ship to ship",
+        "The air processors have been sabotaged",
+        "An expedition hasn't come back",
+        "Two settlements are on the brink of war",
+        "Supplies are running out",
+        "A delivery is long overdue",
+        "The star is about to go out",
+        "Pirates have a new leader",
+        "Something very large is following the ships"
+      ]
+    },
+    "trouble2": {
+      "credit": 0,
+      "items": [
+        "The beacon falls silent",
+        "A ship comes in with nobody on board",
+        "The station's voice calls them by the wrong names",
+        "A door that isn't on the plans",
+        "The crew wake up a year too early",
+        "Someone is sending messages from tomorrow"
+      ]
+    },
+    "name": {
+      "credit": 1,
+      "items": [
+        "Akim", "Alisa", "Althea", "Amari", "Aparna", "Argus", "Arnav", "Asha", "Astrid", "Aurora", "Ayako", "Azriel", "Brennan", "Bruna", "Cassidy", "Cole", "Creed", "Derya", "Dex", "Doran", "Echo", "Eren", "Esana", "Eveline", "Faye", "Fletcher", "Florian", "Halia", "Ike", "Isaac", "Janya", "Jihun", "Jorunn", "Juro", "Kaisa", "Karthik", "Kei", "Kiana", "Kiri", "Kwan", "Landry", "Lucas", "Luna", "Mae", "Magnus", "Merrick", "Nashida", "Nassar", "Ostara", "Qasira", "Ragnar", "Ria", "Rokuro", "Rowena", "Sage", "Saren", "Shen", "Talia", "Tomiko", "Ulan", "Valda", "Vesper", "Yelena", "Zakia", "Zephyr", "Zoya"
+      ]
+    },
+    "family": {
+      "credit": 1,
+      "items": [
+        "Kuzmin", "Durant", "Jefferies", "Velez", "Lontoc", "Wade", "Thorn", "Khosla", "Hendrix", "Okiro", "Talin", "Jin", "Solas", "Quint", "Silva", "Valk", "O'Brien", "Ruiz", "Stallard", "Jensen", "Sakir", "Tolari", "Carr", "Kaan", "Legrand", "Arden", "Sayer", "Slater", "Sutton", "Savarin", "Bridger", "Shin", "Santos", "Mihara", "Buhari", "Adler", "Takara", "Vega", "Zhang", "Savela", "Hobbs", "Holland", "Barbosa", "Hammond", "Barlowe", "Frost", "Malek", "Becker", "Hadley", "Kobayashi", "Duval", "Dykstra", "Sato", "Petrov", "Nazari", "Volkov"
+      ]
+    },
+    "nature": {
+      "credit": 1,
+      "items": [
+        "weathered", "scruffy", "shifty", "flashy", "eccentric", "poised", "haggard", "energetic", "distracted", "grim", "youthful", "scarred", "tattooed", "imposing", "plain", "uncanny"
+      ]
+    },
+    "role": {
+      "credit": 1,
+      "items": [
+        "agent", "artisan", "bounty hunter", "courier", "deckhand", "diplomat", "engineer", "entertainer", "explorer", "farmer", "fugitive", "guard", "guide", "healer", "historian", "investigator", "lawkeeper", "mercenary", "merchant", "miner", "navigator", "outcast", "pilgrim", "pilot", "pirate", "preacher", "researcher", "scavenger", "scholar", "scout", "shipwright", "smuggler", "soldier", "technician", "thief"
+      ]
+    },
+    "who": {
+      "credit": 0,
+      "items": [
+        "who hasn't slept for three nights",
+        "who knows everyone's name",
+        "who used to be someone else",
+        "who never sits with their back to a door",
+        "who laughs at the wrong moment",
+        "who owes the wrong person a favour",
+        "who is waiting for a letter",
+        "who has never told anyone why they came",
+        "who keeps a list of everything",
+        "who says less than they know",
+        "who once did something brave",
+        "who always pays in exact change",
+        "who lost something here long ago",
+        "who can't say no",
+        "who is leaving tomorrow",
+        "who remembers every face",
+        "who sings when they're afraid",
+        "who has just come into money",
+        "who sees more than they let on",
+        "who was there the last time it happened"
+      ]
+    },
+    "adjective": {
+      "credit": 1,
+      "items": [
+        "Ashen", "Azure", "Broken", "Crimson", "Dawning", "Enduring", "Fallen", "Forgotten", "Golden", "Hidden", "Iron", "Obsidian", "Radiant", "Scarlet", "Serene", "Shattered", "Silent", "Silver", "Stellar", "Veiled", "Wandering"
+      ]
+    },
+    "union": {
+      "credit": 1,
+      "items": [
+        "Accord", "Alliance", "Circle", "Collective", "Covenant", "Fleet", "League", "Order", "Pact", "Syndicate", "Union", "Keepers", "Wardens", "Menders", "Drifters"
+      ]
+    },
+    "groupIs": {
+      "credit": 0,
+      "items": [
+        "who keep the lights on, for a price",
+        "who answer to nobody",
+        "who were soldiers once",
+        "who all wear the same number",
+        "who have never been seen on a planet",
+        "who buy old debts"
+      ]
+    },
+    "goal": {
+      "credit": 0,
+      "items": [
+        "To turn the old weapon on, just once, so no one dares again",
+        "To own the only air for a hundred light years",
+        "To wake the ship that sleeps under the ice",
+        "To be the last human who remembers Earth",
+        "To copy themselves into every machine in the sector",
+        "To bring the colony home, even those who don't want to go",
+        "To sell the cure to the highest bidder, after spreading it",
+        "To answer the signal before anyone else does",
+        "To keep the war going, as peace would ruin them",
+        "To prove that the voice in the dark is a god"
+      ]
+    },
+    "anyGoal": {
+      "credit": 0,
+      "items": [
+        "To bring back someone who died, whatever it costs",
+        "To be paid what they are owed, by everyone",
+        "To keep a terrible secret, for everybody's good",
+        "To be remembered, as their family never was",
+        "To prove that they were right all along",
+        "To make sure that nobody is ever hurt like that again",
+        "To get even with those who stood by and watched",
+        "To hold on to what they have, as it's slipping away",
+        "To finish what their teacher began",
+        "To make everyone as safe as birds in a cage"
+      ]
+    },
+    "obstacle": {
+      "credit": 0,
+      "items": [
+        "An airlock that wants a dead captain's code",
+        "A field of wrecks that is still moving",
+        "A machine that follows its orders to the letter",
+        "A customs officer with all the time in the world",
+        "A corridor without air",
+        "A robot that wants to be asked nicely",
+        "Gravity that comes and goes",
+        "A ship with its guns pointed at them",
+        "A cloud that eats signals",
+        "Doors that open only for the crew"
+      ]
+    },
+    "anyObstacle": {
+      "credit": 0,
+      "items": [
+        "A guard who can't be bribed",
+        "A bridge that won't hold them all",
+        "Someone who remembers them, and not fondly",
+        "A door that opens only from the inside",
+        "A crowd that mustn't know why they're here",
+        "A toll that isn't paid in money",
+        "Two people who each tell a different story",
+        "A way in that is only open for an hour",
+        "Somebody asleep right where they need to pass",
+        "A question they have to answer truthfully"
+      ]
+    },
+    "setback": {
+      "credit": 0,
+      "items": [
+        "The pilot takes the ship and leaves",
+        "The air will last for forty minutes",
+        "The distress call was a trap",
+        "There are two of them now",
+        "The ship obeys someone else",
+        "The jump takes them thirty years too far",
+        "The cargo has woken up",
+        "The rescue isn't coming",
+        "Their own message is being played back to them",
+        "The map shows where it was, not where it is"
+      ]
+    },
+    "anySetback": {
+      "credit": 0,
+      "items": [
+        "The one they trusted was lying all along",
+        "They are caught, and the plan with them",
+        "They come too late",
+        "Someone else is after the same thing",
+        "What they were looking for isn't here",
+        "They have led the enemy straight to it",
+        "The way back closes behind them",
+        "One of them changes sides",
+        "It was all to get them away from home",
+        "They won, and that was the mistake"
+      ]
+    },
+    "secret": {
+      "credit": 0,
+      "items": [
+        "The captain died long ago, and the ship has hidden it",
+        "The colony was never meant to survive",
+        "One of the crew isn't human, and doesn't know",
+        "The signal is their own, from later",
+        "The company knew what was down there",
+        "The planet is alive, and it's being patient",
+        "The war ended years ago, and nobody has told them",
+        "The passengers are the cargo",
+        "The cure is what makes them ill",
+        "Somebody took the last place in the lifeboat"
+      ]
+    },
+    "anySecret": {
+      "credit": 0,
+      "items": [
+        "It was an accident, and someone panicked",
+        "It was done for money, and it went too far",
+        "It was done out of love, and that made it worse",
+        "Two people did it, and neither knows about the other",
+        "It was meant for someone else",
+        "The one who asked for help is the one who did it",
+        "It happened long ago, and someone has found out",
+        "Everybody here had a part in it",
+        "It was done to stop something worse",
+        "Nothing was taken. Something was left behind"
+      ]
+    },
+    "clue": {
+      "credit": 0,
+      "items": [
+        "A log with eleven minutes missing",
+        "A suit that has been used, and put back wet",
+        "Scratches on the inside of the airlock",
+        "A name tag for someone who isn't on the crew list",
+        "A course that was set before they left",
+        "A plant that only grows on Earth",
+        "One bunk too many",
+        "Fuel for a ship that was sold",
+        "A child's drawing of a star that isn't on any map",
+        "Voices on a tape that was wiped"
+      ]
+    },
+    "anyClue": {
+      "credit": 0,
+      "items": [
+        "A burnt letter",
+        "Wet shoes on a dry night",
+        "Two cups on the table, one still warm",
+        "A name scratched out of a list",
+        "A key that fits nothing here",
+        "A torn page from a diary",
+        "A receipt with the wrong date",
+        "A picture with one face cut out",
+        "A knot that only sailors tie",
+        "Footprints that go in, and not out",
+        "A clock that stopped at ten past four",
+        "The same flower in three places"
+      ]
+    },
+    "find": {
+      "credit": 0,
+      "items": [
+        "The cargo hold, behind the third row",
+        "The captain's cabin, sealed since the funeral",
+        "The bar at the end of the docks",
+        "The wreck on the far side of the moon",
+        "The server room, where it's always cold",
+        "The greenhouse after the lights go down",
+        "The black market on deck nine",
+        "The chapel in the engine room",
+        "The shuttle that isn't on the list",
+        "The old mine, below the marked levels",
+        "The morgue, where one drawer is empty",
+        "The observatory with the broken lens",
+        "The quarantine deck",
+        "The crawlspace above the crew quarters",
+        "The radio mast at the edge of the crater",
+        "The office of a company that has left",
+        "The escape pod that came back",
+        "The hull, from the outside",
+        "The school where nobody has been for a year",
+        "The vault that hums"
+      ]
+    },
+    "step": {
+      "credit": 0,
+      "items": [
+        "The docks are closed until further notice",
+        "The only witness is put on a ship",
+        "The air is rationed by rank",
+        "Every screen shows the same face",
+        "The neighbouring station goes dark",
+        "A fleet arrives, and doesn't say why",
+        "The machines stop taking orders",
+        "The price of water doubles overnight",
+        "People are moved to the lower decks",
+        "The gate is switched on for a test",
+        "The old crew are replaced one by one",
+        "Somebody has changed the star charts",
+        "The signal is louder now, and nearer",
+        "The lifeboats are taken apart for scrap",
+        "The moon has moved",
+        "A curfew, for everyone's safety",
+        "All messages out are read first",
+        "The reactor is run far too hot",
+        "Someone important gets off the ship changed",
+        "The countdown begins"
+      ]
+    },
+    "doom": {
+      "credit": 0,
+      "items": [
+        "The sector goes dark, one station at a time",
+        "Nobody leaves without permission, ever again",
+        "The star dies early, and it was no accident",
+        "Every ship answers to the same voice",
+        "The colony is there, smiling, and there is no one inside",
+        "The gate opens, and something looks back",
+        "Air belongs to those who can pay",
+        "The last way home closes",
+        "The machines keep everyone safe, and asleep",
+        "Earth is a rumour, and then not even that",
+        "The war spreads to worlds that had never heard of it",
+        "What was under the ice learns to fly",
+        "Everyone wakes up with the same memory",
+        "The ships go on, full of people who can't stop them",
+        "One family owns the sun",
+        "History is rewritten, and it fits",
+        "The moon falls, slowly, and everyone watches",
+        "Nobody answers, on any channel",
+        "The sickness gets its own flag",
+        "They are saved, by something that will want to be paid"
+      ]
+    },
+    "finale": {
+      "credit": 0,
+      "items": [
+        "The voice that has been calling them",
+        "The bridge, with the captain still in the chair",
+        "The gate, and ten seconds to decide",
+        "An old friend, on the other ship",
+        "The core of the station, and it's afraid",
+        "The last lifeboat, and too many people",
+        "The weapon, and the one who can turn it on",
+        "Themselves, a year older",
+        "The admiral, who thinks they're the traitors",
+        "What was sleeping under the ice",
+        "A trial with the verdict already written",
+        "A falling station, and one way to steer it",
+        "The one who built it all, and wants it to end",
+        "The first one to come back from out there",
+        "A ship that won't let anyone off",
+        "The queen of the smugglers, with an offer",
+        "The sun, far too close",
+        "A room full of people who look like them",
+        "The signal's other end",
+        "A door that opens on home"
+      ]
+    },
+    "reward": {
+      "credit": 0,
+      "items": [
+        "A ship of their own, with a bad reputation",
+        "The code that opens every door on the station",
+        "A chart to a place nobody has claimed",
+        "A pilot who owes them her life",
+        "Papers with new names on them",
+        "A crate that the whole sector is looking for",
+        "Free fuel, for as long as Farpoint stands",
+        "A message from someone they had given up on",
+        "A machine that has chosen to follow them",
+        "The right to name a world"
+      ]
+    },
+    "anyReward": {
+      "credit": 0,
+      "items": [
+        "A promise from someone powerful",
+        "A friend for life",
+        "The truth about the old days",
+        "A safe place to sleep, for as long as they like",
+        "An ally nobody expected",
+        "Something that belonged to one of their own family",
+        "A name that opens doors",
+        "A debt is forgiven",
+        "A way to get there before the others",
+        "More questions than answers, and a map"
+      ]
+    },
+    "turn": {
+      "credit": 0,
+      "items": [
+        "They give their word to someone who is dying",
+        "Home isn't there any more",
+        "They are blamed for it",
+        "The road behind them is gone",
+        "Someone they love is taken",
+        "They have seen something they weren't meant to see",
+        "Their names are on a list",
+        "Someone follows them home",
+        "They have spent the money already",
+        "A friend goes on without them",
+        "What they carry can't be put down",
+        "They are the only ones who believe it",
+        "It happens again, closer this time",
+        "The one who sent them is dead",
+        "They open it, and it can't be closed",
+        "A stranger calls them by name",
+        "They find out who was behind it",
+        "Somebody lies to protect them",
+        "The door locks behind them",
+        "They were chosen long before they knew"
+      ]
+    },
+    "price": {
+      "credit": 0,
+      "items": [
+        "A friendship breaks",
+        "Now everyone knows their names",
+        "Someone else pays for it",
+        "A promise has to be broken",
+        "They can never go back there",
+        "An old wound opens again",
+        "Something precious has to be sold",
+        "They owe a favour to the wrong person",
+        "Someone innocent is hurt",
+        "They lose the time they needed",
+        "One of them has to stay behind",
+        "A lie that must be kept for ever",
+        "The enemy learns how they think",
+        "They had to leave someone waiting",
+        "A secret of their own comes out",
+        "Someone stops believing in them",
+        "The way they came is closed",
+        "It takes the best thing they had",
+        "They were not as kind as they wanted to be",
+        "Someone saw them do it"
+      ]
+    },
+    "choice": {
+      "credit": 0,
+      "items": [
+        "Save one friend, or save the town",
+        "Keep the power, or destroy it",
+        "Tell the truth, or keep the peace",
+        "Forgive, or get even",
+        "Go home, or finish what they started",
+        "Trust an enemy, or go alone",
+        "Let one go free, or lose them all",
+        "Keep a promise, or do what is right",
+        "Save what is left, or risk it for everything",
+        "Remember it all, or be allowed to forget",
+        "Be believed, or be safe",
+        "Take the throne, or break it",
+        "Wake it, or let it sleep",
+        "Close the door for ever, or learn what is behind it",
+        "Stop it now, or find out who began it",
+        "Share it with everyone, or hide it from everyone",
+        "Give up the prize, or give up a friend",
+        "Obey, or be hunted",
+        "Mend it, or start again",
+        "Say goodbye, or never let go"
+      ]
+    },
+    "after": {
+      "credit": 0,
+      "items": [
+        "The gates are never closed again",
+        "Someone else sits in the old chair",
+        "Children play games about them",
+        "Nobody talks about it, but everyone knows",
+        "There is an empty place at the table",
+        "A song is made, and it gets it all wrong",
+        "Old enemies share a meal",
+        "The first ship in years comes in",
+        "A name is carved where all can see it",
+        "It grows green where nothing grew",
+        "The bell rings again in the morning",
+        "Someone they thought was lost writes a letter",
+        "The young ones want to hear it all again",
+        "The old law is torn up",
+        "They don't quite fit in any more",
+        "A stranger thanks them, and won't say why",
+        "The map has to be drawn again",
+        "The key hangs on the wall, in case",
+        "It is quiet, and it is a good quiet",
+        "Somewhere else, it begins again"
+      ]
+    }
+  }
+}
