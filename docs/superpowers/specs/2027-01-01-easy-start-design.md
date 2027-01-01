@@ -10,6 +10,7 @@ Someone who has never run a game should have a story they can play within ten mi
 - A few questions, one at a time, each with examples and a Skip.
 - Four methods: one evening's adventure, a villain with a plan, a mystery, three acts.
 - As much as possible is done for you, **with no AI**: with random tables and plain rules.
+- It should be immersive and feel like a game from the first click.
 - This comes before the rule sets.
 
 **It has failed if**
@@ -31,29 +32,33 @@ Someone who has never run a game should have a story they can play within ten mi
 
 **2. What kind of world?** Fantasy, space, or our own. This only decides which ideas the dice give. It can be skipped.
 
-**3. The questions.**
+**3. The questions,** asked over a map of your story that starts as blank paper and draws itself as you answer.
 
-    A MYSTERY                                       3 of 7
-    ------------------------------------------------------
-    Who wants it kept hidden?
-    [ Ingrid, who keeps the lighthouse              ] (die)
+    +--------------------------------------------------+
+    |        ~ ~ ~                                     |
+    |     SALTHOLM                                     |
+    |       /\                                         |
+    |      [1] The light goes out - - - - [ ? ]        |
+    |       |                                          |
+    |      (o) Ingrid                                  |
+    +--------------------------------------------------+
+      Someone in Saltholm knows why.
+      Who wants it kept hidden?
 
-    For example: someone everyone trusts / someone who
-    is protecting another
+      [ Ingrid, who keeps the lighthouse      ]  (die)
 
-                 [ Back ]  [ Skip ]  [ Next ]
-    ------------------------------------------------------
-    YOUR STORY SO FAR
-    Place    Saltholm
-    Scene    The light goes out
-    Person   Ingrid, who keeps the lighthouse
+      For example: someone everyone trusts /
+      someone who is protecting another
+                          [ Back ]  [ Skip ]  [ Next ]
 
-- **The die** fills the field with an idea from the tables. Press again for another. What you wrote yourself is never replaced without a way back.
-- **Your story so far** grows with every answer, so it's clear what the questions are for. On a phone it's one line that can be opened.
-- **Surprise me** on the first question answers everything by dice and goes straight to the finished story.
+- **The die** rolls, lands, and fills the field with an idea from the tables. Press again for another. What you wrote yourself is never replaced without a way back.
+- **Each answer is drawn on the map** the moment you give it: a place, a scene with its path, a person beside it. A question mark shows where the next one will go. Every name on the map can be pressed and changed.
+- **The line above a question** carries the story forward, and uses a place's or person's name from your earlier answers where the method has a slot for a name. Names are the only thing ever put into our sentences.
+- On a phone the map is a strip at the top, which can be opened to the full screen. To a screen reader it's a list that says what was added.
+- **Surprise me** on the first question rolls everything. You watch the whole map draw itself in a few seconds, and can re-roll any part you don't like.
 - Closing halfway keeps the answers. Next time it offers to carry on.
 
-**4. Your story.** The ordinary story page, with everything in place, and short prompts where something is still open:
+**4. Your story.** The finished map fills the screen for a moment with the campaign's name, which you choose here. Then you step into the first scene, on the ordinary story page, with everything in place and short prompts where something is still open:
 
     SCENE 2   Asking around in Saltholm
     | Who do they meet first, and what does that person want?
@@ -69,6 +74,20 @@ A prompt isn't part of your text. It goes away when you write or dismiss it, and
 - "You wrote Saltholm three times. Is it a place?" **[Place] [Person] [No]**
 
 One press does it or takes you there. Each can be dismissed for good, and the box can be turned off.
+
+## What makes it feel like a game
+
+It's the play itself that holds your interest, not rewards laid on top of it.
+
+- **You always see something happen.** One question at a time, and every answer changes the map at once.
+- **You want to know what's next.** Each question builds on the last, and the map shows an open spot waiting.
+- **Chance takes part.** Rolling is fun in itself, and a surprising result often starts a better story than a planned one.
+- **The campaign's style sets the mood.** On blank paper, lines are drawn as with a pen. In pixel, the map is laid tile by tile. You can choose a style before you begin, and change it at any time.
+- **It's over before it gets long,** and ends in something you can play.
+
+Movement is short, never makes you wait, and is replaced by a plain change for anyone who has asked their device for less motion.
+
+**Left out on purpose:** points, medals, levels and streaks for the game master, and ornaments that mean nothing. Sound isn't in this version.
 
 ## The four methods
 
@@ -124,9 +143,9 @@ Each question's answer becomes the thing in the right-hand column. Everything ca
 
 ## How it's done for you
 
-- **Your words stay yours.** An answer is used exactly as written: as a title when it's short, otherwise as the first lines under a short title of the method's own. Answers are never glued into ready-made sentences, which soon sounds wrong.
+- **Your words stay yours.** An answer is used exactly as written: as a title when it's short, otherwise as the first lines under a short title of the method's own. Only names are put into our own sentences, never whole answers, which soon sounds wrong.
 - **Links make themselves.** Scenes are joined in the method's order. People and places are linked where they belong.
-- **Names.** Text before the first comma becomes the name: "Ingrid, who keeps the lighthouse" gives the person *Ingrid* with the rest as a note. It shows at once in the story so far, and can be changed there.
+- **Names.** Text before the first comma becomes the name: "Ingrid, who keeps the lighthouse" gives the person *Ingrid* with the rest as a note. It shows at once on the map, and can be changed there.
 - **Spotting names you've written** looks for capitalised words that come back. It asks and never decides, and is made for English.
 - Building the story is one change, so one undo takes it all away.
 
@@ -153,12 +172,13 @@ Each question's answer becomes the thing in the right-hand column. Everything ca
 
 - Every method is tested from first question to finished story, with every answer given, every one skipped, and by dice alone. All three must give a story that holds together.
 - Works by keyboard, by screen reader, at 320 px, in both styles, and offline once opened.
+- The map moves smoothly on an ordinary phone, measured, not assumed.
 - Questions and tables load only when a new campaign is started.
 - Tried for real: from the front page to a playable story in under ten minutes, and under one minute with Surprise me.
 
 ## Order of work
 
 1. Methods and tables as data, and building a campaign from answers. No screens.
-2. The questions, the die, the story so far, Surprise me.
+2. The questions, the die, the map that draws itself, Surprise me.
 3. Prompts in scenes, and What's next.
 4. Credits, a guide for writing your own method, final review.
