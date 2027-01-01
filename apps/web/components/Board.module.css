@@ -31,20 +31,23 @@
   background: none;
 }
 .target {
+  left: 0;
+  transform: translate(0, -50%);
   pointer-events: none;
 }
 /* Where a line is drawn from: larger than it looks, so a finger finds it. */
 .source {
-  right: -2px;
-  width: 30px;
+  right: 0;
+  width: 26px;
   height: 44px;
+  transform: translate(0, -50%);
   cursor: crosshair;
 }
 .source::after {
   content: "";
   position: absolute;
   top: calc(50% - 5px);
-  left: calc(50% - 5px);
+  right: -5px;
   width: 10px;
   height: 10px;
   border: var(--gme-line) solid var(--gme-line-colour);
@@ -71,7 +74,6 @@
 }
 .when {
   position: absolute;
-  max-width: 11em;
   background: var(--gme-ground);
   font-size: 0.87em;
   pointer-events: all;

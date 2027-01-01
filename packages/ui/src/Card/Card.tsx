@@ -5,12 +5,12 @@ import { cx } from "../cx";
 import { Frame, frame } from "../Frame/Frame";
 import s from "./Card.module.css";
 
-export type CardProps = { title: string; text?: string; footer?: ReactNode; selected?: boolean; onPress?: () => void };
+export type CardProps = { title: string; text?: string; footer?: ReactNode; selected?: boolean; onPress?: () => void; /** For something around the card that is named by its title. */ titleId?: string };
 
-export function Card({ title, text, footer, selected, onPress }: CardProps) {
+export function Card({ title, text, footer, selected, onPress, titleId }: CardProps) {
   const inside = (
     <span className={s.inside}>
-      <span className={s.title}>{title}</span>
+      <span id={titleId} className={s.title}>{title}</span>
       {text && <span className={s.text}>{text}</span>}
       {footer && <span className={s.footer}>{footer}</span>}
     </span>

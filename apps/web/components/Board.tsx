@@ -36,7 +36,7 @@ const SceneNode = memo(function SceneNode({ id, selected }: NodeProps) {
   return (
     <div className={s.card}>
       <Handle type="target" position={Position.Left} className={s.target} />
-      <Card title={scene.title || t("scene.untitled")} text={scene.summary} footer={footer} selected={selected || open === id} />
+      <Card titleId={`card-${id}`} title={scene.title || t("scene.untitled")} text={scene.summary} footer={footer} selected={selected || open === id} />
       <Handle type="source" position={Position.Right} className={`${s.source} source`} />
     </div>
   );
@@ -46,19 +46,21 @@ const SceneNode = memo(function SceneNode({ id, selected }: NodeProps) {
 const Writing = createContext<{ id: Id | null; set: (id: Id | null) => void }>({ id: null, set: () => {} });
 
 const Way = memo(function Way({ id, source, target, sourceX, sourceY, targetX, targetY }: EdgeProps) {
-  const campaign = useCampaign((c) => c.campaign)!;
+  const style = styleById(useCampaign((c) => c.campaign!.styleId));
+  const when = useCampaign((c) => c.campaign!.links.find((l) => l.id === id)?.when ?? "");
+  const from = useCampaign((c) => sceneName(c.campaign!, source)), to = useCampaign((c) => sceneName(c.campaign!, target));
   const change = useCampaign((c) => c.change);
   const writing = useContext(Writing);
-  const style = styleById(campaign.styleId);
   const { d, mid } = useMemo(() => line({ x: sourceX, y: sourceY }, { x: targetX - 2, y: targetY }, style), [sourceX, sourceY, targetX, targetY, style]);
-  const when = campaign.links.find((l) => l.id === id)?.when ?? "";
-  const names = { from: sceneName(campaign, source), to: sceneName(campaign, target) };
+  const names = { from, to };
+  // Narrow enough to leave some line to see on both sides.
+  const room = Math.max(80, targetX - sourceX - 56);
   return (
     <>
       <path d={`${d}M${targetX - 11} ${targetY - 6}L${targetX - 2} ${targetY}L${targetX - 11} ${targetY + 6}`} className={s.line} />
       <path d={d} className={s.reach} />
       <EdgeLabelRenderer>
-        <div className={`${s.when} nodrag nopan`} data-empty={!when || undefined} style={{ transform: `translate(-50%, -50%) translate(${mid.x}px, ${mid.y}px)` }}>
+        <div className={`${s.when} nodrag nopan`} data-empty={!when || undefined} style={{ transform: `translate(-50%, -50%) translate(${mid.x}px, ${mid.y}px)`, maxWidth: writing.id === id ? undefined : room }}>
           {writing.id === id ? (
             <div className={s.write} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && writing.set(null)}>
               <TextField
@@ -181,14 +183,14 @@ function Paper() {
           minZoom={0.2}
           maxZoom={1.5}
           fitView
-          fitViewOptions={{ maxZoom: 1, padding: 0.12 }}
+          fitViewOptions={{ maxZoom: 1, padding: "8%" }}
         >
           {style.grid !== "none" && <Background variant={style.grid === "dots" ? BackgroundVariant.Dots : BackgroundVariant.Lines} gap={24} size={1.5} color="var(--gme-faint)" />}
           <Panel position="top-right" className={s.tools}>
             <IconButton label={t("outline.addScene")} icon={<Plus />} onPress={() => make()} />
             <IconButton label={t("board.zoomIn")} icon={<ZoomIn />} onPress={() => void flow.zoomIn()} />
             <IconButton label={t("board.zoomOut")} icon={<ZoomOut />} onPress={() => void flow.zoomOut()} />
-            <IconButton label={t("board.fit")} icon={<Maximize />} onPress={() => void flow.fitView({ maxZoom: 1, padding: 0.12 })} />
+            <IconButton label={t("board.fit")} icon={<Maximize />} onPress={() => void flow.fitView({ maxZoom: 1, padding: "8%" })} />
           </Panel>
           {nodes.length < 3 && <Panel position="bottom-left" className={s.help}>{t("board.help")}</Panel>}
         </ReactFlow>
@@ -197,16 +199,16 @@ function Paper() {
   );
 }
 
-/** The campaign's scenes as cards, in the outline's order. A card that hasn't changed stays the same object. */
+/** The campaign's scenes as cards, in the outline's order. What hasn't changed stays the same object. */
 function place(before: Node[], c: Campaign): Node[] {
   const old = new Map(before.map((n) => [n.id, n]));
-  return c.chapters.flatMap((chapter) => chapter.sceneIds).map((id) => {
-    const { at } = c.scenes[id]!, ariaLabel = sceneName(c, id), was = old.get(id);
-    if (was && was.position.x === at.x && was.position.y === at.y && was.ariaLabel === ariaLabel) return was;
+  const after = c.chapters.flatMap((chapter) => chapter.sceneIds).map((id) => {
+    const { at } = c.scenes[id]!, was = old.get(id);
+    if (was && was.position.x === at.x && was.position.y === at.y) return was;
     return {
-      ...(was ?? { id, type: "scene", data: {}, domAttributes: { "aria-describedby": "board-keys", "aria-roledescription": undefined } }),
+      ...(was ?? { id, type: "scene", data: {}, domAttributes: { "aria-labelledby": `card-${id}`, "aria-describedby": "board-keys", "aria-roledescription": undefined } }),
       position: at,
-      ariaLabel,
     } as Node;
   });
+  return after.length === before.length && after.every((n, i) => n === before[i]) ? before : after;
 }

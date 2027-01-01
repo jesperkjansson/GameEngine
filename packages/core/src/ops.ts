@@ -38,7 +38,7 @@ export function removeChapter(c: Campaign, id: Id): Campaign {
 // ── Scenes ──────────────────────────────────────────────────────────────────
 
 /** How far apart scenes are put on the board when nobody has said where. */
-export const SPACE = { x: 300, y: 200 };
+export const SPACE = { x: 400, y: 200 };
 
 /** The nearest empty place to the right of the last scene, a row down when it gets far. */
 function emptySpot(c: Campaign): Scene["at"] {

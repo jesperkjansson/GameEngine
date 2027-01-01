@@ -32,11 +32,11 @@ export function sample(): Campaign & { ids: Record<string, string> } {
     p(t("You wake with sand in your mouth. Somewhere above the beach stands "), at("tower"), t(", and it's dark.")),
     p(t("A lantern swings closer. "), at("nils"), t(" asks who you are before he asks if you're hurt.")),
     { type: "secret", content: [p(t("He saw the boat go down, and waited.")) ] });
-  scene("dark", 0, "The dark tower", "Someone is awake upstairs.", 340, 0, p(at("ingrid"), t(" has barred the door.")), p(at("oil"), t(" stands by the stairs.")));
-  scene("tide", 0, "Low tide", "What the sea has left behind.", 340, 240);
-  scene("lamp", 0, "The lamp room", "Why the light went out.", 680, 0, p(at("ingrid"), t(" tells the truth, if they let her.")), { type: "secret", content: [p(t("She put it out herself."))] });
-  scene("boat", 1, "Nils's boathouse", "Crates that don't belong to him.", 680, 240, p(at("nils"), t(" isn't home.")));
-  scene("light", 1, "Light again", "Who is it lit for?", 1020, 120);
+  scene("dark", 0, "The dark tower", "Someone is awake upstairs.", 400, 0, p(at("ingrid"), t(" has barred the door.")), p(at("oil"), t(" stands by the stairs.")));
+  scene("tide", 0, "Low tide", "What the sea has left behind.", 400, 240);
+  scene("lamp", 0, "The lamp room", "Why the light went out.", 800, 0, p(at("ingrid"), t(" tells the truth, if they let her.")), { type: "secret", content: [p(t("She put it out herself."))] });
+  scene("boat", 1, "Nils's boathouse", "Crates that don't belong to him.", 800, 240, p(at("nils"), t(" isn't home.")));
+  scene("light", 1, "Light again", "Who is it lit for?", 1200, 120);
   const way = (from: string, to: string, when = "") => void (c = addLink(c, ids[from]!, ids[to]!, when));
   way("ashore", "dark", "up the path"); way("ashore", "tide", "if they search the beach"); way("dark", "lamp", "if Ingrid trusts them"); way("tide", "boat"); way("lamp", "light"); way("boat", "light", "at dawn");
   c = addIdea(c, "The bell that rings twice");
