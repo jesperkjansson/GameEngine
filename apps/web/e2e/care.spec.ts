@@ -138,3 +138,12 @@ test("when a page fails, it says so and leads on", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "This page couldn't be shown" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Try again" })).toBeVisible();
 });
+
+test("what can't be pressed yet doesn't look as if it could", async ({ page }) => {
+  await page.route("**/*.js", async (route) => { await new Promise((r) => setTimeout(r, 800)); await route.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  await expect(page.getByRole("button", { name: "New campaign" })).toBeDisabled();
+  await expect(page.getByLabel("Open a file")).toBeDisabled();
+  await page.getByRole("button", { name: "New campaign" }).click(); // waits, as a person would
+  await expect(page.getByRole("dialog").getByLabel("Name")).toBeVisible();
+});

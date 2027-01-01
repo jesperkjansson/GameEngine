@@ -5,6 +5,7 @@ import { Trash2 } from "lucide-react";
 import { newCampaign } from "@gme/core";
 import { paper } from "@gme/styles";
 import { Button, Dialog, FileButton, IconButton, Notice, Row, TextField } from "@gme/ui";
+import { useAwake } from "@/lib/awake";
 import { addFromFile } from "@/lib/files";
 import { list, t, tn, type MessageKey } from "@/lib/i18n";
 import { listCampaigns, remove, save, type Listed } from "@/lib/storage";
@@ -17,6 +18,7 @@ const PROBLEMS = { broken: "file.broken", "not-a-campaign": "file.notACampaign",
 
 export function CampaignList() {
   const router = useRouter();
+  const awake = useAwake();
   const [all, setAll] = useState<Listed[] | null>(null);
   const [problem, setProblem] = useState<MessageKey | null>(null);
   const [name, setName] = useState<string | null>(null);
@@ -45,8 +47,8 @@ export function CampaignList() {
         <h1 className={s.title}>{t("app.name")}</h1>
         <p className={s.about}>{t("app.about")}</p>
         <div className={s.buttons}>
-          <Button kind="main" onPress={() => setName("")}>{t("campaigns.new")}</Button>
-          <FileButton accept=".json,application/json" onFile={(f) => void bring(f)}>{t("campaigns.openFile")}</FileButton>
+          <Button kind="main" isDisabled={!awake} onPress={() => setName("")}>{t("campaigns.new")}</Button>
+          <FileButton isDisabled={!awake} accept=".json,application/json" onFile={(f) => void bring(f)}>{t("campaigns.openFile")}</FileButton>
         </div>
         {problem && <Notice kind="problem">{t(problem)}</Notice>}
         {all?.length === 0 && <p className={s.about}>{t("campaigns.none")}</p>}
