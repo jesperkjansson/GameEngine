@@ -1,0 +1,110 @@
+.roll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8em;
+}
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+}
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5em;
+  padding: 0.8em;
+}
+.pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em;
+}
+.name {
+  margin-right: 0.3em;
+  color: var(--gme-soft);
+}
+.die {
+  display: grid;
+  place-items: center;
+  min-width: 2.1em;
+  height: 2.1em;
+  padding-inline: 0.3em;
+  border: max(1.5px, var(--gme-line)) solid var(--gme-line-colour);
+  border-radius: min(var(--gme-radius), 0.4em);
+  color: var(--gme-ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  animation: fall calc(var(--gme-time) * 2) var(--gme-ease) backwards;
+}
+.die svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+.away {
+  border-style: dashed;
+  color: var(--gme-soft);
+  font-weight: 400;
+  text-decoration: line-through;
+}
+@keyframes fall {
+  from {
+    opacity: 0;
+    transform: translateY(-0.9em) rotate(-70deg);
+  }
+}
+.total {
+  margin: 0;
+  font-family: var(--gme-font-title);
+  font-size: 1.7em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.result {
+  display: grid;
+  margin: 0;
+  padding-left: 0.6em;
+  border-left: max(3px, calc(var(--gme-line) * 2)) solid var(--gme-faint);
+}
+.good {
+  border-left-color: var(--gme-mark);
+}
+.mixed {
+  border-left-style: dashed;
+  border-left-color: var(--gme-line-colour);
+}
+.bad {
+  border-left-color: var(--gme-secret);
+}
+.fault {
+  margin: 0;
+  color: var(--gme-secret);
+}
+.log {
+  display: grid;
+  gap: 0.4em;
+}
+.heading {
+  font-family: var(--gme-font-title);
+  font-size: 1em;
+}
+.list {
+  display: grid;
+  gap: 0.3em;
+  max-height: 16em;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+.list li {
+  padding-block: 0.3em;
+  border-bottom: 1px solid var(--gme-faint);
+  overflow-wrap: anywhere;
+}

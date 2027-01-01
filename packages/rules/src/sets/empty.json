@@ -1,0 +1,52 @@
+{
+  "format": "gme-rules",
+  "version": 1,
+  "id": "empty",
+  "name": "Empty sheet",
+  "about": "Any dice and a sheet with nothing on it yet. Make it into the game you play.",
+  "licence": "CC0 1.0",
+  "credits": [{"what": "The empty sheet", "author": "The Game Master engine", "source": "https://github.com/jesperkjansson/GameEngine", "licence": "CC0 1.0"}],
+  "sheets": [
+    {
+      "id": "character",
+      "name": "Character",
+      "sections": [
+        {
+          "id": "first",
+          "title": "",
+          "parts": [
+            {
+              "id": "dice",
+              "name": "Roll dice",
+              "type": "roll",
+              "roll": {
+                "ask": [
+                  { "id": "how-many", "name": "How many dice", "type": "number", "start": 1, "least": 1, "most": 50 },
+                  {
+                    "id": "sides",
+                    "name": "Kind of die",
+                    "type": "choice",
+                    "options": [
+                      { "name": "d6", "value": 6 },
+                      { "name": "d4", "value": 4 },
+                      { "name": "d8", "value": 8 },
+                      { "name": "d10", "value": 10 },
+                      { "name": "d12", "value": 12 },
+                      { "name": "d20", "value": 20 },
+                      { "name": "d100", "value": 100 },
+                      { "name": "d2", "value": 2 },
+                      { "name": "d3", "value": 3 }
+                    ]
+                  },
+                  { "id": "add", "name": "Add", "type": "number", "start": 0 }
+                ],
+                "dice": [{"id": "thrown", "count": "{how-many}", "sides": "{sides}"}],
+                "total": "sum({thrown}) + {add}"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

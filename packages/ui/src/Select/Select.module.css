@@ -12,6 +12,10 @@
   outline: 2px solid var(--gme-ink);
   outline-offset: 3px;
 }
+.lined {
+  position: relative;
+  max-width: 100%;
+}
 .arrow {
   position: absolute;
   top: calc(50% - 0.4em);

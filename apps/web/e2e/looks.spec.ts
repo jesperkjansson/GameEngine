@@ -2,6 +2,7 @@ import { globSync, readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { noSidewaysScroll, start } from "./helpers";
+import { sheetFor } from "./sheetFor";
 import { sample } from "./sample";
 
 const STYLES = globSync(`${import.meta.dirname}/../../../packages/styles/src/*/style.json`).map((f) => JSON.parse(readFileSync(f, "utf8")) as { id: string; name: string });
@@ -45,5 +46,22 @@ for (const style of STYLES) {
       await noSidewaysScroll(page);
       expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${q} ${v.id}: ${v.nodes[0]!.html}`)).toEqual([]);
     }
+  });
+}
+
+for (const style of STYLES) {
+  test(`${style.name} fits a sheet and a roll`, async ({ page }) => {
+    await sheetFor(page, "fate", { fight: 2, physical: 1 }, { styleId: style.id });
+    await page.evaluate(() => document.fonts.ready);
+    const check = async (where: string) => {
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+      await noSidewaysScroll(page);
+      expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${where} ${v.id}: ${v.nodes[0]!.html}`)).toEqual([]);
+    };
+    await check("sheet");
+    await page.getByRole("button", { name: "Roll a skill: Fight" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Roll", exact: true }).click();
+    await expect(page.getByRole("dialog").getByRole("status")).not.toBeEmpty();
+    await check("roll");
   });
 }

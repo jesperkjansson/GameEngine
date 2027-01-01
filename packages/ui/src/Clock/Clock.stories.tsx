@@ -34,3 +34,8 @@ export const LongInANarrowPlace: Story = {
   render: (args) => <div data-testid="box" style={{ width: 120 }}><Live {...args} /></div>,
   play: async ({ canvas }) => expectInside(canvas.getByRole("slider"), canvas.getByTestId("box")),
 };
+export const Lined: Story = {
+  args: { lined: true, label: LONG },
+  render: (args) => <div data-testid="box" style={{ width: 240 }}><Live {...args} /></div>,
+  play: async ({ canvas }) => expectInside(canvas.getByRole("slider"), canvas.getByTestId("box")),
+};

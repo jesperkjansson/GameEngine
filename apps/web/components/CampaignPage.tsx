@@ -11,6 +11,7 @@ import { t } from "@/lib/i18n";
 import { useCampaign } from "@/lib/store";
 import { Page } from "./Page";
 import { People } from "./People";
+import { RulesPicker, fetchSheet } from "./rules/Lazy";
 import { SearchBox } from "./SearchBox";
 import { Story } from "./Story";
 import { StylePicker } from "./StylePicker";
@@ -82,11 +83,11 @@ export function CampaignPage() {
         <Header />
         <Tabs
           label={t("campaign.parts")}
-          items={[{ id: "story", label: t("tab.story") }, { id: "people", label: t("tab.people") }, { id: "style", label: t("tab.style") }]}
+          items={[{ id: "story", label: t("tab.story") }, { id: "people", label: t("tab.people") }, { id: "rules", label: t("tab.rules") }, { id: "style", label: t("tab.style") }]}
           selected={tab}
           onSelect={(next) => go({ tab: next === "story" ? null : (next as Tab) })}
         >
-          {tab === "story" ? <Story /> : tab === "people" ? <People /> : <StylePicker />}
+          {tab === "story" ? <Story /> : tab === "people" ? <People /> : tab === "rules" ? <RulesPicker /> : <StylePicker />}
         </Tabs>
       </main>
     </Page>
@@ -99,7 +100,7 @@ function Header() {
   const history = useCampaign((c) => c.history)!;
   const { change, undo, redo, loadNewer, keepAsCopy } = useCampaign.getState();
 
-  useEffect(() => whenQuiet(fetchWriter), []);
+  useEffect(() => whenQuiet(() => Promise.all([fetchWriter(), fetchSheet()])), []);
   const isQuiet = !!campaign.quiet?.includes("*");
 
   async function keep() {

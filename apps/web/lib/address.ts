@@ -2,7 +2,7 @@
 import { useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 
-export type Tab = "story" | "people" | "style";
+export type Tab = "story" | "people" | "rules" | "style";
 type Place = { tab?: Tab | null; scene?: string | null; view?: "board" | null; entity?: string | null };
 
 /** What is open is kept in the address, so Back, reload and bookmarks work. */
@@ -21,7 +21,7 @@ export function useAddress() {
   }, []);
   return {
     id: params.get("id") ?? "",
-    tab: (tab === "people" || tab === "style" ? tab : "story") as Tab,
+    tab: (tab === "people" || tab === "rules" || tab === "style" ? tab : "story") as Tab,
     scene: params.get("scene"),
     /** What a phone shows of the story. Larger screens have room for both. */
     view: params.get("view") === "board" ? ("board" as const) : ("outline" as const),

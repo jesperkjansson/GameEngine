@@ -8,18 +8,20 @@ import s from "./Select.module.css";
 export type SelectProps = {
   label: string;
   hideLabel?: boolean;
+  /** The name and the value at each end of a line, without a frame: for many under each other. */
+  lined?: boolean;
   value: string;
   options: { id: string; label: string }[];
   onChange: (id: string) => void;
 };
 
 /** The browser's own list: a phone shows it its own way, and long lists can be typed in. */
-export function Select({ label, hideLabel, value, options, onChange }: SelectProps) {
+export function Select({ label, hideLabel, lined, value, options, onChange }: SelectProps) {
   const id = useId();
   return (
-    <div className={field.root}>
+    <div className={cx(field.root, lined && field.lined)}>
       {!hideLabel && <label htmlFor={id} className={field.label}>{label}</label>}
-      <span className={cx(frame, field.box, field.field, s.box)}>
+      <span className={cx(!lined && frame, field.box, !lined && field.field, s.box, lined && s.lined)}>
         <select id={id} aria-label={hideLabel ? label : undefined} className={cx(field.input, s.select)} value={value} onChange={(e) => onChange(e.target.value)}>
           {options.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
         </select>

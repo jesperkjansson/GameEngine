@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef } from "react";
 import { Plus, Trash2, X } from "lucide-react";
-import { KINDS, addEntity, editEntity, mentionsIn, own, removeEntity, type Id, type Kind } from "@gme/core";
+import { KINDS, addEntity, editEntity, mentionsIn, own, removeEntity, rulesOf, type Id, type Kind } from "@gme/core";
 import { Button, IconButton, Row, Select, TextField } from "@gme/ui";
 import { useAddress } from "@/lib/address";
 import { markFresh, takeFresh } from "@/lib/fresh";
@@ -9,6 +9,7 @@ import { t } from "@/lib/i18n";
 import { useNarrow } from "@/lib/media";
 import { sceneName } from "@/lib/names";
 import { useCampaign } from "@/lib/store";
+import { SheetPart } from "./rules/Lazy";
 import { Asks } from "./Asks";
 import { TextEditor } from "./LazyTextEditor";
 import s from "./People.module.css";
@@ -58,6 +59,7 @@ function Everyone({ open }: { open: Id | null }) {
 function About({ id }: { id: Id }) {
   const entity = useCampaign((c) => c.campaign!.entities[id])!;
   const change = useCampaign((c) => c.change);
+  const hasRules = useCampaign((c) => !!rulesOf(c.campaign!));
   const { go } = useAddress();
   const name = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
   useEffect(() => void (takeFresh(id) && name.current?.focus()), [id]);
@@ -76,9 +78,12 @@ function About({ id }: { id: Id }) {
         <IconButton label={t("entity.close")} icon={<X />} onPress={() => go({ entity: null })} />
       </div>
       <TextField look="bare" hideLabel multiline label={t("entity.note")} placeholder={t("entity.noteHint")} value={entity.note} onChange={(note) => edit({ note }, "note")} />
+      {/* A hero is opened for the sheet; anyone else to read who they are. */}
+      {hasRules && entity.kind === "hero" && <SheetPart id={id} />}
       <Asks of={{ entity: id }} asks={entity.asks} body={entity.body}>
         <TextEditor label={t("entity.text")} placeholder={t("entity.textHint")} value={entity.body} onChange={(body) => edit({ body }, "body")} place={`entity:${id}:body`} />
       </Asks>
+      {hasRules && entity.kind !== "hero" && <SheetPart id={id} />}
       <NamedIn id={id} />
       <div className={s.foot}>
         <Select label={t("entity.kind")} value={entity.kind} options={KINDS.map((kind) => ({ id: kind, label: t(`kind.${kind}`) }))} onChange={(kind) => edit({ kind: kind as Kind }, "kind")} />

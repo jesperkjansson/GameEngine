@@ -8,6 +8,8 @@ import s from "./NumberField.module.css";
 export type NumberFieldProps = {
   label: string;
   hideLabel?: boolean;
+  /** The name and the value at each end of a line, without a frame: for many under each other. */
+  lined?: boolean;
   value: number;
   onChange: (value: number) => void;
   least?: number;
@@ -28,7 +30,7 @@ function written(text: string): number | null {
 }
 
 /** A number to write, or to change one at a time with the buttons or the up and down keys. */
-export function NumberField({ label, hideLabel, value, onChange, least = -Infinity, most = Infinity, signed, word, after }: NumberFieldProps) {
+export function NumberField({ label, hideLabel, lined, value, onChange, least = -Infinity, most = Infinity, signed, word, after }: NumberFieldProps) {
   const id = useId();
   // What is being written, until it's left. `at` is the value it belongs to: changed from elsewhere, it no longer counts.
   const [draft, setDraft] = useState<{ text: string; at: number } | null>(null);
@@ -66,10 +68,10 @@ export function NumberField({ label, hideLabel, value, onChange, least = -Infini
     </button>
   );
   return (
-    <div className={cx(field.root, s.root)}>
+    <div className={cx(field.root, lined ? field.lined : s.root)}>
       {!hideLabel && <label htmlFor={id} className={field.label}>{label}</label>}
-      <span className={s.line}>
-        <span className={cx(frame, field.field, s.box)}>
+      <span className={cx(s.line, lined && s.lined)}>
+        <span className={cx(!lined && frame, !lined && field.field, s.box)}>
           {button(-1, "M2 6h8", value <= least)}
           <input
             id={id}

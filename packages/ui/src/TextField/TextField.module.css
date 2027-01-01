@@ -1,6 +1,5 @@
 .root {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: 0.3em;
   min-width: 0;
 }
@@ -69,6 +68,34 @@ input.input {
 .title:focus-within,
 .bare:focus-within {
   border-bottom-color: var(--gme-line-colour);
+}
+.line .input {
+  padding: 0.3em 0;
+}
+.line {
+  border-bottom: 1px solid var(--gme-faint);
+}
+.line:hover {
+  border-bottom-color: var(--gme-soft);
+}
+.line:focus-within {
+  border-bottom-color: var(--gme-line-colour);
+  box-shadow: 0 1px var(--gme-line-colour);
+}
+/* A name with its value at the other end of the line, as on a form. */
+.lined {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.6em;
+  min-height: 2.5em;
+  border-bottom: 1px solid var(--gme-faint);
+}
+.lined > .label {
+  flex: 1 1 5em;
+  color: inherit;
+  font-size: 1em;
 }
 .error {
   color: var(--gme-secret);

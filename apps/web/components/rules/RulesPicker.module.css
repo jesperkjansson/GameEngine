@@ -1,0 +1,40 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2em;
+  align-content: start;
+  padding: 1.2em;
+}
+.about {
+  max-width: 60ch;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr));
+  gap: 1em;
+  max-width: 60em;
+}
+.from {
+  display: block;
+  font-weight: 400;
+}
+.chosen {
+  display: grid;
+  grid-template-columns: minmax(0, 60ch);
+  gap: 0.8em;
+}
+.title {
+  font-family: var(--gme-font-title);
+  font-size: 1.25em;
+}
+.credits {
+  margin: 0;
+  padding: 0;
+  color: var(--gme-soft);
+  font-size: 0.9em;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+.credits a {
+  color: inherit;
+}

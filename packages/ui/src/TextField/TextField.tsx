@@ -20,8 +20,8 @@ export type TextFieldProps = {
   autoFocus?: boolean;
   /** Leaves the label to screen readers, where the field's place says what it is. */
   hideLabel?: boolean;
-  /** `title`: large, for what a page is about. `bare`: as plain text until it's written in. */
-  look?: "field" | "title" | "bare";
+  /** `title`: large, for what a page is about. `bare`: as plain text until it's written in. `line`: on a line, as on a form. */
+  look?: "field" | "title" | "bare" | "line";
   onKeyDown?: KeyboardEventHandler<HTMLInputElement | HTMLTextAreaElement>;
   onFocus?: () => void;
   onBlur?: () => void;

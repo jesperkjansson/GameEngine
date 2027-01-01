@@ -1,0 +1,148 @@
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.3em;
+  padding-block: 0.4em;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em 1em;
+}
+.title,
+.heading {
+  font-family: var(--gme-font-title);
+}
+.title {
+  font-size: 1.25em;
+}
+.heading {
+  padding-bottom: 0.15em;
+  border-bottom: 1px solid var(--gme-faint);
+  font-size: 1em;
+}
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.8em;
+}
+.parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16em), 1fr));
+  gap: 0.5em 2em;
+  align-items: start;
+}
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.6em 0.9em;
+  min-width: 0;
+}
+.group[data-wide] {
+  grid-column: 1 / -1;
+}
+.group > * {
+  flex: 1 1 9em;
+}
+.part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3em;
+  min-width: 0;
+}
+.rolled {
+  display: flex;
+  align-items: start;
+  gap: 0.2em;
+  min-width: 0;
+}
+.rolled > .part {
+  flex: 1;
+}
+.label {
+  color: var(--gme-soft);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.worked {
+  display: grid;
+  gap: 0.3em;
+  min-width: 2.5em;
+}
+.worked[data-lined] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 0.6em;
+  align-items: center;
+  min-height: 2.5em;
+  border-bottom: 1px solid var(--gme-faint);
+}
+.worked[data-lined] .label {
+  color: inherit;
+  font-size: 1em;
+}
+.worked[data-lined] .why {
+  grid-column: 1 / -1;
+}
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.5em;
+  min-height: 2.3em;
+  font-variant-numeric: tabular-nums;
+}
+.word {
+  color: var(--gme-soft);
+  font-weight: 400;
+}
+.why,
+.hint {
+  color: var(--gme-soft);
+  font-size: 0.9em;
+}
+.hint {
+  margin: 0;
+  max-width: 60ch;
+}
+.list,
+.rows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5em;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5em;
+  align-items: end;
+}
+.remove {
+  display: flex;
+  justify-self: end;
+}
+.give {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+}
+@media (max-width: 767px) {
+  .row {
+    padding-bottom: 0.6em;
+    border-bottom: 1px solid var(--gme-faint);
+  }
+}
+@media (pointer: coarse) {
+  .answer {
+    min-height: 44px;
+  }
+}

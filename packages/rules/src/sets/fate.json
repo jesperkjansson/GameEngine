@@ -1,0 +1,584 @@
+{
+  "format": "gme-rules",
+  "version": 1,
+  "id": "fate",
+  "name": "Fate Condensed",
+  "about": "People who get things done, and the trouble that follows. Short rules for any world, where what is true about someone matters as much as what they can do.",
+  "licence": "CC BY 3.0",
+  "credits": [
+    {
+      "what": "Fate Condensed",
+      "author": "Evil Hat Productions, LLC",
+      "source": "https://fate-srd.com/fate-condensed",
+      "licence": "CC BY 3.0",
+      "notice": "This work is based on Fate Condensed (found at https://www.faterpg.com/), a product of Evil Hat Productions, LLC, developed, authored, and edited by PK Sullivan, Lara Turner, Fred Hicks, Richard Bellingham, Robert Hanz, and Sophie Lagacé, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (https://creativecommons.org/licenses/by/3.0/).",
+      "changes": "Names and numbers from it are put together as a sheet and a roll. The rules themselves aren't included."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "character",
+      "name": "Character",
+      "sections": [
+        {
+          "id": "aspects",
+          "title": "Aspects",
+          "parts": [
+            { "id": "high-concept", "name": "High concept", "type": "text", "wide": true },
+            { "id": "trouble", "name": "Trouble", "type": "text", "wide": true },
+            { "id": "relationship", "name": "Relationship", "type": "text", "wide": true },
+            { "id": "free-1", "name": "Free aspect", "type": "text", "wide": true },
+            { "id": "free-2", "name": "Another free aspect", "type": "text", "wide": true }
+          ]
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "parts": [
+            {
+              "id": "academics",
+              "name": "Academics",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "athletics",
+              "name": "Athletics",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "burglary",
+              "name": "Burglary",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "contacts",
+              "name": "Contacts",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "crafts",
+              "name": "Crafts",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "deceive",
+              "name": "Deceive",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "drive",
+              "name": "Drive",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "empathy",
+              "name": "Empathy",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "fight",
+              "name": "Fight",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "investigate",
+              "name": "Investigate",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "lore",
+              "name": "Lore",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "notice",
+              "name": "Notice",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "physique",
+              "name": "Physique",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "provoke",
+              "name": "Provoke",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "rapport",
+              "name": "Rapport",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "resources",
+              "name": "Resources",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "shoot",
+              "name": "Shoot",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "stealth",
+              "name": "Stealth",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            },
+            {
+              "id": "will",
+              "name": "Will",
+              "type": "number",
+              "least": -4,
+              "most": "8",
+              "start": 0,
+              "signed": true,
+              "words": {
+                "-4": "Horrifying",
+                "-3": "Catastrophic",
+                "-2": "Terrible",
+                "-1": "Poor",
+                "0": "Mediocre",
+                "1": "Average",
+                "2": "Fair",
+                "3": "Good",
+                "4": "Great",
+                "5": "Superb",
+                "6": "Fantastic",
+                "7": "Epic",
+                "8": "Legendary"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fate-points",
+          "title": "Fate points and stunts",
+          "parts": [
+            { "id": "refresh", "name": "Refresh", "type": "number", "least": 1, "start": 3 },
+            { "id": "points", "name": "Fate points", "type": "number", "least": 0, "start": 3 },
+            { "id": "stunts", "name": "Stunts", "type": "list", "wide": true, "parts": [{"id": "stunt", "name": "Stunt", "type": "text", "long": true}] }
+          ]
+        },
+        {
+          "id": "stress",
+          "title": "Stress and consequences",
+          "parts": [
+            { "id": "physical", "name": "Physical stress", "type": "track", "most": "if({physique} >= 3, 6, if({physique} >= 1, 4, 3))", "start": 0 },
+            { "id": "mental", "name": "Mental stress", "type": "track", "most": "if({will} >= 3, 6, if({will} >= 1, 4, 3))", "start": 0 },
+            { "id": "mild", "name": "Mild consequence (2)", "type": "text", "wide": true },
+            {
+              "id": "extra-mild",
+              "name": "Extra mild consequence (2)",
+              "type": "text",
+              "wide": true,
+              "hint": "Only with Physique or Will at Superb (+5) or more, and for that kind of hit."
+            },
+            { "id": "moderate", "name": "Moderate consequence (4)", "type": "text", "wide": true },
+            { "id": "severe", "name": "Severe consequence (6)", "type": "text", "wide": true }
+          ]
+        },
+        {
+          "id": "rolls",
+          "title": "Roll",
+          "parts": [
+            {
+              "id": "skill-roll",
+              "name": "Roll a skill",
+              "type": "roll",
+              "roll": {
+                "with": [
+                  "academics",
+                  "athletics",
+                  "burglary",
+                  "contacts",
+                  "crafts",
+                  "deceive",
+                  "drive",
+                  "empathy",
+                  "fight",
+                  "investigate",
+                  "lore",
+                  "notice",
+                  "physique",
+                  "provoke",
+                  "rapport",
+                  "resources",
+                  "shoot",
+                  "stealth",
+                  "will"
+                ],
+                "ask": [{"id": "bonus", "name": "Bonus", "type": "number", "start": 0}, {"id": "aim", "name": "Difficulty or opposition", "type": "number"}],
+                "dice": [{"id": "fate-dice", "count": "4", "sides": "fate"}],
+                "total": "sum({fate-dice}) + {it} + {bonus}",
+                "words": {
+                  "-4": "Horrifying",
+                  "-3": "Catastrophic",
+                  "-2": "Terrible",
+                  "-1": "Poor",
+                  "0": "Mediocre",
+                  "1": "Average",
+                  "2": "Fair",
+                  "3": "Good",
+                  "4": "Great",
+                  "5": "Superb",
+                  "6": "Fantastic",
+                  "7": "Epic",
+                  "8": "Legendary"
+                },
+                "results": [
+                  { "when": "given({aim}) and {total} - {aim} >= 3", "name": "Succeed with style", "kind": "good" },
+                  { "when": "given({aim}) and {total} > {aim}", "name": "Succeed", "kind": "good" },
+                  { "when": "given({aim}) and {total} = {aim}", "name": "Tie", "kind": "mixed" },
+                  { "when": "given({aim})", "name": "Fail", "kind": "bad" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

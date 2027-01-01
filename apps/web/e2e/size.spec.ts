@@ -4,7 +4,7 @@ import { isNarrow, start } from "./helpers";
 import { sample } from "./sample";
 
 /** The most script each page may load, in KB, compressed as a web host would send it. Next and React are 145 of it. */
-const LIMITS = { "/": 200, "/credits": 200, "/new": 240, "/c?id=skarv&scene=": 470 };
+const LIMITS = { "/": 200, "/credits": 200, "/new": 240, "/c?id=skarv&scene=": 480 };
 
 for (const [path, limit] of Object.entries(LIMITS)) {
   test(`${path} loads at most ${limit} KB of script`, async ({ page, context }) => {
