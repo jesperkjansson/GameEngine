@@ -37,12 +37,13 @@ type Outcome = { thrown: Done; said: string } | { fault: string };
 type Setup = Omit<Props, "chosen" | "first" | "onClose">;
 
 /** Throws the dice, and writes it in the list of rolls. */
-function perform({ part: { roll }, values, shown, who, campaign }: Setup, way: Way | undefined, asked: Record<string, number | null>): Outcome {
+function perform({ part: { roll }, sheet, values, shown, who, campaign }: Setup, way: Way | undefined, asked: Record<string, number | null>): Outcome {
   const row = way?.row === undefined ? undefined : rowsOf(values, way.id.split(".")[0]!).find((r) => r.id === way.row);
   const thrown = throwDice(roll, { shown, it: way?.id, row, asked });
   if (!thrown.ok) return { fault: tr(`sheet.why.${thrown.why}`) };
-  const value = way ? shown.get(way.id, row) : null;
-  const said = inWords(roll, thrown, way ? { name: way.name, value: typeof value === "number" ? value : null } : null);
+  const value = way ? shown.get(way.id, row) : null, cell = way && findPart(sheet, way.id);
+  const signed = (cell?.type === "number" || cell?.type === "worked") && cell.signed;
+  const said = inWords(roll, thrown, way ? { name: way.name, value: typeof value !== "number" ? "" : signed ? withSign(value) : String(value) } : null);
   useRolls.getState().add({ campaign, who, said });
   return { thrown, said };
 }
@@ -89,7 +90,7 @@ export function RollDialog({ chosen, first, onClose, ...setup }: Props) {
           : <TextField key={a.id} label={a.name} value={asked[a.id]!} onChange={(text) => set(a.id, text)} {...(answer(a, asked[a.id]!) === undefined && { error: tr("roll.number") })} />,
         )}
         {outcome && "fault" in outcome && <p className={s.fault} role="alert">{outcome.fault}</p>}
-        {outcome && "thrown" in outcome && <Fallen key={out.n} roll={outcome.thrown} signed={!!roll.words} />}
+        {outcome && "thrown" in outcome && <Fallen key={out.n} roll={outcome.thrown} signed={!!roll.signed} />}
         <p ref={aloud} role="status" className={s.hidden} />
       </div>
     </Dialog>

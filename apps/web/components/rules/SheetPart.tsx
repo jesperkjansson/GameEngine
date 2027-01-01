@@ -79,19 +79,23 @@ function One({ part, ...sheeted }: { part: Part } & Sheeted) {
   if (part.type === "list") return <ListPart list={part} {...sheeted} />;
   return (
     <div className={s.rolled}>
-      <div className={s.part}><Cell cell={part} id={part.id} shown={sheeted.shown} values={sheeted.values} onChange={(value) => sheeted.set(part.id, value)} /></div>
+      <div className={s.part}><Cell cell={part} id={part.id} shown={sheeted.shown} values={sheeted.values} hideLabel={!!part.joined} onChange={(value) => sheeted.set(part.id, value)} /></div>
       <Rollers {...sheeted} id={part.id} name={part.name} />
     </div>
   );
 }
 
 /** A die beside what can be rolled with. */
-function Rollers({ id, name, row, sheet, roll }: { id: string; name: string; row?: string } & Sheeted) {
-  return partsOf(sheet).filter((p): p is RollPart => p.type === "roll" && !!p.roll.with?.includes(id)).map((p) => (
-    <IconButton key={p.id} label={tr("roll.withPart", { roll: p.name, part: name })} icon={<Dices />} onPress={() => roll(p, { id, row })} />
-  ));
+function Rollers({ id, name, row, said = false, sheet, roll }: { id: string; name: string; row?: string; /** With its name on it, where there is more than one. */ said?: boolean } & Sheeted) {
+  return partsOf(sheet).filter((p): p is RollPart => p.type === "roll" && !!p.roll.with?.includes(id)).map((p) => {
+    const label = tr("roll.withPart", { roll: p.name, part: name }), press = () => roll(p, { id, row });
+    return said ? <Button key={p.id} kind="quiet" aria-label={label} onPress={press}><Dices aria-hidden />{p.name}</Button> : <IconButton key={p.id} label={label} icon={<Dices />} onPress={press} />;
+  });
 }
 const WIDTHS = { text: "minmax(7em, 2fr)", choice: "minmax(7em, 1fr)", number: "9em", track: "minmax(9em, 2fr)", clock: "5em", worked: "4em" } as const;
+/** About as wide as each needs to be, in letters. More than fit beside each other, and every row becomes a card. */
+const NEEDS = { text: 11, choice: 9, number: 9, track: 11, clock: 5, worked: 5 } as const, ROOM = 36;
+const inCards = (list: List) => list.parts.reduce((n, c) => n + NEEDS[c.type] + (c.type === "track" && c.each ? 12 : 0), 0) > ROOM || (list.parts.length > 1 && list.parts.some((c) => c.type === "text" && c.long));
 
 function ListPart({ list, ...sheeted }: { list: List } & Sheeted) {
   const { sheet, values, shown, set, edit } = sheeted;
@@ -106,7 +110,8 @@ function ListPart({ list, ...sheeted }: { list: List } & Sheeted) {
     place?.querySelector<HTMLElement>("input, textarea, select, button, [tabindex]")?.focus();
   }, [values]);
   const alone = list.parts.length === 1;
-  const columns = alone ? "minmax(0, 1fr) auto" : narrow ? undefined : `${list.parts.map((c) => WIDTHS[c.type]).join(" ")} auto`;
+  const cards = narrow || (!alone && inCards(list));
+  const columns = alone ? "minmax(0, 1fr) auto" : cards ? undefined : `${list.parts.map((c) => WIDTHS[c.type]).join(" ")} auto`;
 
   return (
     <div role="group" aria-label={list.name} className={s.list}>
@@ -114,14 +119,14 @@ function ListPart({ list, ...sheeted }: { list: List } & Sheeted) {
       {list.hint && <p className={s.hint}>{list.hint}</p>}
       <div ref={all} className={s.rows}>
         {rows.map((row, i) => (
-          <div key={row.id} data-row={row.id} className={s.row} style={{ gridTemplateColumns: columns }}>
+          <div key={row.id} data-row={row.id} className={s.row} data-card={(cards && !alone) || undefined} style={{ gridTemplateColumns: columns }}>
             {list.parts.map((cell) => (
-              <div key={cell.id} className={s.part}>
-                <Cell cell={cell} id={`${list.id}.${cell.id}`} shown={shown} values={values} row={row} hideLabel={alone || (!narrow && i > 0)} onChange={(value) => set(cell.id, value, { list: list.id, row: row.id })} />
+              <div key={cell.id} className={s.part} data-type={cell.type} data-long={(cell.type === "text" && cell.long) || undefined}>
+                <Cell cell={cell} id={`${list.id}.${cell.id}`} shown={shown} values={values} row={row} hideLabel={alone || (!cards && i > 0)} onChange={(value) => set(cell.id, value, { list: list.id, row: row.id })} />
               </div>
             ))}
             <div className={s.remove}>
-              {list.parts.map((cell) => <Rollers key={cell.id} {...sheeted} id={`${list.id}.${cell.id}`} row={row.id} name={rowName(list, row) || tr("sheet.row", { n: i + 1 })} />)}
+              {list.parts.map((cell) => <Rollers key={cell.id} {...sheeted} said={cards} id={`${list.id}.${cell.id}`} row={row.id} name={rowName(list, row) || tr("sheet.row", { n: i + 1 })} />)}
               <IconButton label={tr("sheet.remove", { name: rowName(list, row) || tr("sheet.row", { n: i + 1 }) })} icon={<X />} onPress={() => { next.current = "add"; edit((v) => removeRow(v, list.id, row.id)); }} />
             </div>
           </div>

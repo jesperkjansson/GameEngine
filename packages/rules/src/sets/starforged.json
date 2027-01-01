@@ -1,0 +1,211 @@
+{
+  "format": "gme-rules",
+  "version": 1,
+  "id": "starforged",
+  "name": "Starforged",
+  "about": "The same vows among the stars, where people have fled to a galaxy they don't know. Ships, settlements, and things better left alone.",
+  "licence": "CC BY 4.0",
+  "credits": [
+    {
+      "what": "Ironsworn: Starforged Reference Guide",
+      "author": "Shawn Tomkin",
+      "source": "https://www.ironswornrpg.com",
+      "licence": "CC BY 4.0",
+      "notice": "This work is based on Ironsworn: Starforged, created by Shawn Tomkin, and licensed for our use under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/).",
+      "changes": "Names and numbers from it are put together as a sheet and rolls. The rules themselves aren't included. This is not an official Ironsworn product."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "character",
+      "name": "Character",
+      "sections": [
+        {
+          "id": "stats",
+          "title": "Stats: start with 3, 2, 2, 1 and 1",
+          "parts": [
+            { "id": "edge", "name": "Edge", "type": "number", "least": 1, "most": "3", "start": 1 },
+            { "id": "heart", "name": "Heart", "type": "number", "least": 1, "most": "3", "start": 1 },
+            { "id": "iron", "name": "Iron", "type": "number", "least": 1, "most": "3", "start": 1 },
+            { "id": "shadow", "name": "Shadow", "type": "number", "least": 1, "most": "3", "start": 1 },
+            { "id": "wits", "name": "Wits", "type": "number", "least": 1, "most": "3", "start": 1 },
+            {
+              "id": "action-roll",
+              "name": "Action roll",
+              "type": "roll",
+              "roll": {
+                "with": ["edge", "heart", "iron", "shadow", "wits", "health", "spirit", "supply"],
+                "ask": [{"id": "adds", "name": "Adds", "type": "number", "start": 0}],
+                "dice": [
+                  { "id": "action", "name": "Action die", "count": "1", "sides": 6 },
+                  { "id": "challenge", "name": "Challenge dice", "count": "2", "sides": 10 }
+                ],
+                "total": "least(10, if({momentum} < 0 and sum({action}) = -{momentum}, 0, sum({action})) + {it} + {adds})",
+                "results": [
+                  {
+                    "when": "{total} > highest({challenge})",
+                    "name": "Strong hit",
+                    "text": "You succeed at what you are trying to do.",
+                    "kind": "good"
+                  },
+                  {
+                    "when": "{total} > lowest({challenge})",
+                    "name": "Weak hit",
+                    "text": "You probably succeeded, but with a lesser effect or cost.",
+                    "kind": "mixed"
+                  },
+                  { "when": "1", "name": "Miss", "text": "You failed, or need to make some serious concessions.", "kind": "bad" }
+                ],
+                "notes": [
+                  {
+                    "when": "{momentum} < 0 and sum({action}) = -{momentum}",
+                    "name": "The action die doesn't count",
+                    "text": "Your momentum is below 0, and matches it."
+                  },
+                  {
+                    "when": "highest({challenge}) = lowest({challenge})",
+                    "name": "Match",
+                    "text": "Something interesting, unexpected, or unusual happens."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "status",
+          "title": "How you fare",
+          "parts": [
+            {
+              "id": "momentum",
+              "name": "Momentum",
+              "type": "track",
+              "least": -6,
+              "most": "10 - (count({misfortunes}) + count({lasting}) + count({burdens}) + if({aboard}, count({vehicle}), 0))",
+              "start": 2,
+              "look": "line"
+            },
+            {
+              "id": "reset",
+              "name": "Momentum after you burn it",
+              "type": "worked",
+              "formula": "most(0, 2 - (count({misfortunes}) + count({lasting}) + count({burdens}) + if({aboard}, count({vehicle}), 0)))",
+              "signed": true
+            },
+            { "id": "health", "name": "Health", "type": "track", "most": "5", "start": 5 },
+            { "id": "spirit", "name": "Spirit", "type": "track", "most": "5", "start": 5 },
+            { "id": "supply", "name": "Supply", "type": "track", "most": "5", "start": 5 }
+          ]
+        },
+        {
+          "id": "troubles",
+          "title": "Impacts",
+          "parts": [
+            {
+              "id": "misfortunes",
+              "name": "Misfortunes",
+              "type": "choice",
+              "options": ["Wounded", "Shaken", "Unprepared"],
+              "many": true,
+              "hint": "While wounded you can't regain health, shaken spirit, or unprepared supply."
+            },
+            { "id": "lasting", "name": "Lasting effects", "type": "choice", "options": ["Permanently harmed", "Traumatized"], "many": true },
+            { "id": "burdens", "name": "Burdens", "type": "choice", "options": ["Doomed", "Tormented", "Indebted"], "many": true },
+            { "id": "vehicle", "name": "Vehicle troubles", "type": "choice", "options": ["Battered", "Cursed"], "many": true },
+            {
+              "id": "aboard",
+              "name": "Aboard that vehicle",
+              "type": "choice",
+              "options": ["No", "Yes"],
+              "hint": "Its troubles count only while you are."
+            }
+          ]
+        },
+        {
+          "id": "vows",
+          "title": "Vows and progress",
+          "parts": [
+            {
+              "id": "vows",
+              "name": "Vows",
+              "type": "list",
+              "hint": "Mark progress by rank. Troublesome: 3 boxes. Dangerous: 2 boxes. Formidable: 1 box. Extreme: 2 ticks. Epic: 1 tick.",
+              "parts": [
+                { "id": "what", "name": "What", "type": "text" },
+                { "id": "rank", "name": "Rank", "type": "choice", "options": ["Troublesome", "Dangerous", "Formidable", "Extreme", "Epic"] },
+                { "id": "progress", "name": "Progress", "type": "track", "most": "40", "each": 4 }
+              ]
+            },
+            {
+              "id": "journeys",
+              "name": "Expeditions, connections and fights",
+              "type": "list",
+              "parts": [
+                { "id": "what", "name": "What", "type": "text" },
+                { "id": "rank", "name": "Rank", "type": "choice", "options": ["Troublesome", "Dangerous", "Formidable", "Extreme", "Epic"] },
+                { "id": "progress", "name": "Progress", "type": "track", "most": "40", "each": 4 }
+              ]
+            },
+            { "id": "quests", "name": "Quests legacy", "type": "track", "most": "40", "each": 4, "wide": true },
+            { "id": "bonds", "name": "Bonds legacy", "type": "track", "most": "40", "each": 4, "wide": true },
+            {
+              "id": "discoveries",
+              "name": "Discoveries legacy",
+              "type": "track",
+              "most": "40",
+              "each": 4,
+              "wide": true,
+              "hint": "Each box you fill on a legacy gives 2 experience."
+            },
+            {
+              "id": "progress-roll",
+              "name": "Progress roll",
+              "type": "roll",
+              "roll": {
+                "with": ["vows.progress", "journeys.progress", "quests", "bonds", "discoveries"],
+                "dice": [{"id": "challenge", "name": "Challenge dice", "count": "2", "sides": 10}],
+                "total": "down({it} / 4)",
+                "results": [
+                  { "when": "{total} > highest({challenge})", "name": "Strong hit", "kind": "good" },
+                  { "when": "{total} > lowest({challenge})", "name": "Weak hit", "kind": "mixed" },
+                  { "when": "1", "name": "Miss", "kind": "bad" }
+                ],
+                "notes": [
+                  {
+                    "when": "highest({challenge}) = lowest({challenge})",
+                    "name": "Match",
+                    "text": "Something interesting, unexpected, or unusual happens."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "growth",
+          "title": "Assets and experience",
+          "parts": [
+            {
+              "id": "assets",
+              "name": "Assets",
+              "type": "list",
+              "parts": [
+                { "id": "asset", "name": "Asset", "type": "text" },
+                {
+                  "id": "kind",
+                  "name": "Kind",
+                  "type": "choice",
+                  "options": ["Command vehicle", "Module", "Support vehicle", "Path", "Companion", "Deed"]
+                },
+                { "id": "abilities", "name": "Abilities", "type": "text", "long": true }
+              ]
+            },
+            { "id": "earned", "name": "Experience earned", "type": "number", "least": 0, "start": 0 },
+            { "id": "spent", "name": "Experience spent", "type": "number", "least": 0, "start": 0 },
+            { "id": "gear", "name": "Gear", "type": "text", "long": true, "wide": true }
+          ]
+        }
+      ]
+    }
+  ]
+}

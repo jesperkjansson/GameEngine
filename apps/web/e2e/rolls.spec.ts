@@ -69,6 +69,45 @@ test("any dice, and too many", async ({ page }) => {
   await expect(result(page)).toHaveText("2d8: 4, 2. 6.");
 });
 
+test("an attack: to hit, and twice the dice when it's critical", async ({ page }) => {
+  const sword = { id: "a", values: { what: "Longsword", bonus: 5, dice: 1, die: 2, plus: 3 } };
+  await sheetFor(page, "fifth", { attacks: [sword] });
+  // The word in a choice has room for the arrow beside it.
+  expect(await page.getByLabel("Kind of die").evaluate((el) => parseFloat(getComputedStyle(el).paddingRight) / parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(1.9);
+  await falls(page, 19, 7, 3);
+  await page.getByRole("button", { name: "Attack: Longsword" }).click();
+  await roll(page).getByRole("textbox", { name: "Armor Class" }).fill("30");
+  await roll(page).getByRole("button", { name: "Roll", exact: true }).click();
+  await expect(result(page)).toHaveText("Attacks: Longsword +5. d20: 20. 25. Critical hit: Roll the damage dice twice.");
+  await roll(page).getByRole("button", { name: "Close" }).click();
+  await page.getByRole("button", { name: "Damage: Longsword" }).click();
+  await roll(page).getByLabel("Critical hit").selectOption("Yes");
+  await roll(page).getByRole("button", { name: "Roll", exact: true }).click();
+  await expect(result(page)).toHaveText("Attacks: Longsword +3. 2d8: 8, 4. 15.");
+});
+
+test("a vow: marked a tick at a time, and rolled at once", async ({ page }) => {
+  await sheetFor(page, "ironsworn", { vows: [{ id: "v", values: { what: "Light the lamp", rank: 3, progress: 7 } }] });
+  const progress = page.getByRole("group", { name: "Vows" }).getByRole("slider", { name: "Progress" });
+  await expect(progress).toHaveAttribute("aria-valuetext", "1 of 10, and 3 of 4 in the next");
+  await progress.press("ArrowRight");
+  await expect(progress).toHaveAttribute("aria-valuetext", "2 of 10");
+  await falls(page, 0, 0);
+  await page.getByRole("button", { name: "Progress roll: Light the lamp" }).click();
+  await expect(result(page)).toHaveText(/^Vows: Light the lamp 8\. Challenge dice: 1, 1\. 2\. Strong hit\. Match:/);
+});
+
+test("no dots, and two sheets", async ({ page }) => {
+  await sheetFor(page, "blades");
+  await falls(page, 5, 1);
+  await page.getByRole("button", { name: "Action roll: Prowl" }).click();
+  await roll(page).getByRole("button", { name: "Roll", exact: true }).click();
+  await expect(result(page)).toHaveText(/^Prowl 0\. 2d6: 6 \(not counted\), 2\. 1-3: things go badly:/);
+  await roll(page).getByRole("button", { name: "Close" }).click();
+  await page.getByLabel("Kind of sheet").selectOption("Crew");
+  await expect(page.getByRole("spinbutton", { name: "Tier" })).toHaveValue("0");
+});
+
 test("by keyboard alone, and focus comes back", async ({ page }) => {
   test.skip(isNarrow(page), "no keyboard");
   await sheetFor(page, "fate");

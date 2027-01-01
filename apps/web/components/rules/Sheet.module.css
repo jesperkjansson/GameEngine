@@ -126,6 +126,29 @@
   gap: 0.5em;
   align-items: end;
 }
+/* Too much for one line: each row is a card of its own, with its names. The first and the longest have a line each. */
+.row[data-card] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.5em 1.2em;
+  padding-bottom: 0.7em;
+  border-bottom: 1px solid var(--gme-faint);
+}
+.row[data-card] > .part {
+  flex: 0 1 auto;
+}
+.row[data-card] > .part[data-type="text"] {
+  flex: 1 1 12em;
+}
+.row[data-card] > .part:first-child,
+.row[data-card] > .part[data-long] {
+  flex: 1 1 100%;
+}
+.row[data-card] > .remove {
+  align-self: end;
+  margin-left: auto;
+}
 .remove {
   display: flex;
   justify-self: end;
@@ -136,10 +159,6 @@
   gap: 0.3em;
 }
 @media (max-width: 767px) {
-  .row {
-    padding-bottom: 0.6em;
-    border-bottom: 1px solid var(--gme-faint);
-  }
 }
 @media (pointer: coarse) {
   .answer {

@@ -65,3 +65,17 @@ for (const style of STYLES) {
     await check("roll");
   });
 }
+
+for (const game of ["ironsworn", "starforged", "blades", "fifth"] as const) {
+  test(`${game} fits a small phone, with every list begun`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await sheetFor(page, game, {}, { styleId: "pixel" });
+    const sheet = page.getByRole("region", { name: "Sheet" });
+    for (const add of await sheet.getByRole("button", { name: /^Add to/ }).all()) await add.click();
+    await page.evaluate(() => document.fonts.ready);
+    await noSidewaysScroll(page);
+    // Nothing reaches outside what holds it.
+    expect(await sheet.evaluate((el) => [...el.querySelectorAll("*")].filter((x) => x.getBoundingClientRect().right > innerWidth + 1 && x.getBoundingClientRect().width > 1).map((x) => x.outerHTML.slice(0, 120)))).toEqual([]);
+    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0]!.html}`)).toEqual([]);
+  });
+}

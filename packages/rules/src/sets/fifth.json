@@ -1,0 +1,612 @@
+{
+  "format": "gme-rules",
+  "version": 1,
+  "id": "fifth",
+  "name": "Fifth edition (SRD 5.2.1)",
+  "about": "Heroes who go from village trouble to saving worlds. The best-known rules there are, with classes, spells and a twenty-sided die.",
+  "licence": "CC BY 4.0",
+  "credits": [
+    {
+      "what": "System Reference Document 5.2.1",
+      "author": "Wizards of the Coast LLC",
+      "source": "https://www.dndbeyond.com/srd",
+      "licence": "CC BY 4.0",
+      "notice": "This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+      "changes": "Names and numbers from it are put together as a sheet and rolls. The rules themselves aren't included."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "character",
+      "name": "Character",
+      "sections": [
+        {
+          "id": "who",
+          "title": "",
+          "parts": [
+            { "id": "class", "name": "Class", "type": "text" },
+            { "id": "level", "name": "Level", "type": "number", "least": 1, "most": "20", "start": 1 },
+            { "id": "species", "name": "Species", "type": "text" },
+            { "id": "background", "name": "Background", "type": "text" },
+            { "id": "proficiency", "name": "Proficiency Bonus", "type": "worked", "formula": "1 + up({level} / 4)", "signed": true },
+            { "id": "inspiration", "name": "Heroic Inspiration", "type": "choice", "options": ["No", "Yes"] }
+          ]
+        },
+        {
+          "id": "abilities",
+          "title": "Abilities",
+          "parts": [
+            { "id": "strength", "name": "Strength", "type": "number", "least": 1, "most": "30", "start": 10 },
+            { "id": "strength-mod", "name": "Strength", "type": "worked", "formula": "down(({strength} - 10) / 2)", "signed": true, "joined": true },
+            { "id": "dexterity", "name": "Dexterity", "type": "number", "least": 1, "most": "30", "start": 10 },
+            {
+              "id": "dexterity-mod",
+              "name": "Dexterity",
+              "type": "worked",
+              "formula": "down(({dexterity} - 10) / 2)",
+              "signed": true,
+              "joined": true
+            },
+            { "id": "constitution", "name": "Constitution", "type": "number", "least": 1, "most": "30", "start": 10 },
+            {
+              "id": "constitution-mod",
+              "name": "Constitution",
+              "type": "worked",
+              "formula": "down(({constitution} - 10) / 2)",
+              "signed": true,
+              "joined": true
+            },
+            { "id": "intelligence", "name": "Intelligence", "type": "number", "least": 1, "most": "30", "start": 10 },
+            {
+              "id": "intelligence-mod",
+              "name": "Intelligence",
+              "type": "worked",
+              "formula": "down(({intelligence} - 10) / 2)",
+              "signed": true,
+              "joined": true
+            },
+            { "id": "wisdom", "name": "Wisdom", "type": "number", "least": 1, "most": "30", "start": 10 },
+            { "id": "wisdom-mod", "name": "Wisdom", "type": "worked", "formula": "down(({wisdom} - 10) / 2)", "signed": true, "joined": true },
+            { "id": "charisma", "name": "Charisma", "type": "number", "least": 1, "most": "30", "start": 10 },
+            { "id": "charisma-mod", "name": "Charisma", "type": "worked", "formula": "down(({charisma} - 10) / 2)", "signed": true, "joined": true }
+          ]
+        },
+        {
+          "id": "saves",
+          "title": "Saving throws",
+          "parts": [
+            {
+              "id": "strength-save",
+              "name": "Strength save",
+              "type": "worked",
+              "formula": "{strength-mod} + {strength-trained} * {proficiency}",
+              "signed": true
+            },
+            { "id": "strength-trained", "name": "Strength save, trained", "type": "choice", "options": ["Untrained", "Proficient"], "joined": true },
+            {
+              "id": "dexterity-save",
+              "name": "Dexterity save",
+              "type": "worked",
+              "formula": "{dexterity-mod} + {dexterity-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "dexterity-trained",
+              "name": "Dexterity save, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient"],
+              "joined": true
+            },
+            {
+              "id": "constitution-save",
+              "name": "Constitution save",
+              "type": "worked",
+              "formula": "{constitution-mod} + {constitution-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "constitution-trained",
+              "name": "Constitution save, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient"],
+              "joined": true
+            },
+            {
+              "id": "intelligence-save",
+              "name": "Intelligence save",
+              "type": "worked",
+              "formula": "{intelligence-mod} + {intelligence-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "intelligence-trained",
+              "name": "Intelligence save, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient"],
+              "joined": true
+            },
+            {
+              "id": "wisdom-save",
+              "name": "Wisdom save",
+              "type": "worked",
+              "formula": "{wisdom-mod} + {wisdom-trained} * {proficiency}",
+              "signed": true
+            },
+            { "id": "wisdom-trained", "name": "Wisdom save, trained", "type": "choice", "options": ["Untrained", "Proficient"], "joined": true },
+            {
+              "id": "charisma-save",
+              "name": "Charisma save",
+              "type": "worked",
+              "formula": "{charisma-mod} + {charisma-trained} * {proficiency}",
+              "signed": true
+            },
+            { "id": "charisma-trained", "name": "Charisma save, trained", "type": "choice", "options": ["Untrained", "Proficient"], "joined": true }
+          ]
+        },
+        {
+          "id": "skills",
+          "title": "Skills",
+          "parts": [
+            {
+              "id": "acrobatics",
+              "name": "Acrobatics",
+              "type": "worked",
+              "formula": "{dexterity-mod} + {acrobatics-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "acrobatics-trained",
+              "name": "Acrobatics, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "animal-handling",
+              "name": "Animal Handling",
+              "type": "worked",
+              "formula": "{wisdom-mod} + {animal-handling-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "animal-handling-trained",
+              "name": "Animal Handling, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "arcana",
+              "name": "Arcana",
+              "type": "worked",
+              "formula": "{intelligence-mod} + {arcana-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "arcana-trained",
+              "name": "Arcana, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "athletics",
+              "name": "Athletics",
+              "type": "worked",
+              "formula": "{strength-mod} + {athletics-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "athletics-trained",
+              "name": "Athletics, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "deception",
+              "name": "Deception",
+              "type": "worked",
+              "formula": "{charisma-mod} + {deception-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "deception-trained",
+              "name": "Deception, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "history",
+              "name": "History",
+              "type": "worked",
+              "formula": "{intelligence-mod} + {history-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "history-trained",
+              "name": "History, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            { "id": "insight", "name": "Insight", "type": "worked", "formula": "{wisdom-mod} + {insight-trained} * {proficiency}", "signed": true },
+            {
+              "id": "insight-trained",
+              "name": "Insight, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "intimidation",
+              "name": "Intimidation",
+              "type": "worked",
+              "formula": "{charisma-mod} + {intimidation-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "intimidation-trained",
+              "name": "Intimidation, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "investigation",
+              "name": "Investigation",
+              "type": "worked",
+              "formula": "{intelligence-mod} + {investigation-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "investigation-trained",
+              "name": "Investigation, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "medicine",
+              "name": "Medicine",
+              "type": "worked",
+              "formula": "{wisdom-mod} + {medicine-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "medicine-trained",
+              "name": "Medicine, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "nature",
+              "name": "Nature",
+              "type": "worked",
+              "formula": "{intelligence-mod} + {nature-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "nature-trained",
+              "name": "Nature, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "perception",
+              "name": "Perception",
+              "type": "worked",
+              "formula": "{wisdom-mod} + {perception-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "perception-trained",
+              "name": "Perception, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "performance",
+              "name": "Performance",
+              "type": "worked",
+              "formula": "{charisma-mod} + {performance-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "performance-trained",
+              "name": "Performance, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "persuasion",
+              "name": "Persuasion",
+              "type": "worked",
+              "formula": "{charisma-mod} + {persuasion-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "persuasion-trained",
+              "name": "Persuasion, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "religion",
+              "name": "Religion",
+              "type": "worked",
+              "formula": "{intelligence-mod} + {religion-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "religion-trained",
+              "name": "Religion, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "sleight-of-hand",
+              "name": "Sleight of Hand",
+              "type": "worked",
+              "formula": "{dexterity-mod} + {sleight-of-hand-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "sleight-of-hand-trained",
+              "name": "Sleight of Hand, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "stealth",
+              "name": "Stealth",
+              "type": "worked",
+              "formula": "{dexterity-mod} + {stealth-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "stealth-trained",
+              "name": "Stealth, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            {
+              "id": "survival",
+              "name": "Survival",
+              "type": "worked",
+              "formula": "{wisdom-mod} + {survival-trained} * {proficiency}",
+              "signed": true
+            },
+            {
+              "id": "survival-trained",
+              "name": "Survival, trained",
+              "type": "choice",
+              "options": ["Untrained", "Proficient", "Expertise"],
+              "joined": true
+            },
+            { "id": "passive", "name": "Passive Perception", "type": "worked", "formula": "10 + {perception}" },
+            {
+              "id": "check",
+              "name": "Check or save",
+              "type": "roll",
+              "roll": {
+                "with": [
+                  "strength-mod",
+                  "dexterity-mod",
+                  "constitution-mod",
+                  "intelligence-mod",
+                  "wisdom-mod",
+                  "charisma-mod",
+                  "strength-save",
+                  "dexterity-save",
+                  "constitution-save",
+                  "intelligence-save",
+                  "wisdom-save",
+                  "charisma-save",
+                  "acrobatics",
+                  "animal-handling",
+                  "arcana",
+                  "athletics",
+                  "deception",
+                  "history",
+                  "insight",
+                  "intimidation",
+                  "investigation",
+                  "medicine",
+                  "nature",
+                  "perception",
+                  "performance",
+                  "persuasion",
+                  "religion",
+                  "sleight-of-hand",
+                  "stealth",
+                  "survival",
+                  "initiative"
+                ],
+                "ask": [
+                  {
+                    "id": "how",
+                    "name": "Advantage or disadvantage",
+                    "type": "choice",
+                    "options": [{"name": "Neither", "value": 0}, {"name": "Advantage", "value": 1}, {"name": "Disadvantage", "value": -1}]
+                  },
+                  { "id": "plus", "name": "Other bonus", "type": "number", "start": 0 },
+                  { "id": "aim", "name": "Difficulty Class", "type": "number" }
+                ],
+                "dice": [{"id": "die", "count": "if({how} = 0, 1, 2)", "sides": 20, "keep": "{how}"}],
+                "total": "sum({die}) + {it} + {plus} - 2 * {exhaustion}",
+                "results": [
+                  { "when": "given({aim}) and {total} >= {aim}", "name": "Success", "kind": "good" },
+                  { "when": "given({aim})", "name": "Failure", "kind": "bad" }
+                ],
+                "notes": [{"when": "sum({die}) = 20", "name": "A natural 20"}, {"when": "sum({die}) = 1", "name": "A natural 1"}]
+              }
+            }
+          ]
+        },
+        {
+          "id": "combat",
+          "title": "Combat",
+          "parts": [
+            { "id": "armor-class", "name": "Armor Class", "type": "number", "least": 0, "start": 10 },
+            { "id": "initiative", "name": "Initiative", "type": "worked", "formula": "{dexterity-mod}", "signed": true },
+            { "id": "speed", "name": "Speed", "type": "number", "least": 0, "start": 30 },
+            { "id": "hp-most", "name": "Hit Point maximum", "type": "number", "least": 1, "start": 10 },
+            { "id": "hp", "name": "Hit Points", "type": "track", "most": "{hp-most}", "start": 10 },
+            { "id": "temporary", "name": "Temporary Hit Points", "type": "number", "least": 0, "start": 0 },
+            { "id": "hit-dice-spent", "name": "Hit Dice spent", "type": "number", "least": 0, "most": "{level}", "start": 0 },
+            { "id": "exhaustion", "name": "Exhaustion", "type": "track", "most": "6", "hint": "Each level takes 2 from every roll of the d20." },
+            {
+              "id": "attacks",
+              "name": "Attacks",
+              "type": "list",
+              "parts": [
+                { "id": "what", "name": "Attack", "type": "text" },
+                { "id": "bonus", "name": "Bonus to hit", "type": "number", "start": 0, "signed": true },
+                { "id": "dice", "name": "Damage dice", "type": "number", "least": 0, "most": "50", "start": 1 },
+                { "id": "die", "name": "Kind of die", "type": "choice", "options": ["d4", "d6", "d8", "d10", "d12"] },
+                { "id": "plus", "name": "Damage bonus", "type": "number", "start": 0, "signed": true },
+                { "id": "kind", "name": "Damage type", "type": "text" }
+              ]
+            },
+            {
+              "id": "attack",
+              "name": "Attack",
+              "type": "roll",
+              "roll": {
+                "with": ["attacks.bonus"],
+                "ask": [
+                  {
+                    "id": "how",
+                    "name": "Advantage or disadvantage",
+                    "type": "choice",
+                    "options": [{"name": "Neither", "value": 0}, {"name": "Advantage", "value": 1}, {"name": "Disadvantage", "value": -1}]
+                  },
+                  { "id": "plus", "name": "Other bonus", "type": "number", "start": 0 },
+                  { "id": "aim", "name": "Armor Class", "type": "number" }
+                ],
+                "dice": [{"id": "die", "count": "if({how} = 0, 1, 2)", "sides": 20, "keep": "{how}"}],
+                "total": "sum({die}) + {it} + {plus} - 2 * {exhaustion}",
+                "results": [
+                  { "when": "sum({die}) = 20", "name": "Critical hit", "text": "Roll the damage dice twice.", "kind": "good" },
+                  { "when": "sum({die}) = 1", "name": "Miss", "text": "A natural 1 always misses.", "kind": "bad" },
+                  { "when": "given({aim}) and {total} >= {aim}", "name": "Hit", "kind": "good" },
+                  { "when": "given({aim})", "name": "Miss", "kind": "bad" }
+                ]
+              }
+            },
+            {
+              "id": "damage",
+              "name": "Damage",
+              "type": "roll",
+              "roll": {
+                "with": ["attacks.plus"],
+                "ask": [{"id": "critical", "name": "Critical hit", "type": "choice", "options": [{"name": "No", "value": 1}, {"name": "Yes", "value": 2}]}],
+                "dice": [{"id": "thrown", "count": "least(50, {attacks.dice} * {critical})", "sides": "4 + 2 * {attacks.die}"}],
+                "total": "most(0, sum({thrown}) + {it})"
+              }
+            },
+            {
+              "id": "conditions",
+              "name": "Conditions",
+              "type": "choice",
+              "options": [
+                "Blinded",
+                "Charmed",
+                "Deafened",
+                "Frightened",
+                "Grappled",
+                "Incapacitated",
+                "Invisible",
+                "Paralyzed",
+                "Petrified",
+                "Poisoned",
+                "Prone",
+                "Restrained",
+                "Stunned",
+                "Unconscious"
+              ],
+              "many": true,
+              "wide": true
+            }
+          ]
+        },
+        {
+          "id": "dying",
+          "title": "At 0 Hit Points",
+          "parts": [
+            { "id": "saved", "name": "Successes", "type": "track", "most": "3" },
+            { "id": "failed", "name": "Failures", "type": "track", "most": "3" },
+            {
+              "id": "death-save",
+              "name": "Death Saving Throw",
+              "type": "roll",
+              "roll": {
+                "dice": [{"id": "die", "count": "1", "sides": 20}],
+                "total": "sum({die}) - 2 * {exhaustion}",
+                "results": [
+                  { "when": "sum({die}) = 20", "name": "You regain 1 Hit Point", "kind": "good" },
+                  { "when": "sum({die}) = 1", "name": "Two failures", "kind": "bad" },
+                  { "when": "{total} >= 10", "name": "A success", "kind": "good" },
+                  { "when": "1", "name": "A failure", "kind": "bad" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "spells",
+          "title": "Spells",
+          "parts": [
+            { "id": "casting", "name": "Spellcasting ability", "type": "choice", "options": ["None", "Intelligence", "Wisdom", "Charisma"] },
+            {
+              "id": "spell-dc",
+              "name": "Spell save DC",
+              "type": "worked",
+              "formula": "if({casting} = 0, 0, 8 + {proficiency} + if({casting} = 1, {intelligence-mod}, if({casting} = 2, {wisdom-mod}, {charisma-mod})))"
+            },
+            {
+              "id": "spell-attack",
+              "name": "Spell attack bonus",
+              "type": "worked",
+              "formula": "if({casting} = 0, 0, {proficiency} + if({casting} = 1, {intelligence-mod}, if({casting} = 2, {wisdom-mod}, {charisma-mod})))",
+              "signed": true
+            },
+            {
+              "id": "slots",
+              "name": "Spell slots",
+              "type": "list",
+              "parts": [
+                { "id": "spell-level", "name": "Level", "type": "number", "least": 1, "most": "9", "start": 1 },
+                { "id": "slots-most", "name": "Slots", "type": "number", "least": 0, "most": "20", "start": 2 },
+                { "id": "used", "name": "Used", "type": "track", "most": "{slots.slots-most}" }
+              ]
+            },
+            { "id": "spell-list", "name": "Spells", "type": "text", "long": true, "wide": true }
+          ]
+        },
+        {
+          "id": "rest",
+          "title": "Features and equipment",
+          "parts": [
+            { "id": "features", "name": "Features and feats", "type": "text", "long": true, "wide": true },
+            { "id": "proficiencies", "name": "Other proficiencies and languages", "type": "text", "long": true, "wide": true },
+            { "id": "equipment", "name": "Equipment", "type": "text", "long": true, "wide": true },
+            { "id": "gp", "name": "Gold pieces", "type": "number", "least": 0, "start": 0 },
+            { "id": "sp", "name": "Silver pieces", "type": "number", "least": 0, "start": 0 },
+            { "id": "cp", "name": "Copper pieces", "type": "number", "least": 0, "start": 0 }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "format": "gme-rules",
+  "version": 1,
+  "id": "blades",
+  "name": "Blades in the Dark (SRD)",
+  "about": "Daring scoundrels, risky scores, and the trouble that comes after. A sheet for each character, and one for their crew.",
+  "licence": "CC BY 3.0",
+  "credits": [
+    {
+      "what": "Blades in the Dark System Reference Document",
+      "author": "John Harper, One Seven Design",
+      "source": "https://bladesinthedark.com",
+      "licence": "CC BY 3.0",
+      "notice": "This work is based on Blades in the Dark (found at http://www.bladesinthedark.com/), product of One Seven Design, developed and authored by John Harper, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/).",
+      "changes": "Names and numbers from it are put together as a sheet and rolls. The rules themselves aren't included."
+    }
+  ],
+  "sheets": [
+    {
+      "id": "character",
+      "name": "Character",
+      "sections": [
+        {
+          "id": "who",
+          "title": "",
+          "parts": [
+            { "id": "playbook", "name": "Playbook", "type": "text" },
+            { "id": "alias", "name": "Alias", "type": "text" },
+            { "id": "heritage", "name": "Heritage", "type": "text" },
+            { "id": "background", "name": "Background", "type": "text" },
+            {
+              "id": "vice",
+              "name": "Vice",
+              "type": "choice",
+              "options": ["Faith", "Gambling", "Luxury", "Obligation", "Pleasure", "Stupor", "Weird"]
+            },
+            { "id": "purveyor", "name": "Vice purveyor", "type": "text" },
+            { "id": "look", "name": "Look", "type": "text", "wide": true }
+          ]
+        },
+        {
+          "id": "insight-actions",
+          "title": "Insight",
+          "parts": [
+            {
+              "id": "insight",
+              "name": "Insight",
+              "type": "worked",
+              "formula": "({hunt} > 0) + ({study} > 0) + ({survey} > 0) + ({tinker} > 0)",
+              "hint": "One for each of its actions with a dot."
+            },
+            { "id": "hunt", "name": "Hunt", "type": "track", "most": "4" },
+            { "id": "study", "name": "Study", "type": "track", "most": "4" },
+            { "id": "survey", "name": "Survey", "type": "track", "most": "4" },
+            { "id": "tinker", "name": "Tinker", "type": "track", "most": "4" },
+            { "id": "insight-xp", "name": "Insight experience", "type": "track", "most": "6" }
+          ]
+        },
+        {
+          "id": "prowess-actions",
+          "title": "Prowess",
+          "parts": [
+            { "id": "prowess", "name": "Prowess", "type": "worked", "formula": "({finesse} > 0) + ({prowl} > 0) + ({skirmish} > 0) + ({wreck} > 0)" },
+            { "id": "finesse", "name": "Finesse", "type": "track", "most": "4" },
+            { "id": "prowl", "name": "Prowl", "type": "track", "most": "4" },
+            { "id": "skirmish", "name": "Skirmish", "type": "track", "most": "4" },
+            { "id": "wreck", "name": "Wreck", "type": "track", "most": "4" },
+            { "id": "prowess-xp", "name": "Prowess experience", "type": "track", "most": "6" }
+          ]
+        },
+        {
+          "id": "resolve-actions",
+          "title": "Resolve",
+          "parts": [
+            { "id": "resolve", "name": "Resolve", "type": "worked", "formula": "({attune} > 0) + ({command} > 0) + ({consort} > 0) + ({sway} > 0)" },
+            { "id": "attune", "name": "Attune", "type": "track", "most": "4" },
+            { "id": "command", "name": "Command", "type": "track", "most": "4" },
+            { "id": "consort", "name": "Consort", "type": "track", "most": "4" },
+            { "id": "sway", "name": "Sway", "type": "track", "most": "4" },
+            { "id": "resolve-xp", "name": "Resolve experience", "type": "track", "most": "6" }
+          ]
+        },
+        {
+          "id": "rolls",
+          "title": "Roll",
+          "parts": [
+            {
+              "id": "action-roll",
+              "name": "Action roll",
+              "type": "roll",
+              "roll": {
+                "with": ["hunt", "study", "survey", "tinker", "finesse", "prowl", "skirmish", "wreck", "attune", "command", "consort", "sway"],
+                "ask": [
+                  {
+                    "id": "position",
+                    "name": "Position",
+                    "type": "choice",
+                    "options": [{"name": "Risky", "value": 1}, {"name": "Controlled", "value": 0}, {"name": "Desperate", "value": 2}]
+                  },
+                  { "id": "bonus", "name": "Dice more or less", "type": "number", "start": 0 }
+                ],
+                "dice": [{"id": "pool", "count": "if(({it} + {bonus}) > 0, ({it} + {bonus}), 2)", "sides": 6, "keep": "if(({it} + {bonus}) > 0, 0, -1)"}],
+                "results": [
+                  {
+                    "when": "({it} + {bonus}) > 0 and count({pool}, 6) > 1",
+                    "name": "Critical",
+                    "text": "You do it with increased effect.",
+                    "kind": "good"
+                  },
+                  { "when": "highest({pool}) = 6", "name": "6: you do it", "kind": "good" },
+                  {
+                    "when": "{position} = 0 and highest({pool}) >= 4",
+                    "name": "4/5: you hesitate",
+                    "text": "Withdraw and try a different approach, or else do it with a minor consequence: a minor complication occurs, you have reduced effect, you suffer lesser harm, you end up in a risky position.",
+                    "kind": "mixed"
+                  },
+                  {
+                    "when": "{position} = 1 and highest({pool}) >= 4",
+                    "name": "4/5: you do it, but there's a consequence",
+                    "text": "You suffer harm, a complication occurs, you have reduced effect, you end up in a desperate position.",
+                    "kind": "mixed"
+                  },
+                  {
+                    "when": "highest({pool}) >= 4",
+                    "name": "4/5: you do it, but there's a consequence",
+                    "text": "You suffer severe harm, a serious complication occurs, you have reduced effect.",
+                    "kind": "mixed"
+                  },
+                  {
+                    "when": "{position} = 0",
+                    "name": "1-3: you falter",
+                    "text": "Press on by seizing a risky opportunity, or withdraw and try a different approach.",
+                    "kind": "bad"
+                  },
+                  {
+                    "when": "{position} = 1",
+                    "name": "1-3: things go badly",
+                    "text": "You suffer harm, a complication occurs, you end up in a desperate position, you lose this opportunity.",
+                    "kind": "bad"
+                  },
+                  {
+                    "when": "1",
+                    "name": "1-3: it's the worst outcome",
+                    "text": "You suffer severe harm, a serious complication occurs, you lose this opportunity for action.",
+                    "kind": "bad"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "resistance-roll",
+              "name": "Resistance roll",
+              "type": "roll",
+              "roll": {
+                "with": ["insight", "prowess", "resolve"],
+                "ask": [{"id": "extra", "name": "Dice more or less", "type": "number", "start": 0}],
+                "dice": [{"id": "pool", "count": "if(({it} + {extra}) > 0, ({it} + {extra}), 2)", "sides": 6, "keep": "if(({it} + {extra}) > 0, 0, -1)"}],
+                "total": "6 - highest({pool})",
+                "results": [
+                  {
+                    "when": "({it} + {extra}) > 0 and count({pool}, 6) > 1",
+                    "name": "Critical",
+                    "text": "No stress, and you clear 1.",
+                    "kind": "good"
+                  },
+                  { "when": "{total} = 0", "name": "No stress", "kind": "good" },
+                  { "when": "1", "name": "Take this much stress", "kind": "mixed" }
+                ]
+              }
+            },
+            {
+              "id": "vice-roll",
+              "name": "Indulge your vice",
+              "type": "roll",
+              "roll": {
+                "ask": [{"id": "more", "name": "Dice more or less", "type": "number", "start": 0}],
+                "dice": [
+                  {
+                    "id": "pool",
+                    "count": "if((least({insight}, {prowess}, {resolve}) + {more}) > 0, (least({insight}, {prowess}, {resolve}) + {more}), 2)",
+                    "sides": 6,
+                    "keep": "if((least({insight}, {prowess}, {resolve}) + {more}) > 0, 0, -1)"
+                  }
+                ],
+                "total": "highest({pool})",
+                "results": [
+                  { "when": "{total} > {stress}", "name": "You overindulge", "text": "It's more than you had marked.", "kind": "bad" },
+                  { "when": "1", "name": "Clear this much stress", "kind": "good" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "stress-trauma",
+          "title": "Stress and trauma",
+          "parts": [
+            { "id": "stress", "name": "Stress", "type": "track", "most": "9", "wide": true },
+            {
+              "id": "trauma",
+              "name": "Trauma",
+              "type": "choice",
+              "options": ["Cold", "Haunted", "Obsessed", "Paranoid", "Reckless", "Soft", "Unstable", "Vicious"],
+              "many": true,
+              "hint": "With a fourth you can't go on as a scoundrel."
+            }
+          ]
+        },
+        {
+          "id": "harm",
+          "title": "Harm and armor",
+          "parts": [
+            { "id": "harm-3", "name": "3: need help", "type": "text", "wide": true },
+            { "id": "harm-2a", "name": "2: one die less", "type": "text" },
+            { "id": "harm-2b", "name": "2: one die less", "type": "text" },
+            { "id": "harm-1a", "name": "1: reduced effect", "type": "text" },
+            { "id": "harm-1b", "name": "1: reduced effect", "type": "text" },
+            { "id": "healing", "name": "Healing", "type": "clock", "most": 4 },
+            { "id": "armor", "name": "Armor used", "type": "choice", "options": ["Armor", "Heavy", "Special"], "many": true }
+          ]
+        },
+        {
+          "id": "carried",
+          "title": "Load and coin",
+          "parts": [
+            { "id": "load", "name": "Load", "type": "choice", "options": ["Light: 1-3", "Normal: 4-5", "Heavy: 6", "Encumbered: 7-9"] },
+            { "id": "coin", "name": "Coin", "type": "track", "most": "4" },
+            { "id": "stash", "name": "Stash", "type": "track", "most": "40" },
+            { "id": "items", "name": "Items", "type": "text", "long": true, "wide": true }
+          ]
+        },
+        {
+          "id": "growth",
+          "title": "Abilities, friends and experience",
+          "parts": [
+            {
+              "id": "abilities",
+              "name": "Special abilities",
+              "type": "list",
+              "parts": [{"id": "ability", "name": "Ability", "type": "text", "long": true}]
+            },
+            { "id": "friends", "name": "Friends and rivals", "type": "list", "parts": [{"id": "friend", "name": "Who", "type": "text"}] },
+            { "id": "playbook-xp", "name": "Playbook experience", "type": "track", "most": "8", "wide": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crew",
+      "name": "Crew",
+      "sections": [
+        {
+          "id": "who",
+          "title": "",
+          "parts": [
+            { "id": "type", "name": "Crew type", "type": "text" },
+            {
+              "id": "reputation",
+              "name": "Reputation",
+              "type": "choice",
+              "options": ["Ambitious", "Brutal", "Daring", "Honorable", "Professional", "Savvy", "Subtle", "Strange"]
+            },
+            { "id": "lair", "name": "Lair", "type": "text" },
+            { "id": "grounds", "name": "Hunting grounds", "type": "text" }
+          ]
+        },
+        {
+          "id": "standing",
+          "title": "Standing",
+          "parts": [
+            { "id": "tier", "name": "Tier", "type": "number", "least": 0, "most": "6", "start": 0 },
+            { "id": "hold", "name": "Hold", "type": "choice", "options": ["Strong", "Weak"] },
+            { "id": "rep", "name": "Rep", "type": "track", "most": "12 - {turf}" },
+            { "id": "turf", "name": "Turf", "type": "track", "most": "6", "hint": "Each makes the rep you need one less." },
+            { "id": "heat", "name": "Heat", "type": "track", "most": "9" },
+            { "id": "wanted", "name": "Wanted level", "type": "track", "most": "4" },
+            { "id": "vault", "name": "Vault", "type": "choice", "options": ["None", "One", "Two"] },
+            { "id": "coins", "name": "Coin", "type": "track", "most": "if({vault} = 2, 16, if({vault} = 1, 8, 4))" },
+            {
+              "id": "fortune-roll",
+              "name": "Fortune roll",
+              "type": "roll",
+              "roll": {
+                "with": ["tier", "cohorts.quality"],
+                "ask": [{"id": "bonus", "name": "Dice more or less", "type": "number", "start": 0}],
+                "dice": [{"id": "pool", "count": "if(({it} + {bonus}) > 0, ({it} + {bonus}), 2)", "sides": 6, "keep": "if(({it} + {bonus}) > 0, 0, -1)"}],
+                "results": [
+                  {
+                    "when": "({it} + {bonus}) > 0 and count({pool}, 6) > 1",
+                    "name": "Critical: exceptional result",
+                    "text": "Great, extreme effect.",
+                    "kind": "good"
+                  },
+                  { "when": "highest({pool}) = 6", "name": "6: good result", "text": "Standard, full effect.", "kind": "good" },
+                  { "when": "highest({pool}) >= 4", "name": "4/5: mixed result", "text": "Limited, partial effect.", "kind": "mixed" },
+                  { "when": "1", "name": "1-3: bad result", "text": "Poor, little effect.", "kind": "bad" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "people",
+          "title": "Cohorts",
+          "parts": [
+            {
+              "id": "cohorts",
+              "name": "Cohorts",
+              "type": "list",
+              "parts": [
+                { "id": "cohort", "name": "Cohort", "type": "text" },
+                { "id": "kind", "name": "Kind", "type": "choice", "options": ["Gang", "Expert"] },
+                { "id": "quality", "name": "Quality", "type": "worked", "formula": "{tier} + ({cohorts.kind} = 1)" },
+                { "id": "harm", "name": "Harm", "type": "choice", "options": ["None", "Weakened", "Impaired", "Broken", "Dead"] },
+                { "id": "edges", "name": "Edges and flaws", "type": "text" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "growth",
+          "title": "Abilities, upgrades and experience",
+          "parts": [
+            {
+              "id": "abilities",
+              "name": "Special abilities",
+              "type": "list",
+              "parts": [{"id": "ability", "name": "Ability", "type": "text", "long": true}]
+            },
+            { "id": "upgrades", "name": "Upgrades", "type": "list", "parts": [{"id": "upgrade", "name": "Upgrade", "type": "text"}] },
+            { "id": "contacts", "name": "Contacts", "type": "list", "parts": [{"id": "contact", "name": "Who", "type": "text"}] },
+            { "id": "claims", "name": "Claims", "type": "list", "parts": [{"id": "claim", "name": "Claim", "type": "text"}] },
+            { "id": "crew-xp", "name": "Crew experience", "type": "track", "most": "8", "wide": true }
+          ]
+        }
+      ]
+    }
+  ]
+}
