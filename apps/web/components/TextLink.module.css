@@ -1,0 +1,22 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 1.7em;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.link svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+.link:focus-visible {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 3px;
+}
+@media (pointer: coarse) {
+  .link {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

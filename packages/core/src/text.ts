@@ -7,7 +7,7 @@ import type { Campaign, Doc, Id, Node } from "./campaign";
  * A mention shows the name its person has now; `label` is for when they're gone.
  */
 
-const BLOCKS = new Set(["paragraph", "heading", "listItem", "secret", "blockquote", "codeBlock", "bulletList", "orderedList"]);
+const BLOCKS = new Set(["paragraph", "heading", "listItem", "secret", "blockquote", "bulletList", "orderedList"]);
 export const mentionId = (node: Node): Id | null => (node.type === "mention" && typeof node.attrs?.["id"] === "string" ? node.attrs["id"] : null);
 export const mentionLabel = (node: Node): string => String(node.attrs?.["label"] ?? "");
 

@@ -27,6 +27,7 @@ export default defineConfig({
     projects: [
       { test: { name: "core", include: ["packages/core/src/**/*.test.ts"] } },
       { test: { name: "styles", include: ["packages/styles/src/**/*.test.ts"] } },
+      { test: { name: "web", include: ["apps/web/lib/**/*.test.ts"] } },
       stories("paper", false),
       stories("pixel", true),
     ],

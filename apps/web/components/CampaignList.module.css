@@ -1,0 +1,28 @@
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.2em;
+  width: 100%;
+  max-width: 44em;
+  margin: 0 auto;
+  padding: clamp(1.2em, 6vw, 4em) 1.2em 1.2em;
+}
+.title {
+  font-family: var(--gme-font-title);
+  font-size: 2em;
+  line-height: 1.15;
+}
+.about {
+  max-width: 60ch;
+  color: var(--gme-soft);
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+}
+.footer {
+  margin-top: auto;
+  padding-top: 2em;
+}

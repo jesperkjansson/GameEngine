@@ -2,6 +2,8 @@ export { StyleRoot } from "./StyleRoot/StyleRoot";
 export { Frame, type FrameProps } from "./Frame/Frame";
 export { Button, type ButtonProps } from "./Button/Button";
 export { IconButton, type IconButtonProps } from "./IconButton/IconButton";
+export { FileButton, type FileButtonProps } from "./FileButton/FileButton";
+export { Select, type SelectProps } from "./Select/Select";
 export { TextField, type TextFieldProps } from "./TextField/TextField";
 export { Card, type CardProps } from "./Card/Card";
 export { Row, type RowProps } from "./Row/Row";

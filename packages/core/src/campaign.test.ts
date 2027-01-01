@@ -55,4 +55,10 @@ describe("parseCampaign", () => {
     c.scenes[only] = { ...c.scenes[only]!, id: "someone-else" };
     expect(read(c).scenes[only]!.id).toBe(only);
   });
+  it("refuses text with something in it the editor doesn't know", () => {
+    const c = newCampaign("x");
+    const only = c.chapters[0]!.sceneIds[0]!;
+    c.scenes[only]!.body = { type: "doc", content: [{ type: "iframe" }] };
+    expect(parseCampaign(c)).toEqual({ ok: false, reason: "broken" });
+  });
 });

@@ -62,12 +62,15 @@ export function newCampaign(name: string): Campaign {
 }
 
 const id = z.string().min(1).max(200);
+/** What the editor knows. Anything else would make it drop the whole text, so it's refused at the door. */
+export const NODE_TYPES = ["paragraph", "heading", "text", "hardBreak", "horizontalRule", "bulletList", "orderedList", "listItem", "blockquote", "mention", "secret"] as const;
+export const MARK_TYPES = ["bold", "italic", "strike"] as const;
 const node: z.ZodType<Node> = z.lazy(() =>
   z.object({
-    type: z.string(),
-    text: z.string().optional(),
+    type: z.enum(NODE_TYPES),
+    text: z.string().min(1).optional(),
     attrs: z.record(z.string(), z.unknown()).optional(),
-    marks: z.array(z.object({ type: z.string(), attrs: z.record(z.string(), z.unknown()).optional() })).optional(),
+    marks: z.array(z.object({ type: z.enum(MARK_TYPES), attrs: z.record(z.string(), z.unknown()).optional() })).optional(),
     content: z.array(node).optional(),
   }),
 );

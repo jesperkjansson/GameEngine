@@ -1,0 +1,126 @@
+"use client";
+import { useEffect } from "react";
+import { ArrowLeft, Ellipsis, Redo2, Undo2 } from "lucide-react";
+import { paper, styleById } from "@gme/styles";
+import { IconButton, Menu, Notice, Tabs, TextField } from "@gme/ui";
+import { useAddress, type Tab } from "@/lib/address";
+import { download, toFile, toMarkdownFile } from "@/lib/files";
+import { t } from "@/lib/i18n";
+import { useCampaign } from "@/lib/store";
+import { Page } from "./Page";
+import { People } from "./People";
+import { Story } from "./Story";
+import { StylePicker } from "./StylePicker";
+import { TextLink } from "./TextLink";
+import s from "./CampaignPage.module.css";
+
+const back = <TextLink href="/"><ArrowLeft aria-hidden />{t("campaigns.all")}</TextLink>;
+
+export function CampaignPage() {
+  const { id, tab, go } = useAddress();
+  const campaign = useCampaign((c) => c.campaign);
+  const status = useCampaign((c) => c.status);
+  const open = useCampaign((c) => c.open);
+
+  useEffect(() => {
+    void open(id);
+    const { flush, refresh } = useCampaign.getState();
+    const seen = () => void (document.hidden ? flush() : refresh());
+    const leaving = () => void flush();
+    document.addEventListener("visibilitychange", seen);
+    addEventListener("pagehide", leaving);
+    return () => {
+      document.removeEventListener("visibilitychange", seen);
+      removeEventListener("pagehide", leaving);
+      leaving();
+    };
+  }, [id, open]);
+
+  useEffect(() => {
+    const keys = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+      const key = e.key.toLowerCase();
+      if (key !== "z" && key !== "y") return;
+      // The campaign has one history, so a field's own undo never comes in between.
+      e.preventDefault();
+      const { undo, redo } = useCampaign.getState();
+      if (key === "y" || e.shiftKey) redo();
+      else undo();
+    };
+    addEventListener("keydown", keys, true);
+    return () => removeEventListener("keydown", keys, true);
+  }, []);
+
+  if (campaign?.id !== id) {
+    return (
+      <Page style={paper}>
+        {(status === "not-found" || status === "cannot-store") && (
+          <main className={s.missing}>
+            {back}
+            <Notice kind="problem">{t(status === "not-found" ? "campaign.notFound" : "save.cannotStore")}</Notice>
+          </main>
+        )}
+      </Page>
+    );
+  }
+  return (
+    <Page style={styleById(campaign.styleId)}>
+      <main className={s.page}>
+        <Header />
+        <Tabs
+          label={t("campaign.parts")}
+          items={[{ id: "story", label: t("tab.story") }, { id: "people", label: t("tab.people") }, { id: "style", label: t("tab.style") }]}
+          selected={tab}
+          onSelect={(next) => go({ tab: next === "story" ? null : (next as Tab) })}
+        >
+          {tab === "story" ? <Story /> : tab === "people" ? <People /> : <StylePicker />}
+        </Tabs>
+      </main>
+    </Page>
+  );
+}
+
+function Header() {
+  const campaign = useCampaign((c) => c.campaign)!;
+  const status = useCampaign((c) => c.status);
+  const history = useCampaign((c) => c.history)!;
+  const { change, undo, redo, open, keepAsCopy } = useCampaign.getState();
+
+  async function keep() {
+    const copy = await keepAsCopy();
+    // `replace`, not `push`: Back shouldn't lead to the campaign that was left.
+    if (copy) window.history.replaceState(null, "", `?id=${copy}`);
+  }
+  return (
+    <header className={s.header}>
+      {back}
+      <div className={s.name}>
+        <TextField look="title" hideLabel label={t("campaign.name")} placeholder={t("campaign.untitled")} value={campaign.name} onChange={(name) => change((c) => ({ ...c, name }), "name")} />
+      </div>
+      <div className={s.tools}>
+        <span role="status" data-testid="status" className={s.status}>{status === "saved" ? t("save.saved") : status === "saving" ? t("save.saving") : t("save.notSaved")}</span>
+        <IconButton label={t("undo")} icon={<Undo2 />} onPress={undo} isDisabled={!history.past.length} />
+        <IconButton label={t("redo")} icon={<Redo2 />} onPress={redo} isDisabled={!history.future.length} />
+        <Menu
+          label={t("campaign.menu")}
+          icon={<Ellipsis />}
+          items={[
+            { id: "file", label: t("file.save"), onAction: () => download(toFile(campaign)) },
+            { id: "me", label: t("file.textMe"), onAction: () => download(toMarkdownFile(campaign, "me")) },
+            { id: "players", label: t("file.textPlayers"), onAction: () => download(toMarkdownFile(campaign, "players")) },
+          ]}
+        />
+      </div>
+      {status === "newer-elsewhere" && (
+        <div className={s.wide}>
+          <Notice kind="problem" actions={[{ label: t("save.keepMine"), onPress: () => void keep() }, { label: t("save.loadNewer"), onPress: () => void open(campaign.id) }]}>{t("save.newer")}</Notice>
+        </div>
+      )}
+      {status === "cannot-store" && (
+        <div className={s.wide}>
+          <Notice kind="problem" actions={[{ label: t("file.save"), onPress: () => download(toFile(campaign)) }]}>{t("save.cannotStore")}</Notice>
+        </div>
+      )}
+    </header>
+  );
+}

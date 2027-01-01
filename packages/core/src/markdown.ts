@@ -5,7 +5,7 @@ import { mentionId, mentionLabel, playerView } from "./text";
 /** A campaign as a text to read or print. */
 
 const HEADINGS: Record<Kind, string> = { person: "People", place: "Places", item: "Items", group: "Groups", clue: "Clues", handout: "Handouts" };
-const MARKS: Record<string, string> = { bold: "**", italic: "*", strike: "~~", code: "`" };
+const MARKS: Record<string, string> = { bold: "**", italic: "*", strike: "~~" };
 const escape = (text: string) => text.replace(/[\\*_`[\]<>~]/g, "\\$&").replace(/^(#{1,6} |[-+] |\d+\. )/, "\\$1");
 const indent = (text: string, by: string) => text.replaceAll("\n", `\n${by}`).replaceAll(/\n +(?=\n)/g, "\n");
 const quote = (text: string) => text.split("\n").map((line) => (line ? `> ${line}` : ">")).join("\n");

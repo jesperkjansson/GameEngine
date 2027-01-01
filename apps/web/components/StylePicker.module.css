@@ -1,0 +1,19 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1em;
+  align-content: start;
+  padding: 1.2em;
+}
+.about {
+  max-width: 60ch;
+}
+.styles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17em), 1fr));
+  gap: 1em;
+  max-width: 60em;
+}
+.sample {
+  padding: 1.2em;
+}
