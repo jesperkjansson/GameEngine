@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@gme/core": "*",
+    "@gme/starts": "*",
     "@gme/styles": "*",
     "@gme/ui": "*",
     "@tiptap/core": "^3.35.4",

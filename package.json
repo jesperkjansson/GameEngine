@@ -16,7 +16,7 @@
     "build": "npm run build -w apps/web",
     "lint": "eslint . && node scripts/check-colours.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "vitest run --project core --project styles --project web",
+    "test": "vitest run --project core --project styles --project starts --project web",
     "test:ui": "vitest run --project \"ui-*\"",
     "test:e2e": "npm run test:e2e -w apps/web",
     "storybook": "npm run storybook -w packages/ui"

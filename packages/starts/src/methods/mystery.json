@@ -1,0 +1,72 @@
+{
+  "id": "mystery",
+  "name": "A mystery",
+  "about": "Something happened, someone hides it, and the clues are there to be found.",
+  "length": "One to three sessions",
+  "chapters": [""],
+  "questions": [
+    {
+      "id": "place",
+      "ask": "Where does it happen?",
+      "examples": ["Saltholm, a harbour that freezes in winter", "The Hotel Astoria, closed since spring", "Millbrook, where everyone knows everyone"],
+      "ideas": "place"
+    },
+    {
+      "id": "what",
+      "ask": "What do people notice first?",
+      "lead": { "text": "It's an ordinary day in {place}. Then something isn't right.", "without": "It's an ordinary day. Then something isn't right." },
+      "examples": ["The light goes out", "A letter comes, twenty years late", "Nobody remembers last night"],
+      "ideas": "trouble"
+    },
+    {
+      "id": "who",
+      "ask": "Who wants it kept hidden?",
+      "lead": { "text": "Someone in {place} knows why.", "without": "Someone knows why." },
+      "examples": ["Ingrid, who keeps the lighthouse", "Dr Hallam, whom everyone trusts", "Milo, who is protecting his sister"],
+      "ideas": "person"
+    },
+    {
+      "id": "truth",
+      "ask": "What really happened?",
+      "lead": { "text": "Only you and {who} know this. The players have to find it out.", "without": "Only you know this. The players have to find it out." },
+      "examples": ["It was an accident, and someone panicked", "It was done for money, and it went too far", "The one they are looking for never left"],
+      "ideas": "secret"
+    },
+    {
+      "id": "clues",
+      "ask": "Which three things point there?",
+      "lead": { "text": "Nobody hides everything.", "without": "Nobody hides everything." },
+      "fields": ["First clue", "Second clue", "Third clue"],
+      "examples": ["A burnt letter", "A key that fits nothing in the house", "Wet shoes on a dry night", "A name scratched out of a list"],
+      "ideas": "clue"
+    },
+    {
+      "id": "where",
+      "ask": "Where can they look?",
+      "lead": { "text": "Each place gives two of the three clues, so missing one never stops the story.", "without": "Each place gives two of the three clues, so missing one never stops the story." },
+      "fields": ["First place to look", "Second place to look", "Third place to look"],
+      "examples": ["The boathouse after dark", "The back room of the shop", "An old friend's kitchen", "The archive in the cellar"],
+      "ideas": "find"
+    },
+    {
+      "id": "suspect",
+      "ask": "Who is wrongly suspected?",
+      "lead": { "text": "While {who} keeps quiet, people need someone to blame.", "without": "People need someone to blame." },
+      "examples": ["Nils, who came to town last week", "The gardener, who lies about the time", "Old Berta, who has done it before"],
+      "ideas": "person"
+    }
+  ],
+  "things": [
+    { "key": "place", "type": "place", "from": "place", "title": "The place", "col": 0, "row": 0, "asks": ["What do you see, hear and smell when you arrive?"] },
+    { "key": "first", "type": "scene", "from": "what", "title": "What people notice", "col": 0, "row": 2, "holds": ["place", "who"], "leads": ["one", "two", "three"], "asks": ["How do the heroes hear about it, and why does it matter to them?"] },
+    { "key": "who", "type": "person", "from": "who", "title": "The one who hides it", "col": 0, "row": 4, "asks": ["What would make them tell the truth?"] },
+    { "key": "one", "type": "scene", "from": "where.0", "title": "The first place to look", "col": 1, "row": 0, "holds": ["clueA", "clueB"], "leads": ["end"], "asks": ["What stands between the heroes and the clues here?"] },
+    { "key": "two", "type": "scene", "from": "where.1", "title": "The second place to look", "col": 1, "row": 2, "holds": ["clueB", "clueC"], "leads": ["end"], "asks": ["Who is here, and what do they want?"] },
+    { "key": "three", "type": "scene", "from": "where.2", "title": "The third place to look", "col": 1, "row": 4, "holds": ["clueC", "clueA", "suspect"], "leads": ["end"], "asks": ["What goes wrong while they are looking?"] },
+    { "key": "clueA", "type": "clue", "from": "clues.0", "title": "The first clue", "col": 2, "row": 0.2, "asks": ["What does it tell someone who looks closely?"] },
+    { "key": "clueB", "type": "clue", "from": "clues.1", "title": "The second clue", "col": 2, "row": 1.4, "asks": ["What does it tell someone who looks closely?"] },
+    { "key": "clueC", "type": "clue", "from": "clues.2", "title": "The third clue", "col": 2, "row": 2.6, "asks": ["What does it tell someone who looks closely?"] },
+    { "key": "suspect", "type": "person", "from": "suspect", "title": "The one who gets the blame", "col": 2, "row": 4, "asks": ["Why don't they just say where they were?"] },
+    { "key": "end", "type": "scene", "title": "The truth comes out", "col": 3, "row": 2, "secretly": ["who"], "secret": "truth", "asks": ["What does the one who hid it do when it comes out?"] }
+  ]
+}

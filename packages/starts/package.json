@@ -1,0 +1,11 @@
+{
+  "name": "@gme/starts",
+  "version": "0.1.0",
+  "private": true,
+  "sideEffects": false,
+  "license": "Unlicense",
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./credits": "./src/credits.ts" },
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run --root ../.. --project starts" },
+  "dependencies": { "@gme/core": "*", "@gme/styles": "*", "zod": "^4.6.7" }
+}
