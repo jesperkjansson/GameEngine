@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useState } from "react";
+import { createContext, memo, useCallback, useContext, useLayoutEffect, useRef, useState } from "react";
 import { ChevronDown, Ellipsis } from "lucide-react";
 import { say, type Part, type Rules } from "@gme/rules";
 import { movePart, removePart, usedBy } from "@gme/rules/edit";
@@ -42,6 +42,15 @@ export function Rows({ parts, under = "", place, name, kinds, add }: { parts: Pa
     change((r) => movePart(r, sheet.id, id, by));
     focus(id);
   }
+  // The lines themselves stay as they are while something in one of them is written.
+  const does = (id: string, what: Does) => {
+    if (what === "open") { setFresh(null); setOpen(open === id || open?.startsWith(`${id}.`) ? null : id); }
+    else if (what === "remove") ask(id, parts.find((p) => under + p.id === id)!);
+    else move(id, what === "up" ? -1 : 1);
+  };
+  const latest = useRef(does);
+  useLayoutEffect(() => { latest.current = does; });
+  const onDo = useCallback((id: string, what: Does) => latest.current(id, what), []);
   return (
     <>
       <ul className={s.rows}>
@@ -50,18 +59,7 @@ export function Rows({ parts, under = "", place, name, kinds, add }: { parts: Pa
           const has = under || part.type === "list" || part.type === "roll" ? "" : say(part, id, shown, values).split("\n")[0]!;
           return (
             <li key={part.id} data-place={id} className={s.row} data-open={isOpen || undefined}>
-              <div className={s.top}>
-                <button type="button" className={s.opener} aria-expanded={isOpen} onClick={() => { setFresh(null); setOpen(isOpen ? null : id); }}>
-                  <ChevronDown aria-hidden className={s.arrow} />
-                  <span className={s.name}>{called(part)}</span>
-                  <span className={s.what}>{tr(`type.${part.type}`)}{has && `: ${has}`}</span>
-                </button>
-                <Menu label={tr("edit.menu", { name: called(part) })} icon={<Ellipsis />} items={[
-                  { id: "up", label: tr("edit.up"), onAction: () => move(id, -1) },
-                  { id: "down", label: tr("edit.down"), onAction: () => move(id, 1) },
-                  { id: "remove", label: tr("edit.remove"), onAction: () => ask(id, part), isDisabled: !!under && parts.length === 1 },
-                ]} />
-              </div>
+              <Head id={id} name={called(part)} what={`${tr(`type.${part.type}`)}${has && `: ${has}`}`} isOpen={isOpen} isLast={!!under && parts.length === 1} onDo={onDo} />
               {isOpen && <EditPart part={part} id={id} isNew={fresh === id} />}
             </li>
           );
@@ -76,3 +74,21 @@ export function Rows({ parts, under = "", place, name, kinds, add }: { parts: Pa
     </>
   );
 }
+
+type Does = "open" | "up" | "down" | "remove";
+const Head = memo(function Head({ id, name, what, isOpen, isLast, onDo }: { id: string; name: string; what: string; isOpen: boolean; isLast: boolean; onDo: (id: string, what: Does) => void }) {
+  return (
+    <div className={s.top}>
+      <button type="button" className={s.opener} aria-expanded={isOpen} onClick={() => onDo(id, "open")}>
+        <ChevronDown aria-hidden className={s.arrow} />
+        <span className={s.name}>{name}</span>
+        <span className={s.what}>{what}</span>
+      </button>
+      <Menu label={tr("edit.menu", { name })} icon={<Ellipsis />} items={[
+        { id: "up", label: tr("edit.up"), onAction: () => onDo(id, "up") },
+        { id: "down", label: tr("edit.down"), onAction: () => onDo(id, "down") },
+        { id: "remove", label: tr("edit.remove"), onAction: () => onDo(id, "remove"), isDisabled: isLast },
+      ]} />
+    </div>
+  );
+});

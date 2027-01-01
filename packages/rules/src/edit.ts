@@ -212,8 +212,15 @@ export function formulaTo(formula: string, names: Names): string {
   const read = readFormula(formula);
   return read.ok ? write(read.tree, names) : formula;
 }
+/** What was looked through after one change is what the next is compared with. */
+const seen = new WeakMap<Rules, Fault[]>();
+function faultsOf(rules: Rules): Fault[] {
+  const faults = seen.get(rules) ?? checkRules(rules);
+  seen.set(rules, faults);
+  return faults;
+}
 /** What a change would break that wasn't broken before. */
 export function newFault(before: Rules, after: Rules): Fault | null {
-  const had = new Set(checkRules(before).map((f) => JSON.stringify(f)));
-  return checkRules(after).find((f) => !had.has(JSON.stringify(f))) ?? null;
+  const had = new Set(faultsOf(before).map((f) => JSON.stringify(f)));
+  return faultsOf(after).find((f) => !had.has(JSON.stringify(f))) ?? null;
 }
