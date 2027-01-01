@@ -1,10 +1,11 @@
 import * as z from "zod/mini";
+import { rulesSchema, valueSchema, type Row, type Rules, type Value, type Values } from "@gme/rules/format";
 
 /** What a campaign is: one plain object, kept as it is in the browser and in files. */
 
 export type Id = string;
 
-export const KINDS = ["person", "place", "item", "group", "clue", "handout"] as const;
+export const KINDS = ["hero", "person", "place", "item", "group", "clue", "handout"] as const;
 export type Kind = (typeof KINDS)[number];
 
 /** A piece of text in the editor's own form (Tiptap's JSON). */
@@ -20,7 +21,10 @@ export type Doc = { type: "doc"; content: Node[] };
 /** `asks`: what is still to decide here, for the game master to answer. Not a part of the text. */
 type Asks = { asks?: string[] | undefined };
 export type Scene = { id: Id; title: string; summary: string; body: Doc; at: { x: number; y: number } } & Asks;
-export type Entity = { id: Id; kind: Kind; name: string; note: string; body: Doc } & Asks;
+/** By rule set: which of its sheets someone has (null: taken away), and what is filled in, by sheet. */
+export type Sheets = Record<string, { sheet: string | null; values: Record<string, Values> }>;
+/** A hero is a player's character. Anyone else is the game master's. */
+export type Entity = { id: Id; kind: Kind; name: string; note: string; body: Doc; sheets?: Sheets | undefined } & Asks;
 /** An arrow between two scenes; `when` says what makes the players go that way. */
 export type Link = { id: Id; from: Id; to: Id; when: string };
 export type Chapter = { id: Id; title: string; sceneIds: Id[] };
@@ -28,11 +32,13 @@ export type Idea = { id: Id; text: string };
 
 export type Campaign = {
   format: "gme-campaign";
-  version: 1;
+  version: 2;
   id: Id;
   name: string;
   styleId: string;
   rulesId: string | null;
+  /** The campaign's own copy of each rule set it has used. */
+  rules?: Record<string, Rules> | undefined;
   updatedAt: number;
   chapters: Chapter[];
   scenes: Record<Id, Scene>;
@@ -51,7 +57,7 @@ export function newCampaign(name: string): Campaign {
   const scene = emptyScene(newId());
   return {
     format: "gme-campaign",
-    version: 1,
+    version: 2,
     id: newId(),
     name,
     styleId: "paper",
@@ -101,15 +107,17 @@ const doc = z.object({ type: z.literal("doc"), content: z.array(node) }).check(z
 const asks = z.optional(z.array(z.string()));
 const campaign = z.object({
   format: z.literal("gme-campaign"),
-  version: z.literal(1),
+  version: z.literal([1, 2]),
   id,
   name: z.string(),
   styleId: z.string(),
   rulesId: z.nullable(z.string()),
+  // Looked at one by one in `mend`, so a fault in one doesn't cost the whole campaign.
+  rules: z.optional(z.record(z.string(), z.unknown())),
   updatedAt: z.number(),
   chapters: z.array(z.object({ id, title: z.string(), sceneIds: z.array(id) })),
   scenes: z.record(id, z.object({ id, title: z.string(), summary: z.string(), body: doc, at: z.object({ x: z.number(), y: z.number() }), asks })),
-  entities: z.record(id, z.object({ id, kind: z.enum(KINDS), name: z.string(), note: z.string(), body: doc, asks })),
+  entities: z.record(id, z.object({ id, kind: z.enum(KINDS), name: z.string(), note: z.string(), body: doc, asks, sheets: z.optional(z.record(z.string(), z.object({ sheet: z.nullable(z.string()), values: z.record(z.string(), z.record(z.string(), z.unknown())) }))) })),
   links: z.array(z.object({ id, from: id, to: id, when: z.string() })),
   ideas: z.array(z.object({ id, text: z.string() })),
   quiet: z.optional(z.array(z.string())),
@@ -126,7 +134,7 @@ export function parseCampaign(data: unknown): Parsed {
     return { ok: false, reason: "not-a-campaign" };
   }
   const version = (data as { version?: unknown }).version;
-  if (typeof version === "number" && version > 1) return { ok: false, reason: "newer" };
+  if (typeof version === "number" && version > 2) return { ok: false, reason: "newer" };
   let result;
   try {
     result = campaign.safeParse(data);
@@ -147,7 +155,19 @@ function apart<T extends { id: Id }>(all: T[]): T[] {
   return all.map((x) => (seen.has(x.id) ? { ...x, id: newId() } : (seen.add(x.id), x)));
 }
 
-function mend(c: Campaign): Campaign {
+const eachOf = <T, U>(all: Record<string, T>, fn: (x: T, key: string) => U | undefined): Record<string, U> =>
+  Object.fromEntries(Object.entries(all).flatMap(([key, x]) => { const y = fn(x, key); return y === undefined ? [] : [[key, y]]; }));
+const isRows = (v: Value): v is Row[] => Array.isArray(v) && typeof v[0] === "object";
+const mendValues = (values: Record<string, unknown>): Values =>
+  eachOf(values, (raw) => {
+    const read = valueSchema.safeParse(raw);
+    return read.success ? (isRows(read.data) ? apart(read.data) : read.data) : undefined;
+  });
+
+function mend(raw: z.output<typeof campaign>): Campaign {
+  const rules = eachOf(raw.rules ?? {}, (x, key) => { const read = rulesSchema.safeParse(x); return read.success && read.data.id === key ? read.data : undefined; });
+  const entities = eachOf(raw.entities, ({ sheets, ...e }): Entity => ({ ...e, ...(sheets && { sheets: eachOf(sheets, ({ sheet, values }) => ({ sheet, values: eachOf(values, mendValues) })) }) }));
+  const c: Campaign = { ...raw, version: 2, entities, rules: raw.rules && rules, rulesId: Object.hasOwn(rules, raw.rulesId ?? "") ? raw.rulesId : null };
   const has = (sceneId: Id) => Object.hasOwn(c.scenes, sceneId);
   const placed = new Set<Id>();
   const chapters = apart(c.chapters).map((chapter) => ({

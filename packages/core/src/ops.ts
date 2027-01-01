@@ -1,4 +1,5 @@
 import { emptyDoc, emptyScene, newId, type Campaign, type Chapter, type Doc, type Entity, type Id, type Kind, type Scene } from "./campaign";
+import { withSheet } from "./rules";
 import { mentionsIn, unmention } from "./text";
 
 /**
@@ -117,7 +118,7 @@ export function removeLink(c: Campaign, id: Id): Campaign {
 
 export function addEntity(c: Campaign, kind: Kind, name: string): Added {
   const entity: Entity = { id: newId(), kind, name, note: "", body: emptyDoc() };
-  return { id: entity.id, campaign: { ...c, entities: { ...c.entities, [entity.id]: entity } } };
+  return { id: entity.id, campaign: { ...c, entities: { ...c.entities, [entity.id]: withSheet(c, entity) } } };
 }
 
 export function editEntity(c: Campaign, id: Id, patch: Partial<Omit<Entity, "id">>): Campaign {

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { fairly, throwDice, type Scope } from "./dice";
 import type { Roll } from "./format";
-import { blank, rowsOf, show } from "./sheet";
+import { blank } from "./blank";
+import { rowsOf, show } from "./sheet";
 import { part, sheetWith, small } from "./testing";
 
 /** Dice that fall as told: the sides, from 1. */

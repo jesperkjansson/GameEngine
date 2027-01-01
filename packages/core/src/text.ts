@@ -73,7 +73,7 @@ export function unmention(doc: Doc, id: Id, name?: string): Doc {
 /**
  * The campaign as players may see it. Out go secrets, the game master's notes
  * and summaries, loose ideas, what the arrows say, and everyone who is only named in what
- * was taken out. Anything new in a campaign is hidden here until it is let through.
+ * was taken out. Heroes are the players' own, with their sheets; no one else's sheet is here. Anything new in a campaign is hidden here until it is let through.
  */
 export function playerView(c: Campaign): Campaign {
   /** Names as they are now: a name someone had before can be a secret too. */
@@ -95,6 +95,13 @@ export function playerView(c: Campaign): Campaign {
     }
   };
   for (const scene of Object.values(scenes)) meet(scene.body);
+  for (const { id, kind, name, body, sheets } of Object.values(c.entities)) {
+    if (kind !== "hero") continue;
+    const sheet = own(sheets ?? {}, c.rulesId);
+    known[id] = { id, kind, name, note: "", body: open(body), ...(sheet && { sheets: { [c.rulesId!]: sheet } }) };
+    meet(known[id].body);
+  }
+  const rules = own(c.rules ?? {}, c.rulesId);
   return {
     format: c.format,
     version: c.version,
@@ -102,6 +109,7 @@ export function playerView(c: Campaign): Campaign {
     name: c.name,
     styleId: c.styleId,
     rulesId: c.rulesId,
+    ...(rules && { rules: { [rules.id]: rules } }),
     updatedAt: c.updatedAt,
     chapters: c.chapters,
     scenes: Object.fromEntries(Object.values(scenes).map(({ id, title, body, at }) => [id, { id, title, summary: "", body, at }])),

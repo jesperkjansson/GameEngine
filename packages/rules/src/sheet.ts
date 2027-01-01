@@ -1,3 +1,4 @@
+import { startOf } from "./blank";
 import { parse, work, type Got, type Parsed, type Worked } from "./formula";
 import { LIMITS, partsOf, type Cell, type List, type Part, type Row, type Sheet, type Value, type Values } from "./format";
 
@@ -27,19 +28,6 @@ export const chosenOf = (values: Values, part: { id: string; options: string[] }
   return Array.isArray(v) ? [...new Set(v.filter((n): n is number => typeof n === "number" && n >= 0 && n < part.options.length))] : [];
 };
 const within = (n: number, least: number, most: number) => Math.max(least, Math.min(most, n));
-
-const start = (cell: Cell): Value | undefined => ("start" in cell ? cell.start : undefined);
-const startOf = (cells: Cell[]): Values => Object.fromEntries(cells.flatMap((c) => { const v = start(c); return v === undefined ? [] : [[c.id, v]]; }));
-
-export function blank(sheet: Sheet): Values {
-  const out: Values = {};
-  for (const part of partsOf(sheet)) {
-    if (part.type === "roll") continue;
-    if (part.type !== "list") Object.assign(out, startOf([part]));
-    else if (part.start?.length) out[part.id] = part.start.map((values) => ({ id: crypto.randomUUID(), values: { ...startOf(part.parts), ...values } }));
-  }
-  return out;
-}
 
 export function setValue(values: Values, id: string, value: Value, place?: Place): Values {
   if (!place) return { ...values, [id]: value };

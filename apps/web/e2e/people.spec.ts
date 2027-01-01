@@ -9,7 +9,7 @@ const text = (page: Page) => page.getByRole("textbox", { name: "What happens" })
 
 test("people: listed by kind, renamed everywhere, and gone without a hole", async ({ page }) => {
   await start(page, c, "&tab=people");
-  await expect(people(page).getByRole("heading")).toHaveText(["People", "Places", "Items", "Groups", "Clues", "Handouts"]);
+  await expect(people(page).getByRole("heading")).toHaveText(["Heroes", "People", "Places", "Items", "Groups", "Clues", "Handouts"]);
   await noSidewaysScroll(page);
   await people(page).getByRole("button", { name: /^Ingrid Moe/ }).click();
   const scenes = about(page).getByRole("list", { name: "Named in" });

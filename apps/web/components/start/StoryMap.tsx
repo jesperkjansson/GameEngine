@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
-import { HelpCircle, Landmark, MapPin, Package, ScrollText, Search, User, Users, type LucideIcon } from "lucide-react";
+import { HelpCircle, Landmark, MapPin, Package, ScrollText, Search, Shield, User, Users, type LucideIcon } from "lucide-react";
 import type { Sketch, Spot } from "@gme/starts";
 import type { Style } from "@gme/styles";
 import { cx, frame } from "@gme/ui";
@@ -12,7 +12,7 @@ const SMALLEST = 0.86;
 /** How far apart columns and rows are, and how large a card is. */
 const COL = 250, ROW = 58, WIDTH = 190, HEIGHT = 52;
 const EDGE = 20;
-const SIGNS: Record<Spot["type"], LucideIcon> = { scene: Landmark, person: User, place: MapPin, group: Users, clue: Search, item: Package, handout: ScrollText };
+const SIGNS: Record<Spot["type"], LucideIcon> = { scene: Landmark, hero: Shield, person: User, place: MapPin, group: Users, clue: Search, item: Package, handout: ScrollText };
 
 const place = (x: { col: number; row: number }) => ({ x: x.col * COL, y: x.row * ROW });
 /** From one card to another: across from side to side, or straight down. */

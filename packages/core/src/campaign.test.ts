@@ -27,7 +27,7 @@ describe("parseCampaign", () => {
   it("says what is wrong", () => {
     expect(parseCampaign({ hello: 1 })).toEqual({ ok: false, reason: "not-a-campaign" });
     expect(parseCampaign(null)).toEqual({ ok: false, reason: "not-a-campaign" });
-    expect(parseCampaign({ ...newCampaign("x"), version: 2 })).toEqual({ ok: false, reason: "newer" });
+    expect(parseCampaign({ ...newCampaign("x"), version: 3 })).toEqual({ ok: false, reason: "newer" });
     expect(parseCampaign({ ...newCampaign("x"), scenes: 5 })).toEqual({ ok: false, reason: "broken" });
     expect(parseCampaign({ ...newCampaign("x"), version: "one" })).toEqual({ ok: false, reason: "broken" });
   });

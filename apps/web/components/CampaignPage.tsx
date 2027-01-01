@@ -5,7 +5,8 @@ import { hush } from "@gme/core";
 import { paper, styleById } from "@gme/styles";
 import { IconButton, Menu, Notice, Tabs, TextField } from "@gme/ui";
 import { useAddress, type Tab } from "@/lib/address";
-import { download, toFile, toMarkdownFile } from "@/lib/files";
+import { whenQuiet } from "@/lib/ahead";
+import { download, fetchWriter, toFile, toMarkdownFile } from "@/lib/files";
 import { t } from "@/lib/i18n";
 import { useCampaign } from "@/lib/store";
 import { Page } from "./Page";
@@ -98,6 +99,7 @@ function Header() {
   const history = useCampaign((c) => c.history)!;
   const { change, undo, redo, loadNewer, keepAsCopy } = useCampaign.getState();
 
+  useEffect(() => whenQuiet(fetchWriter), []);
   const isQuiet = !!campaign.quiet?.includes("*");
 
   async function keep() {
@@ -121,8 +123,8 @@ function Header() {
           icon={<Ellipsis />}
           items={[
             { id: "file", label: t("file.save"), onAction: () => download(toFile(campaign)) },
-            { id: "me", label: t("file.textMe"), onAction: () => download(toMarkdownFile(campaign, "me")) },
-            { id: "players", label: t("file.textPlayers"), onAction: () => download(toMarkdownFile(campaign, "players")) },
+            { id: "me", label: t("file.textMe"), onAction: () => void toMarkdownFile(campaign, "me").then(download) },
+            { id: "players", label: t("file.textPlayers"), onAction: () => void toMarkdownFile(campaign, "players").then(download) },
             { id: "next", label: t(isQuiet ? "next.show" : "next.hide"), onAction: () => change((c) => (isQuiet ? { ...c, quiet: c.quiet!.filter((x) => x !== "*") } : hush(c, "*"))) },
           ]}
         />

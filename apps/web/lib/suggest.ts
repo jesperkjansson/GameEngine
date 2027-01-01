@@ -4,6 +4,9 @@ import { createStore } from "zustand/vanilla";
 import { t } from "./i18n";
 import { useCampaign } from "./store";
 
+/** Someone new in the story is most often the game master's own, so a hero is offered last. */
+const NEW = [...KINDS.filter((kind) => kind !== "hero"), "hero"] as const;
+
 /** One thing that can be picked after typing @: someone there is, or a new one. */
 export type Choice = { key: string; label: string; note: string; name: string } & ({ id: Id } | { create: Kind });
 export type Picked = { id: Id; label: string };
@@ -23,7 +26,7 @@ export function choices(c: Campaign, query: string): Choice[] {
   // "@Ingrid waits" has found Ingrid, and gone on. "@Ingrid Berg" and "@Guard 2" may be someone new.
   const goneOn = Object.values(c.entities).some((e) => e.name && sought.startsWith(`${fold(e.name)} `) && /^\p{Ll}/u.test(name.split(/\s+/)[e.name.trim().split(/\s+/).length] ?? ""));
   if (!name || goneOn || known.some((e) => fold(e.name) === sought)) return found;
-  return [...found, ...KINDS.map((kind): Choice => ({ key: kind, create: kind, name, label: t(`new.${kind}`, { name }), note: "" }))];
+  return [...found, ...NEW.map((kind): Choice => ({ key: kind, create: kind, name, label: t(`new.${kind}`, { name }), note: "" }))];
 }
 
 type State = { items: Choice[]; at: number; rect: DOMRect | null; pick: ((c: Choice) => void) | null };

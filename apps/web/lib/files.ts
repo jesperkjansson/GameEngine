@@ -1,4 +1,4 @@
-import { newId, parseCampaign, toMarkdown, type Campaign, type Parsed } from "@gme/core";
+import { newId, parseCampaign, type Campaign, type Parsed } from "@gme/core";
 import { t } from "./i18n";
 import { load, save } from "./storage";
 
@@ -12,9 +12,11 @@ export const toFile = (c: Campaign) => ({
   blob: new Blob([JSON.stringify(c, null, 2)], { type: "application/json" }),
 });
 
-export const toMarkdownFile = (c: Campaign, whom: "me" | "players") => ({
+/** Not a part of every page: few ever need it. */
+export const fetchWriter = () => import("@gme/core/markdown");
+export const toMarkdownFile = async (c: Campaign, whom: "me" | "players") => ({
   name: `${slug(c.name)}${whom === "players" ? "-players" : ""}.md`,
-  blob: new Blob([toMarkdown(c, whom)], { type: "text/markdown" }),
+  blob: new Blob([(await fetchWriter()).toMarkdown(c, whom)], { type: "text/markdown" }),
 });
 
 export async function fromFile(f: File): Promise<Parsed> {

@@ -118,7 +118,7 @@ it("travels as a file and comes back the same", async () => {
 it("refuses files it can't read and leaves the rest alone", async () => {
   await stored();
   const before = await listCampaigns();
-  for (const [text, reason] of [["a shopping list", "broken"], ["", "broken"], ["[1]", "not-a-campaign"], [JSON.stringify({ format: "gme-campaign", version: 2 }), "newer"]] as const) {
+  for (const [text, reason] of [["a shopping list", "broken"], ["", "broken"], ["[1]", "not-a-campaign"], [JSON.stringify({ format: "gme-campaign", version: 3 }), "newer"]] as const) {
     expect(await addFromFile(file(text))).toEqual({ ok: false, reason });
   }
   expect(await listCampaigns()).toEqual(before);

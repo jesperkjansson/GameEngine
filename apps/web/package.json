@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@gme/core": "*",
+    "@gme/rules": "*",
     "@gme/starts": "*",
     "@gme/styles": "*",
     "@gme/ui": "*",

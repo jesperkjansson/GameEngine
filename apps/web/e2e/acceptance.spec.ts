@@ -77,3 +77,14 @@ test("nothing is asked of the network while writing", async ({ page }) => {
   await saved(page);
   expect(asked).toEqual([]);
 });
+
+test("text can be saved without a network, once the page has been open", async ({ page, context }) => {
+  await newCampaign(page);
+  await page.waitForTimeout(1500);
+  await page.waitForLoadState("networkidle");
+  await context.setOffline(true);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Campaign menu" }).click();
+  await page.getByRole("menuitem", { name: "Save as text for players" }).click();
+  expect((await download).suggestedFilename()).toMatch(/-players\.md$/);
+});

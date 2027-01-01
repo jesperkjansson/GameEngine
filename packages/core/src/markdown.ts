@@ -1,10 +1,12 @@
+import { sheetLines } from "@gme/rules";
 import type { Campaign, Doc, Kind, Node } from "./campaign";
 import { KINDS, own } from "./campaign";
+import { sheetOf } from "./rules";
 import { mentionId, mentionLabel, playerView } from "./text";
 
 /** A campaign as a text to read or print. */
 
-const HEADINGS: Record<Kind, string> = { person: "People", place: "Places", item: "Items", group: "Groups", clue: "Clues", handout: "Handouts" };
+const HEADINGS: Record<Kind, string> = { hero: "Heroes", person: "People", place: "Places", item: "Items", group: "Groups", clue: "Clues", handout: "Handouts" };
 const MARKS: Record<string, string> = { bold: "**", italic: "*", strike: "~~" };
 const escape = (text: string) => text.replace(/[\\*_`[\]<>~]/g, "\\$&").replace(/^(#{1,6} |[-+] |\d+\. )/, "\\$1");
 const indent = (text: string, by: string) => text.replaceAll("\n", `\n${by}`).replaceAll(/\n +(?=\n)/g, "\n");
@@ -39,6 +41,11 @@ export function toMarkdown(campaign: Campaign, whom: "me" | "players"): string {
   };
   const body = (doc: Doc) => doc.content.map(block);
 
+  const sheet = (id: string) => {
+    const has = sheetOf(c, id);
+    return (has ? sheetLines(has.sheet, has.values) : []).flatMap(({ title, lines }) => [title && `#### ${escape(title)}`, lines.map((line) => `- ${indent(escape(line).replaceAll("\n", "  \n"), "  ")}`).join("\n")]);
+  };
+
   const out = [`# ${escape(c.name) || "Untitled campaign"}`];
   c.chapters.forEach((chapter, i) => {
     out.push(chapter.title ? `## ${i + 1}. ${escape(chapter.title)}` : `## Chapter ${i + 1}`);
@@ -54,7 +61,7 @@ export function toMarkdown(campaign: Campaign, whom: "me" | "players"): string {
   for (const kind of KINDS) {
     const all = Object.values(c.entities).filter((e) => e.kind === kind);
     if (all.length) out.push(`## ${HEADINGS[kind]}`);
-    for (const e of all) out.push(`### ${escape(e.name) || "No name"}`, e.note && `*${escape(e.note)}*`, ...body(e.body));
+    for (const e of all) out.push(`### ${escape(e.name) || "No name"}`, e.note && `*${escape(e.note)}*`, ...body(e.body), ...sheet(e.id));
   }
   if (c.ideas.length) out.push("## Loose ideas", c.ideas.map((idea) => `- ${escape(idea.text)}`).join("\n"));
   return `${out.filter(Boolean).join("\n\n")}\n`;

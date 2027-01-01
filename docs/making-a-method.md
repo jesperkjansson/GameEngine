@@ -68,7 +68,7 @@ What the answers become, in the order they're drawn. The first scene here is whe
 | Value | What it is |
 |---|---|
 | `key` | a short name of its own |
-| `type` | `scene`, `person`, `place`, `item`, `group`, `clue` or `handout` |
+| `type` | `scene`, `hero`, `person`, `place`, `item`, `group`, `clue` or `handout` |
 | `from` | the question whose answer it is. `clues.1` is the second field of `clues`; counting starts at 0 |
 | `title` | what it's called when the answer is skipped, or is too long for a title. Players can see it, so don't say who the villain is |
 | `as` | `"text"` when the answer should always be text under your own title |
