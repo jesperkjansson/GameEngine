@@ -46,8 +46,8 @@ Processor slowed four times, 300 scenes, longest step in ms:
 
 **Produces:** `wood, paper, card, card-on, tile, tile-on, button, button-main` by day and night. Cut at: paper 16, card 10, tile 6, button 4. `readPng(path): { width; height; at(x, y): [r, g, b, a] }`
 
-- [ ] Test: every piece exists by day and night; all of them together are under 60 KB; the middle of each, when laid beside itself, has no row or column that differs from its neighbours more than those inside do (no seam); corners outside the cut are see-through only at the very edge. Run `npx vitest run --project styles` → FAIL, no such file.
-- [ ] Draw them. Run → PASS. Look at them at 3 times the size. Commit.
+- [x] Test: every piece exists by day and night; all of them together are under 60 KB; the middle of each, when laid beside itself, has no row or column that differs from its neighbours more than those inside do (no seam); corners outside the cut are see-through only at the very edge. Run `npx vitest run --project styles` → FAIL, no such file.
+- [x] Draw them. Run → PASS. Look at them at 3 times the size. Commit.
 
 ### Task 2: A style with a material
 
@@ -55,8 +55,8 @@ Processor slowed four times, 300 scenes, longest step in ms:
 
 **Produces:** `Style` has `material?: "table"`, `table?: Colours`, `night?: { colour: Colours; table: Colours }`. `styleToCss(style, night?: boolean)` gives `--gme-ink` and the rest as they are on the table, and the same as `--gme-paper-ink` and `--gme-table-ink`. `coloursOf(style, night?)` → `{ paper: Colours; table: Colours }`.
 
-- [ ] Tests: a made-up material is refused; a colour in `table` or `night` is held to the same as others; without `table`, the two sets are the same; night of a style without one is its day; `problems` looks at both sets by day and night; ink, soft and secret on every colour that covers more than 2% of the middle of their picture is at least 4.5. → FAIL.
-- [ ] Make it. Pixel's text font is Pixelbasel, whose letters the test reads from its own file. → PASS. Commit.
+- [x] Tests: a made-up material is refused; a colour in `table` or `night` is held to the same as others; without `table`, the two sets are the same; night of a style without one is its day; `problems` looks at both sets by day and night; ink, soft and secret on every colour that covers more than 2% of the middle of their picture is at least 4.5. → FAIL.
+- [x] Make it. Pixel's text font is Pixelbasel, whose letters the test reads from its own file. → PASS. Commit.
 
 ### Task 3: Surfaces
 
@@ -64,13 +64,13 @@ Processor slowed four times, 300 scenes, longest step in ms:
 
 **Produces:** `<Surface kind="paper" | "card" | "tile" as? selected? className?>`, and `surface.paper` etc. for components that are one themselves. `StyleRoot` has `night?: boolean`, and is the wood.
 
-- [ ] Stories, run in every style: a word on the table, on paper on the table, and on a card on that paper, each has the ink of what it lies on; a selected card is told apart without colour (its `data-selected`); a card 241.5 points wide has no see-through point in its middle row. → FAIL.
-- [ ] Make them. In a style with no material a surface is today's frame. → PASS in `ui-paper`, `ui-pixel` and the seven others. Commit.
+- [x] Stories, run in every style: a word on the table, on paper on the table, and on a card on that paper, each has the ink of what it lies on; a selected card is told apart without colour (its `data-selected`); a card 241.5 points wide has no see-through point in its middle row. → FAIL.
+- [x] Make them. In a style with no material a surface is today's frame. → PASS in `ui-paper`, `ui-pixel` and the seven others. Commit.
 
 ### Task 4: The app on the table, and its speed kept
 
 **Files:** Modify `Page`, `Board`, `Story`, `People`, `ScenePage` styles; create `apps/web/e2e/speed.spec.ts`
 
-- [ ] Test: with 300 scenes in Pixel and the processor slowed four times, moving the board, zooming, and opening a scene have no step over 100 ms (the middle one of three tries). Look at it fail by adding a step of 150 ms by hand, then take that away.
-- [ ] Scene, people, outline and questions lie on paper; the board on wood. All browser tests pass in both sizes, in two halves.
-- [ ] Screens of every page in Pixel by day and night, and one in each other look compared with before. Commit, push, show.
+- [x] Test: with 300 scenes in Pixel and the processor slowed four times, moving the board, zooming, and opening a scene have no step over 100 ms (the middle one of three tries). Look at it fail by adding a step of 150 ms by hand, then take that away.
+- [x] Scene, people, outline and questions lie on paper; the board on wood. All browser tests pass in both sizes, in two halves.
+- [x] Screens of every page in Pixel by day and night, and one in each other look compared with before. Commit, push, show.

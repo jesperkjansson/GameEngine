@@ -15,7 +15,7 @@ Opening the engine should feel like sitting down at a table where a game is alre
 **Chosen by the project's owner, 1 January 2027**
 - "Things on a table", for all four parts: the first page and new campaigns, people and places, story and board, sheets and dice.
 - The Pixel look first, rich all the way through. The other looks get graphics that suit them afterwards.
-- The art of Miracles & magicians is reused: portraits, items, rooms, landscapes and dice. Elias's peoples stay out.
+- The art of Miracles & magicians is reused: portraits, items, rooms, landscapes and dice. The peoples of its own world stay out.
 - Things move where something happens, and not otherwise.
 - The new interface comes before the map maker.
 - Eight additions: play mode, showing the players, peeking at a card, a night table and text size, dragging people into scenes, session notes, turn order, and print.
@@ -120,7 +120,7 @@ Look also has what belongs to the person and not the campaign, kept in the brows
 | Places | about 30 rooms and landscapes | Miracles & magicians |
 | Emblems for covers | about 60 | game-icons.net, CC BY 3.0, credited |
 
-- **Left out:** Pinkies, Flautists, Dreamers, Wandering wood and Horse folk, the game's ready-made heroes, and any picture that shows them or a place only found in Elias's world. Names from his world are given plain ones.
+- **Left out:** the peoples made up for that game, its ready-made heroes, and any picture that shows them or a place only found in its world. Names from its world are given plain ones. The owner has the list.
 - Before anything is released, the owner gets one sheet with every picture that goes in, to strike from.
 - The pictures are credited as in Miracles & magicians.
 - Each picture has words, such as *smith, forge, craft*. A new card's picture is the one whose words fit the name, and otherwise one of the right kind. It's a list of words, with no AI.

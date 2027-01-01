@@ -63,7 +63,7 @@ Order, smallest first, because each tests something new:
 4. **Blades in the Dark:** dice pools, clocks, a shared crew sheet.
 5. **D&D 5e:** by far the largest; ready-made data exists.
 
-The Miracles & magicians rules can become a rule set too, but only if Elias agrees.
+The Miracles & magicians rules can become a rule set too, but only if the author of its world agrees.
 
 ## Styles as data
 
