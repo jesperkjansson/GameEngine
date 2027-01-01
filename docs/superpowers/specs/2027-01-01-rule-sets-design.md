@@ -1,6 +1,6 @@
 # Rule sets, character sheets and dice
 
-**Status:** draft, waiting for approval. Continues [the engine's design](2026-12-29-gamemaster-engine-design.md).
+**Status:** approved 1 January 2027. Continues [the engine's design](2026-12-29-gamemaster-engine-design.md).
 
 ## Intent
 
