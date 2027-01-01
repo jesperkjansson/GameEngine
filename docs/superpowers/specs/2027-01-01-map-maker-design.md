@@ -1,6 +1,6 @@
 # The map maker
 
-**Status:** waiting for approval. Built after the rule sets. Continues [the engine's design](2026-12-29-gamemaster-engine-design.md).
+**Status:** approved 1 January 2027. Built after the rule sets. Continues [the engine's design](2026-12-29-gamemaster-engine-design.md).
 
 ## Intent
 
