@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { blank } from "./blank";
 import { checkRules } from "./check";
 import { throwDice, type Scope } from "./dice";
-import { partsOf, readRules, type RollPart, type Rules, type Values } from "./format";
+import { partsOf, readRules, rowsOf, type RollPart, type Rules, type Values } from "./format";
 import { CREDITS } from "./credits";
 import { SETS, loadSet } from "./sets";
-import { rowsOf, show } from "./sheet";
+import { show } from "./sheet";
 
 const files = readdirSync(`${import.meta.dirname}/sets`).map((f) => f.replace(".json", ""));
 const raw = (id: string) => JSON.parse(readFileSync(`${import.meta.dirname}/sets/${id}.json`, "utf8")) as Rules;

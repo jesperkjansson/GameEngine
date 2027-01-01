@@ -1,6 +1,6 @@
 import { startOf } from "./blank";
 import { parse, work, type Got, type Parsed, type Worked } from "./formula";
-import { LIMITS, partsOf, type Cell, type List, type Part, type Row, type Sheet, type Value, type Values } from "./format";
+import { LIMITS, partsOf, rowsOf, type Cell, type List, type Part, type Row, type Sheet, type Value, type Values } from "./format";
 
 /** What is filled in on a sheet, and what follows from it. */
 
@@ -18,10 +18,6 @@ export type Place = { list: string; row: string };
 const own = <T>(all: Record<string, T>, id: string): T | undefined => (Object.hasOwn(all, id) ? all[id] : undefined);
 const numberIn = (values: Values, id: string) => { const v = own(values, id); return typeof v === "number" ? v : undefined; };
 export const textOf = (values: Values, id: string): string => { const v = own(values, id); return typeof v === "string" ? v : ""; };
-export const rowsOf = (values: Values, id: string): Row[] => {
-  const v = own(values, id);
-  return Array.isArray(v) ? v.filter((r): r is Row => typeof r === "object") : [];
-};
 /** What is ticked, as places among the options; each once, and only those there are. */
 export const chosenOf = (values: Values, part: { id: string; options: string[] }): number[] => {
   const v = own(values, part.id);

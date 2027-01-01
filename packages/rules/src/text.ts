@@ -1,6 +1,6 @@
 import { wordFor } from "./dice";
-import type { Cell, Row, Sheet, Values } from "./format";
-import { chosenOf, rowsOf, show, textOf, type Shown } from "./sheet";
+import { rowsOf, type Cell, type Row, type Sheet, type Values } from "./format";
+import { chosenOf, show, textOf, type Shown } from "./sheet";
 
 /** What can't be worked out. */
 export const NOTHING = "–";

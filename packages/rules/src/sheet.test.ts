@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Part } from "./format";
+import { rowsOf, type Part } from "./format";
 import { blank } from "./blank";
-import { addRow, chosenOf, removeRow, rowsOf, setValue, show, textOf } from "./sheet";
+import { addRow, chosenOf, removeRow, setValue, show, textOf } from "./sheet";
 import { part, sheetWith, small } from "./testing";
 
 const sheet = small().sheets[0]!;

@@ -1,4 +1,5 @@
-import { blank, rowsOf, type Cell, type Part, type Rules, type Sheet, type Value, type Values } from "@gme/rules";
+import { blank } from "@gme/rules/blank";
+import { rowsOf, type Cell, type Part, type Rules, type Sheet, type Value, type Values } from "@gme/rules/format";
 import { own, type Campaign, type Entity, type Id, type Sheets } from "./campaign";
 
 /**

@@ -129,4 +129,9 @@ export function readRules(data: unknown): ReadRules {
   }
 }
 
+/** Here, and not with the rest about sheets, so that a campaign can be read without the formulas. */
+export const rowsOf = (values: Values, id: string): Row[] => {
+  const v = Object.hasOwn(values, id) ? values[id] : undefined;
+  return Array.isArray(v) ? v.filter((r): r is Row => typeof r === "object") : [];
+};
 export const partsOf = (s: Sheet): Part[] => s.sections.flatMap((section) => section.parts);

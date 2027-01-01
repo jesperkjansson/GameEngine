@@ -198,6 +198,7 @@ test("a list with its columns, and another kind of sheet", async ({ page }) => {
 
 for (const game of ["fifth", "blades"] as const)
   test(`every part of ${game} opens on a small phone, and can be read by everyone`, async ({ page }) => {
+    test.slow(); // some forty looks at the whole page
     await page.setViewportSize({ width: 320, height: 700 });
     await sheetFor(page, game);
     await edit(page);
