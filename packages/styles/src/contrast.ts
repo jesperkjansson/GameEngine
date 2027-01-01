@@ -1,4 +1,4 @@
-import type { Style } from "./style";
+import { coloursOf, type Colours, type Style } from "./style";
 
 function channels(hex: string): number[] {
   const full = hex.length === 4 ? [...hex.slice(1)].map((ch) => ch + ch).join("") : hex.slice(1);
@@ -17,7 +17,16 @@ export function contrast(a: string, b: string): number {
 }
 
 /** What can't be read well enough: words need 4.5, frames need 3 (WCAG 2.2, AA). */
-export function problems({ colour: c }: Style): { pair: string; ratio: number }[] {
+export function problems(s: Style): { pair: string; ratio: number }[] {
+  const day = coloursOf(s), night = coloursOf(s, true);
+  return [
+    ...within(day.paper, ""),
+    ...(s.table ? within(day.table, ", on the table") : []),
+    ...(s.night ? [...within(night.paper, ", by night"), ...within(night.table, ", on the table by night")] : []),
+  ];
+}
+
+function within(c: Colours, where: string): { pair: string; ratio: number }[] {
   const pairs: [string, string, string, number][] = [
     ...(["ink", "soft", "secret"] as const).flatMap((word) =>
       (["ground", "sheet"] as const).map((on): [string, string, string, number] => [`${word} on ${on}`, c[word], c[on], 4.5]),
@@ -27,5 +36,5 @@ export function problems({ colour: c }: Style): { pair: string; ratio: number }[
     ["line on sheet", c.line, c.sheet, 3],
     ["mark on ground", c.mark, c.ground, 3],
   ];
-  return pairs.map(([pair, a, b, least]) => ({ pair, ratio: contrast(a, b), least })).filter((p) => p.ratio < p.least).map(({ pair, ratio }) => ({ pair, ratio }));
+  return pairs.map(([pair, a, b, least]) => ({ pair, ratio: contrast(a, b), least })).filter((p) => p.ratio < p.least).map(({ pair, ratio }) => ({ pair: pair + where, ratio }));
 }

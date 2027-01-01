@@ -19,3 +19,11 @@
 @import "@fontsource/andika/700.css";
 @import "@fontsource/fredoka/400.css";
 @import "@fontsource/fredoka/700.css";
+
+/* By GGBotNet (OFL-1.1, see fonts/Pixelbasel-OFL.txt). It has one weight; a bold made up from it would smear the pixels. */
+@font-face {
+  font-family: Pixelbasel;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./fonts/Pixelbasel.woff2") format("woff2");
+}

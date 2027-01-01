@@ -2,7 +2,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { STYLES, contrast, paper, parseStyle, problems, styleToCss } from "./index";
+import { PNG } from "pngjs";
+import { STYLES, coloursOf, contrast, paper, parseStyle, pixel, problems, styleToCss } from "./index";
+import { CUTS } from "./testing";
 
 const change = (edit: (s: ReturnType<typeof structuredClone<typeof paper>>) => void) => {
   const s = structuredClone(paper);
@@ -20,7 +22,13 @@ it("has blank paper first, and eight more", () =>
 
 describe("every font a style names", () => {
   const find = createRequire(import.meta.url), fonts = readFileSync(join(import.meta.dirname, "../fonts.css"), "utf8");
-  const named = STYLES.flatMap((s) => [...new Set([s.type.text, s.type.title])].map((font) => [font, s] as const));
+  it("has Pixelbasel, its licence, and its letters", () => {
+    const folder = join(import.meta.dirname, "../fonts");
+    expect(fonts).toContain('url("./fonts/Pixelbasel.woff2")');
+    expect(readFileSync(join(folder, "Pixelbasel-OFL.txt"), "utf8")).toContain("SIL OPEN FONT LICENSE Version 1.1");
+    expect(pixel.credits.find((c) => c.what === "The font Pixelbasel")?.licence).toBe("OFL-1.1");
+  });
+  const named = STYLES.flatMap((s) => [...new Set([s.type.text, s.type.title])].filter((font) => font !== "Pixelbasel").map((font) => [font, s] as const));
   it.each(named)("%s comes with the engine, is free to pass on, and can write in many languages", (font, style) => {
     const folder = dirname(find.resolve(`@fontsource/${font.toLowerCase().replaceAll(" ", "-")}/package.json`));
     const name = `@fontsource/${font.toLowerCase().replaceAll(" ", "-")}`;
@@ -90,4 +98,50 @@ it("draws by hand only where the style asks for it", () => {
   expect(styleToCss(paper)["--gme-hand-x"]).toMatch(/^url\("data:image\/svg\+xml,/);
   expect(styleToCss({ ...paper, line: { width: 1.5, wobble: 0 } })["--gme-hand-x"]).not.toContain("url");
   expect(styleToCss(STYLES[1]!)["--gme-hand-x"]).not.toContain("url");
+});
+
+describe("a style with a material", () => {
+  const made = (edit: (s: Record<string, unknown>) => void) => { const s = structuredClone(pixel) as unknown as Record<string, unknown>; edit(s); return parseStyle(s); };
+  it("can only name one that comes with the engine", () => {
+    expect(made(() => {}).ok).toBe(true);
+    expect(made((s) => { s["material"] = "https://x.example/wood.png"; })).toMatchObject({ ok: false, reason: expect.stringContaining("material") });
+  });
+  it("is held to the same in every set of colours", () => {
+    const bad = { ...pixel.colour, ink: "url(https://x.example/a)" };
+    expect(made((s) => { s["table"] = bad; }).ok).toBe(false);
+    expect(made((s) => { s["night"] = { colour: bad, table: pixel.colour }; }).ok).toBe(false);
+  });
+  it("has one set of colours for the table and one for paper", () => {
+    const css = styleToCss(pixel);
+    expect(css["--gme-ink"]).toBe(pixel.table!.ink);
+    expect(css["--gme-table-ink"]).toBe(pixel.table!.ink);
+    expect(css["--gme-paper-ink"]).toBe(pixel.colour.ink);
+    expect(styleToCss(pixel, true)["--gme-paper-ink"]).toBe(pixel.night!.colour.ink);
+  });
+  it("is the same on both, and by night, when it says no more", () => {
+    expect(coloursOf(paper)).toEqual({ paper: paper.colour, table: paper.colour });
+    expect(styleToCss(paper, true)).toEqual(styleToCss(paper));
+  });
+  it("says what is hard to read in each set", () => {
+    const pale = { ...pixel, night: { ...pixel.night!, table: { ...pixel.night!.table, soft: pixel.night!.table.ground } } };
+    expect(problems(pale).map((p) => p.pair)).toContain("soft on ground, on the table by night");
+  });
+
+  /** Colours that cover more than 2% of a piece, inside its cut. */
+  function seen(piece: keyof typeof CUTS, when: string) {
+    const png = PNG.sync.read(readFileSync(join(import.meta.dirname, `../materials/table/${when}/${piece}.png`))), cut = CUTS[piece], count = new Map<string, number>();
+    for (let y = cut; y < png.height - cut; y++) for (let x = cut; x < png.width - cut; x++) {
+      const i = (y * png.width + x) * 4, hex = `#${png.data.subarray(i, i + 3).toString("hex")}`;
+      count.set(hex, (count.get(hex) ?? 0) + 1);
+    }
+    const all = (png.width - cut * 2) * (png.height - cut * 2);
+    return [...count].filter(([, n]) => n > all * 0.02).map(([hex]) => hex);
+  }
+  it.each(["day", "night"])("can be read on the finished pictures by %s", (when) => {
+    const { paper: onPaper, table } = coloursOf(pixel, when === "night");
+    const hard = ([["wood", table, ["ink", "soft", "secret"]], ["paper", onPaper, ["ink", "soft", "secret"]], ["card", onPaper, ["ink", "soft", "secret"]], ["card-on", onPaper, ["ink", "soft", "secret"]], ["tile", table, ["ink", "soft"]], ["tile-on", table, ["ink"]], ["button", table, ["ink"]], ["button-main", table, ["ink"]]] as const)
+      .flatMap(([piece, colours, words]) => seen(piece, when).flatMap((on) => words.map((word) => ({ word, piece, on, ratio: contrast(colours[word], on) }))))
+      .filter((x) => x.ratio < 4.5);
+    expect(hard).toEqual([]);
+  });
 });

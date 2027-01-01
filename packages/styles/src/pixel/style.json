@@ -1,13 +1,20 @@
 {
   "id": "pixel",
   "name": "Pixel",
-  "colour": { "ground": "#1c1512", "sheet": "#2b1f19", "ink": "#f3e3c4", "soft": "#c3a983", "line": "#d99a3d", "faint": "#6b4a2c", "mark": "#e8a83f", "onMark": "#1c1512", "secret": "#e58a72" },
-  "type": { "text": "Pixelify Sans", "title": "Pixelify Sans", "size": 16 },
+  "material": "table",
+  "colour": { "ground": "#e8d5ae", "sheet": "#f3e4c4", "ink": "#33261a", "soft": "#5f4a30", "line": "#6a5337", "faint": "#c9ad7c", "mark": "#86211d", "onMark": "#faf1dc", "secret": "#86211d" },
+  "table": { "ground": "#33221a", "sheet": "#33261a", "ink": "#f3e4c4", "soft": "#dcc496", "line": "#b38257", "faint": "#84583a", "mark": "#efc95a", "onMark": "#1e1410", "secret": "#f6c3b1" },
+  "night": {
+    "colour": { "ground": "#2a1b14", "sheet": "#33261a", "ink": "#f3e4c4", "soft": "#dcc496", "line": "#b38257", "faint": "#6a5337", "mark": "#efc95a", "onMark": "#1e1410", "secret": "#f0b09c" },
+    "table": { "ground": "#1e1410", "sheet": "#2a1b14", "ink": "#e8d5ae", "soft": "#c9ad7c", "line": "#9b6b46", "faint": "#5a3a27", "mark": "#d3a232", "onMark": "#1e1410", "secret": "#e8a590" }
+  },
+  "type": { "text": "Pixelbasel", "title": "Pixelify Sans", "size": 18 },
   "line": { "width": 3, "wobble": 0 },
   "corner": { "kind": "stepped", "size": 6 },
-  "grid": "dots",
+  "grid": "none",
   "motion": { "ms": 160, "steps": 4 },
   "credits": [
-    { "what": "The font Pixelify Sans", "author": "Stefie Justprince", "source": "https://fontsource.org/fonts/pixelify-sans", "licence": "OFL-1.1" }
+    { "what": "The font Pixelify Sans", "author": "Stefie Justprince", "source": "https://fontsource.org/fonts/pixelify-sans", "licence": "OFL-1.1" },
+    { "what": "The font Pixelbasel", "author": "GGBotNet", "source": "https://www.dafont.com/pixelbasel.font", "licence": "OFL-1.1" }
   ]
 }

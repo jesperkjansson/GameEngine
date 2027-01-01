@@ -1,4 +1,4 @@
-import type { Style } from "./style";
+import { coloursOf, type Colours, type Style } from "./style";
 
 type Vars = Record<`--gme-${string}`, string>;
 
@@ -53,18 +53,17 @@ function hand({ line: { width, wobble }, corner: { kind } }: Style): Vars {
   };
 }
 
-/** A style as the values every component reads. The only way looks reach the page. */
-export function styleToCss(s: Style): Vars {
+const NAMES = { ground: "ground", sheet: "sheet", ink: "ink", soft: "soft", line: "line-colour", faint: "faint", mark: "mark", onMark: "on-mark", secret: "secret" } as const satisfies Record<keyof Colours, string>;
+const named = (before: string, colours: Colours): Vars =>
+  Object.fromEntries(Object.entries(NAMES).map(([key, name]) => [`--gme-${before}${name}`, full(colours[key as keyof Colours])]));
+
+/** A style as the values every component reads. The only way looks reach the page. A surface puts its own set in the plain names. */
+export function styleToCss(s: Style, night = false): Vars {
+  const { paper, table } = coloursOf(s, night);
   return {
-    "--gme-ground": full(s.colour.ground),
-    "--gme-sheet": full(s.colour.sheet),
-    "--gme-ink": full(s.colour.ink),
-    "--gme-soft": full(s.colour.soft),
-    "--gme-line-colour": full(s.colour.line),
-    "--gme-faint": full(s.colour.faint),
-    "--gme-mark": full(s.colour.mark),
-    "--gme-on-mark": full(s.colour.onMark),
-    "--gme-secret": full(s.colour.secret),
+    ...named("", table),
+    ...named("table-", table),
+    ...named("paper-", paper),
     "--gme-font-text": `"${s.type.text}", system-ui, sans-serif`,
     "--gme-font-title": `"${s.type.title}", system-ui, sans-serif`,
     "--gme-size": `${s.type.size / 16}rem`,
