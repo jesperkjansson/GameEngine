@@ -37,13 +37,14 @@ export function TextEditor({ label, placeholder, value, onChange, place }: Props
   });
   const on = useEditorState({
     editor,
+    // There is none for a moment, while the page comes to life.
     selector: ({ editor: e }) => ({
-      empty: e.isEmpty,
-      bold: e.isActive("bold"),
-      italic: e.isActive("italic"),
-      heading: e.isActive("heading"),
-      list: e.isActive("bulletList"),
-      secret: e.isActive("secret"),
+      empty: !!e?.isEmpty,
+      bold: !!e?.isActive("bold"),
+      italic: !!e?.isActive("italic"),
+      heading: !!e?.isActive("heading"),
+      list: !!e?.isActive("bulletList"),
+      secret: !!e?.isActive("secret"),
     }),
   });
 

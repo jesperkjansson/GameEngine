@@ -16,8 +16,8 @@ export function SuggestList({ suggest, editor }: { suggest: Suggest; editor: Edi
 
   // The cursor stays in the text; this tells a screen reader which name is at hand.
   useEffect(() => {
-    const text = editor.view.dom;
     if (!open) return;
+    const text = editor.view.dom;
     text.setAttribute("aria-controls", id);
     text.setAttribute("aria-activedescendant", `${id}-${at}`);
     document.getElementById(`${id}-${at}`)?.scrollIntoView({ block: "nearest" });
