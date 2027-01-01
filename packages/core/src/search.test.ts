@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { newCampaign, type Doc } from "./campaign";
-import { addEntity, addIdea, addScene, editScene } from "./ops";
+import { addEntity, addIdea, addScene, editEntity, editScene } from "./ops";
 import { search } from "./search";
 
 const doc = (text: string): Doc => ({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text }] }] });
@@ -29,3 +29,10 @@ it("needs every word, in any order", () => {
 });
 it("finds nothing for nothing", () => expect(search(campaign(), "  ")).toEqual([]));
 it("keeps to the limit", () => expect(search(campaign(), "lantern", 1)).toHaveLength(1));
+it("knows people in a text by the name they have now", () => {
+  const made = addEntity(campaign(), "person", "Ingrid"), c = made.campaign;
+  const first = c.chapters[0]!.sceneIds[0]!;
+  const now = editEntity(editScene(c, first, { body: { type: "doc", content: [{ type: "paragraph", content: [{ type: "mention", attrs: { id: made.id, label: "Ingrid" } }, { type: "text", text: " waits" }] }] } }), made.id, { name: "Astrid" });
+  expect(search(now, "astrid waits")).toMatchObject([{ id: first, extract: "Astrid waits" }]);
+  expect(search(now, "ingrid")).toEqual([]);
+});

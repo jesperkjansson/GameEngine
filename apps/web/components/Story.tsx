@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import dynamic from "next/dynamic";
+import { own } from "@gme/core";
 import { Button } from "@gme/ui";
 import { useAddress } from "@/lib/address";
 import { t } from "@/lib/i18n";
@@ -14,10 +15,9 @@ import s from "./Story.module.css";
 const Board = dynamic(() => import("./Board").then((m) => m.Board), { ssr: false });
 
 export function Story() {
-  const { scene } = useAddress();
-  const open = useCampaign((c) => (scene && c.campaign!.scenes[scene] ? scene : null));
+  const { scene, view, go } = useAddress();
+  const open = useCampaign((c) => (own(c.campaign!.scenes, scene) ? scene : null));
   const narrow = useNarrow();
-  const [view, setView] = useState<"outline" | "board">("outline");
 
   // Sooner or later a scene is opened; the editor is fetched once the page is there.
   useEffect(() => {
@@ -30,7 +30,7 @@ export function Story() {
     return (
       <>
         <div className={s.switch}>
-          {(["outline", "board"] as const).map((v) => <Button key={v} kind="quiet" pressed={view === v} onPress={() => setView(v)}>{t(v)}</Button>)}
+          {(["outline", "board"] as const).map((v) => <Button key={v} kind="quiet" pressed={view === v} onPress={() => go({ view: v === "board" ? v : null }, "replace")}>{t(v)}</Button>)}
         </div>
         {view === "outline" ? <Outline /> : <div className={s.tall}><Board /></div>}
       </>

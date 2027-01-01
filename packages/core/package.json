@@ -2,6 +2,7 @@
   "name": "@gme/core",
   "version": "0.1.0",
   "private": true,
+  "sideEffects": false,
   "license": "Unlicense",
   "type": "module",
   "exports": { ".": "./src/index.ts" },

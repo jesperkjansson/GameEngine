@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import { addLink, addScene, editLink, editScene, mentionsIn, removeLink, type Id } from "@gme/core";
+import { addLink, addScene, editLink, editScene, mentionsIn, own, removeLink, type Id } from "@gme/core";
 import { Button, IconButton, Row, Select, TextField } from "@gme/ui";
 import { useAddress } from "@/lib/address";
 import { takeFresh } from "@/lib/fresh";
@@ -39,7 +39,7 @@ export function ScenePage({ id }: { id: Id }) {
 function InHere({ id }: { id: Id }) {
   const campaign = useCampaign((c) => c.campaign)!;
   const { go } = useAddress();
-  const here = mentionsIn(campaign.scenes[id]!.body).flatMap((who) => campaign.entities[who] ?? []);
+  const here = mentionsIn(campaign.scenes[id]!.body).flatMap((who) => own(campaign.entities, who) ?? []);
   if (!here.length) return null;
   return (
     <div>

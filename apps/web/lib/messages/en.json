@@ -157,5 +157,8 @@
   "credits.style": "In the style {name}",
   "credits.by": "by {author}, {licence}",
   "credits.code": "Built with",
-  "credits.codeAbout": "Open source packages by many people, each with its licence."
+  "credits.codeAbout": "Open source packages by many people, each with its licence.",
+  "error.title": "This page couldn't be shown",
+  "error.text": "What you have written is still in this browser. Try again, or go back to the list.",
+  "error.again": "Try again"
 }

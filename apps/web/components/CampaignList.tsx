@@ -24,7 +24,7 @@ export function CampaignList() {
 
   const look = () => listCampaigns().then(setAll, () => { setAll([]); setProblem("save.cannotStore"); });
   useEffect(() => void look(), []);
-  const open = (id: string) => router.push(`/c?id=${id}`);
+  const open = (id: string) => router.push(`/c?id=${encodeURIComponent(id)}`);
 
   async function make() {
     const campaign = newCampaign(name?.trim() || t("campaign.untitled"));

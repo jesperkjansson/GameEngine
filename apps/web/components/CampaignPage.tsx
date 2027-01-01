@@ -25,17 +25,24 @@ export function CampaignPage() {
 
   useEffect(() => {
     void open(id);
-    const { flush, refresh } = useCampaign.getState();
-    const seen = () => void (document.hidden ? flush() : refresh());
-    const leaving = () => void flush();
+    const { leave, refresh } = useCampaign.getState();
+    const seen = () => (document.hidden ? leave() : void refresh());
     document.addEventListener("visibilitychange", seen);
-    addEventListener("pagehide", leaving);
+    addEventListener("pagehide", leave);
     return () => {
       document.removeEventListener("visibilitychange", seen);
-      removeEventListener("pagehide", leaving);
-      leaving();
+      removeEventListener("pagehide", leave);
+      leave();
     };
   }, [id, open]);
+
+  const atRisk = status === "cannot-store" || status === "newer-elsewhere";
+  useEffect(() => {
+    if (!atRisk) return;
+    const ask = (e: BeforeUnloadEvent) => e.preventDefault();
+    addEventListener("beforeunload", ask);
+    return () => removeEventListener("beforeunload", ask);
+  }, [atRisk]);
 
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
@@ -88,12 +95,12 @@ function Header() {
   const campaign = useCampaign((c) => c.campaign)!;
   const status = useCampaign((c) => c.status);
   const history = useCampaign((c) => c.history)!;
-  const { change, undo, redo, open, keepAsCopy } = useCampaign.getState();
+  const { change, undo, redo, loadNewer, keepAsCopy } = useCampaign.getState();
 
   async function keep() {
     const copy = await keepAsCopy();
     // `replace`, not `push`: Back shouldn't lead to the campaign that was left.
-    if (copy) window.history.replaceState(null, "", `?id=${copy}`);
+    if (copy) window.history.replaceState(null, "", `?id=${encodeURIComponent(copy)}`);
   }
   return (
     <header className={s.header}>
@@ -118,7 +125,7 @@ function Header() {
       </div>
       {status === "newer-elsewhere" && (
         <div className={s.wide}>
-          <Notice kind="problem" actions={[{ label: t("save.keepMine"), onPress: () => void keep() }, { label: t("save.loadNewer"), onPress: () => void open(campaign.id) }]}>{t("save.newer")}</Notice>
+          <Notice kind="problem" actions={[{ label: t("save.keepMine"), onPress: () => void keep() }, { label: t("save.loadNewer"), onPress: () => void loadNewer() }]}>{t("save.newer")}</Notice>
         </div>
       )}
       {status === "cannot-store" && (

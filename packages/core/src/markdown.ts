@@ -1,5 +1,5 @@
 import type { Campaign, Doc, Kind, Node } from "./campaign";
-import { KINDS } from "./campaign";
+import { KINDS, own } from "./campaign";
 import { mentionId, mentionLabel, playerView } from "./text";
 
 /** A campaign as a text to read or print. */
@@ -18,7 +18,7 @@ export function toMarkdown(campaign: Campaign, whom: "me" | "players"): string {
       .map((node) => {
         if (node.type === "hardBreak") return "  \n";
         const id = mentionId(node);
-        if (id) return escape(c.entities[id]?.name || mentionLabel(node));
+        if (id) return escape(own(c.entities, id)?.name || mentionLabel(node));
         const marks = (node.marks ?? []).map((m) => MARKS[m.type] ?? "");
         return marks.join("") + escape(node.text ?? "") + marks.toReversed().join("");
       })

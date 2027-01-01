@@ -11,7 +11,10 @@ const until = (what: () => unknown) => vi.waitFor(async () => { if (!(await what
 const named = (name: string) => (c: Campaign) => ({ ...c, name });
 const file = (text: string) => new File([text], "x.campaign.json");
 
-beforeEach(() => { closeStorage(); globalThis.indexedDB = new IDBFactory(); });
+const kept = new Map<string, string>();
+vi.stubGlobal("localStorage", { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) });
+beforeEach(() => { closeStorage(); globalThis.indexedDB = new IDBFactory(); kept.clear(); });
+const full = () => vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(() => { throw new DOMException("full", "QuotaExceededError"); });
 afterEach(() => void vi.restoreAllMocks());
 
 async function stored(name = "Skarv") {
@@ -119,4 +122,76 @@ it("refuses files it can't read and leaves the rest alone", async () => {
     expect(await addFromFile(file(text))).toEqual({ ok: false, reason });
   }
   expect(await listCampaigns()).toEqual(before);
+});
+
+it("finds what was written in the last moment before the page was gone", async () => {
+  const c = await stored(), gone = await opened(c);
+  gone.getState().change(named("last words"));
+  full(); // the database didn't make it in time
+  gone.getState().leave(); await gone.getState().flush();
+  vi.restoreAllMocks();
+  const store = await opened(c);
+  expect(store.getState().campaign!.name).toBe("last words");
+  await store.getState().flush();
+  expect((await load(c.id))!.name).toBe("last words");
+  expect(kept.size).toBe(0);
+});
+
+it("leaves nothing behind when it could store after all", async () => {
+  const c = await stored(), store = await opened(c);
+  store.getState().change(named("in time"));
+  store.getState().leave(); await store.getState().flush();
+  expect(kept.size).toBe(0);
+  store.getState().leave();
+  expect(kept.size).toBe(0);
+});
+
+it("doesn't put last words over what another tab has saved since", async () => {
+  const c = await stored(), gone = await opened(c), other = await opened(c);
+  other.getState().change(named("newer")); await other.getState().flush();
+  await wait(5);
+  gone.getState().change(named("last words")); gone.getState().leave(); await gone.getState().flush();
+  const store = await opened(c);
+  expect(store.getState().status).toBe("newer-elsewhere");
+  expect(store.getState().campaign!.name).toBe("last words");
+  await store.getState().loadNewer();
+  expect(store.getState()).toMatchObject({ status: "saved", campaign: { name: "newer" } });
+  expect(kept.size).toBe(0);
+});
+
+it("keeps what couldn't be stored when you leave and come back", async () => {
+  const c = await stored(), other = await stored("Other"), store = await opened(c);
+  full();
+  store.getState().change(named("precious"));
+  await store.getState().open(c.id);
+  expect(store.getState()).toMatchObject({ status: "cannot-store", campaign: { name: "precious" } });
+  store.getState().leave();
+  await store.getState().open(other.id);
+  await store.getState().open(c.id);
+  expect(store.getState().campaign!.name).toBe("precious");
+});
+
+it("goes on saying it can't store until it can", async () => {
+  const c = await stored(), store = await opened(c);
+  full();
+  store.getState().change(named("a")); await store.getState().flush();
+  const said: string[] = [];
+  store.subscribe((s) => said.push(s.status));
+  store.getState().change(named("b")); await store.getState().flush();
+  expect(new Set(said)).toEqual(new Set(["cannot-store"]));
+});
+
+it("forgets a deleted campaign altogether", async () => {
+  const c = await stored(), store = await opened(c);
+  store.getState().change(named("x")); store.getState().leave();
+  await remove(c.id);
+  expect(kept.size).toBe(0);
+});
+
+it("lists the rest when one has a date that can't be", async () => {
+  await stored();
+  await save({ ...newCampaign("odd"), updatedAt: 1e17 }, null);
+  const all = await listCampaigns();
+  expect(all).toHaveLength(2);
+  for (const x of all) expect(() => new Date(x.updatedAt).toISOString()).not.toThrow();
 });

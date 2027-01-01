@@ -8,7 +8,7 @@ A place for game masters to build their stories: scenes, the ways between them, 
 
 - Write a campaign as chapters and scenes, in an outline or on a board with lines between the scenes.
 - Name people, places and things with `@` while you write. Each gets a page of its own that shows where it's named.
-- Mark text only you should see. It's left out when you save a version for the players.
+- Mark text only you should see. It's left out when you save a version for the players, and so are your short notes on scenes and people, loose ideas and what the arrows say.
 - Find any word with Ctrl+K, and undo anything with Ctrl+Z.
 - Choose a style: blank paper or pixel. Or [make your own](docs/making-a-style.md).
 

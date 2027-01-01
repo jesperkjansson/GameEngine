@@ -29,7 +29,8 @@ export type Listed = Pick<Campaign, "id" | "name" | "updatedAt" | "styleId"> & {
 export async function listCampaigns(): Promise<Listed[]> {
   const all = await (await db()).getAll("campaigns");
   return all
-    .map(({ id, name, updatedAt, styleId, scenes }) => ({ id, name, updatedAt, styleId, scenes: Object.keys(scenes ?? {}).length }))
+    // Not checked as a whole, as that takes long; but a date that can't be shown would hide them all.
+    .map(({ id, name, updatedAt, styleId, scenes }) => ({ id, name, updatedAt: Number.isNaN(new Date(updatedAt).getTime()) ? 0 : updatedAt, styleId, scenes: Object.keys(scenes ?? {}).length }))
     .toSorted((a, b) => b.updatedAt - a.updatedAt);
 }
 
@@ -40,6 +41,39 @@ export async function load(id: Id): Promise<Campaign | null> {
 
 export async function remove(id: Id): Promise<void> {
   await (await db()).delete("campaigns", id);
+  forgetUnsaved(id);
+}
+
+/**
+ * The last words before a page goes. The database answers too late for them, so
+ * they're put in the browser's other, smaller storage, which writes at once.
+ * `known`: what the stored campaign may have been last changed, for these to belong on top of it.
+ */
+export type Unsaved = { known: (number | null)[]; campaign: Campaign };
+const unsavedKey = (id: Id) => `gme-unsaved:${id}`;
+
+export function keepUnsaved(unsaved: Unsaved) {
+  try {
+    localStorage.setItem(unsavedKey(unsaved.campaign.id), JSON.stringify(unsaved));
+  } catch {
+    // Full or not allowed. The database may still make it.
+  }
+}
+export function unsavedOf(id: Id): Unsaved | null {
+  try {
+    const { known, campaign } = JSON.parse(localStorage.getItem(unsavedKey(id)) ?? "null") as Unsaved;
+    const read = parseCampaign(campaign);
+    return read.ok && Array.isArray(known) ? { known, campaign: read.campaign } : null;
+  } catch {
+    return null;
+  }
+}
+export function forgetUnsaved(id: Id) {
+  try {
+    localStorage.removeItem(unsavedKey(id));
+  } catch {
+    // Not allowed: then there is nothing there either.
+  }
 }
 
 /** `known` is when the campaign was last changed as far as the writer knows; null for a new one. */

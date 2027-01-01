@@ -74,3 +74,11 @@ it("removing someone leaves the name they have now, not the one they had when wr
   const now = removeEntity(editEntity(c, open, { name: "Ingrid Skarv" }), open);
   expect(plain(now.scenes[tower]!.body)).toContain("Ingrid Skarv is awake.");
 });
+it("gives players no scene's summary, and only the names people have now", () => {
+  const { c, open, tower } = skarv();
+  const now = editEntity(editScene(c, tower, { summary: "Ingrid is the MURDERER" }), open, { name: "Astrid" });
+  const seen = JSON.stringify(playerView(now));
+  expect(seen).not.toContain("MURDERER");
+  expect(seen).toContain("Astrid");
+  expect(seen).not.toContain("Ingrid Moe");
+});

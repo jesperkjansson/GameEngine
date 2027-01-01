@@ -27,8 +27,8 @@ export function search(c: Campaign, query: string, limit = 30): Found[] {
     const at = words.map((w) => folded.indexOf(w)).find((i) => i >= 0);
     (words.every((w) => name.includes(w)) ? named : told).push({ kind, id, title, extract: at === undefined ? text.split("\n")[0]!.slice(0, 90) : around(text, at) });
   };
-  for (const s of Object.values(c.scenes)) look("scene", s.id, s.title, s.summary, plain(s.body));
-  for (const e of Object.values(c.entities)) look(e.kind, e.id, e.name, e.note, plain(e.body));
+  for (const s of Object.values(c.scenes)) look("scene", s.id, s.title, s.summary, plain(s.body, c.entities));
+  for (const e of Object.values(c.entities)) look(e.kind, e.id, e.name, e.note, plain(e.body, c.entities));
   for (const i of c.ideas) look("idea", i.id, i.text, "", "");
   return [...named, ...told].slice(0, limit);
 }

@@ -61,6 +61,9 @@ export function newCampaign(name: string): Campaign {
   };
 }
 
+/** What is kept under `id`. Ids come from files and addresses, and "constructor" is no one's name for a scene. */
+export const own = <T>(all: Record<Id, T>, id: Id | null | undefined): T | undefined => (id != null && Object.hasOwn(all, id) ? all[id] : undefined);
+
 const id = z.string().check(z.minLength(1), z.maxLength(200));
 /** What the editor knows. Anything else would make it drop the whole text, so it's refused at the door. */
 export const NODE_TYPES = ["paragraph", "heading", "text", "hardBreak", "horizontalRule", "bulletList", "orderedList", "listItem", "blockquote", "mention", "secret"] as const;
@@ -75,7 +78,22 @@ const node: z.ZodMiniType<Node> = z.lazy(() =>
     content: z.optional(z.array(node)),
   }),
 );
-const doc = z.object({ type: z.literal("doc"), content: z.array(node) });
+const INLINE = new Set(["text", "hardBreak", "mention"]);
+/** What may be in what, as the editor has it. Text put together in another way it would open as empty, and then store as empty. */
+function fits({ type, text, content = [] }: Node | Doc & { text?: undefined }): boolean {
+  if ((type === "text") !== (text !== undefined)) return false;
+  const all = (ok: (n: Node) => boolean) => content.every((n) => ok(n) && fits(n));
+  const block = (n: Node) => !INLINE.has(n.type) && n.type !== "listItem";
+  switch (type) {
+    case "text": case "hardBreak": case "mention": case "horizontalRule": return content.length === 0;
+    case "paragraph": case "heading": return all((n) => INLINE.has(n.type));
+    case "bulletList": case "orderedList": return content.length > 0 && all((n) => n.type === "listItem");
+    case "listItem": return content[0]?.type === "paragraph" && all(block);
+    case "doc": return all(block);
+    default: return content.length > 0 && all(block);
+  }
+}
+const doc = z.object({ type: z.literal("doc"), content: z.array(node) }).check(z.refine((d) => fits(d)));
 const campaign = z.object({
   format: z.literal("gme-campaign"),
   version: z.literal(1),
@@ -112,22 +130,35 @@ export function parseCampaign(data: unknown): Parsed {
   return result.success ? { ok: true, campaign: mend(result.data) } : { ok: false, reason: "broken" };
 }
 
+/** The year 9999, and a board far larger than anyone's. Past these, dates can't be shown and sums go wrong. */
+const LATEST = Date.UTC(9999, 0), FARTHEST = 1e6;
+const near = (n: number) => Math.max(-FARTHEST, Math.min(FARTHEST, n));
+const written = (d: Doc): Doc => (d.content.length ? d : { type: "doc", content: [{ type: "paragraph" }] });
+
+/** The first keeps its id; others that came with the same get their own. */
+function apart<T extends { id: Id }>(all: T[]): T[] {
+  const seen = new Set<Id>();
+  return all.map((x) => (seen.has(x.id) ? { ...x, id: newId() } : (seen.add(x.id), x)));
+}
+
 function mend(c: Campaign): Campaign {
   const has = (sceneId: Id) => Object.hasOwn(c.scenes, sceneId);
   const placed = new Set<Id>();
-  const chapters = c.chapters.map((chapter) => ({
+  const chapters = apart(c.chapters).map((chapter) => ({
     ...chapter,
     sceneIds: chapter.sceneIds.filter((s) => has(s) && !placed.has(s) && placed.add(s)),
   }));
   if (chapters.length === 0) chapters.push({ id: newId(), title: "", sceneIds: [] });
   chapters[0]!.sceneIds.push(...Object.keys(c.scenes).filter((s) => !placed.has(s)));
-  const keyed = <T extends { id: Id }>(all: Record<Id, T>) =>
-    Object.fromEntries(Object.entries(all).map(([key, value]) => [key, { ...value, id: key }]));
+  const keyed = <T extends { id: Id; body: Doc }>(all: Record<Id, T>, and = (x: T) => x) =>
+    Object.fromEntries(Object.entries(all).map(([key, value]) => [key, and({ ...value, id: key, body: written(value.body) })]));
   return {
     ...c,
+    updatedAt: c.updatedAt >= 0 && c.updatedAt <= LATEST ? c.updatedAt : Date.now(),
     chapters,
-    scenes: keyed(c.scenes),
+    scenes: keyed(c.scenes, (s) => ({ ...s, at: { x: near(s.at.x), y: near(s.at.y) } })),
     entities: keyed(c.entities),
-    links: c.links.filter((l) => has(l.from) && has(l.to) && l.from !== l.to),
+    links: apart(c.links.filter((l) => has(l.from) && has(l.to) && l.from !== l.to)),
+    ideas: apart(c.ideas),
   };
 }

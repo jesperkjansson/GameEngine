@@ -48,9 +48,8 @@ export function Outline() {
   const next = useRef<Id | null>(null);
   useEffect(() => {
     const field = next.current && fields.current.get(next.current);
-    if (!field) return;
-    next.current = null;
-    field.focus();
+    next.current = null; // now or not at all: later, someone may be writing elsewhere
+    if (field) field.focus();
   });
 
   const add = useCallback((chapterId: Id, after?: Id) => {
@@ -79,8 +78,11 @@ export function Outline() {
       else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
         const by = e.key === "ArrowUp" ? -1 : 1;
         if (e.altKey) {
-          next.current = id;
-          change((x) => step(x, id, by));
+          const moved = step(c, id, by);
+          if (moved !== c) {
+            next.current = id;
+            change(() => moved);
+          }
         } else fields.current.get(order[at + by] ?? "")?.focus();
       } else if (e.key === "Backspace" && order.length > 1 && isBare(c, id)) {
         next.current = order[at - 1] ?? order[at + 1]!;

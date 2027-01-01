@@ -6,7 +6,7 @@ import {
 } from "@xyflow/react";
 import "@xyflow/react/dist/base.css";
 import { Maximize, Plus, X, ZoomIn, ZoomOut } from "lucide-react";
-import { KINDS, addLink, addScene, editLink, editScene, mentionsIn, removeLink, removeScene, secretsIn, type Campaign, type Id } from "@gme/core";
+import { KINDS, addLink, addScene, editLink, editScene, mentionsIn, own, removeLink, removeScene, secretsIn, type Campaign, type Id } from "@gme/core";
 import { styleById } from "@gme/styles";
 import { Button, Card, IconButton, TextField } from "@gme/ui";
 import { useAddress } from "@/lib/address";
@@ -23,7 +23,7 @@ const STEP = 20;
 /** "2 people, 1 clue, 1 secret" */
 function contents(c: Campaign, id: Id): string {
   const body = c.scenes[id]!.body, secrets = secretsIn(body);
-  const kinds = mentionsIn(body).map((who) => c.entities[who]?.kind);
+  const kinds = mentionsIn(body).map((who) => own(c.entities, who)?.kind);
   const counts = KINDS.map((kind) => [kind, kinds.filter((k) => k === kind).length] as const).filter(([, n]) => n);
   return list([...counts.map(([kind, n]) => tn(`count.${kind}`, n)), ...(secrets ? [tn("count.secret", secrets)] : [])]);
 }

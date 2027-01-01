@@ -1,0 +1,14 @@
+.main {
+  display: grid;
+  gap: 1.2em;
+  justify-items: start;
+  max-width: 40em;
+  margin: 0 auto;
+  padding: 1.5em;
+  font: 1em/1.5 system-ui, sans-serif;
+}
+.main button {
+  min-height: 44px;
+  padding: 0 1em;
+  font: inherit;
+}

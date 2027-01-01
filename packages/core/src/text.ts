@@ -1,4 +1,4 @@
-import type { Campaign, Doc, Id, Node } from "./campaign";
+import { own, type Campaign, type Doc, type Id, type Node } from "./campaign";
 
 /**
  * Text, with two things of our own in it:
@@ -27,11 +27,12 @@ function rewrite(nodes: Node[], change: (node: Node) => Node | null): Node[] {
   });
 }
 
-/** The words alone, a line for each paragraph. */
-export function plain(doc: Doc): string {
+/** The words alone, a line for each paragraph. People have the name they have in `who`, or else the one that was written. */
+export function plain(doc: Doc, who: Campaign["entities"] = {}): string {
+  const name = (node: Node) => own(who, mentionId(node))?.name || mentionLabel(node);
   const lines = (nodes: Node[]): string =>
     nodes.reduce((all, node) => {
-      const text = node.type === "hardBreak" ? "\n" : (node.text ?? (node.type === "mention" ? mentionLabel(node) : lines(node.content ?? [])));
+      const text = node.type === "hardBreak" ? "\n" : (node.text ?? (node.type === "mention" ? name(node) : lines(node.content ?? [])));
       return all && text && BLOCKS.has(node.type) ? `${all}\n${text}` : all + text;
     }, "");
   return lines(doc.content);
@@ -70,18 +71,26 @@ export function unmention(doc: Doc, id: Id, name?: string): Doc {
 }
 
 /**
- * The campaign as players may see it. Out go secrets, the game master's notes,
- * loose ideas, what the arrows say, and everyone who is only named in what
+ * The campaign as players may see it. Out go secrets, the game master's notes
+ * and summaries, loose ideas, what the arrows say, and everyone who is only named in what
  * was taken out. Anything new in a campaign is hidden here until it is let through.
  */
 export function playerView(c: Campaign): Campaign {
-  const scenes = Object.fromEntries(Object.entries(c.scenes).map(([id, scene]) => [id, { ...scene, body: withoutSecrets(scene.body) }]));
+  /** Names as they are now: a name someone had before can be a secret too. */
+  const open = (doc: Doc): Doc => ({
+    type: "doc",
+    content: rewrite(withoutSecrets(doc).content, (node) => {
+      const name = own(c.entities, mentionId(node))?.name;
+      return name ? { ...node, attrs: { ...node.attrs, label: name } } : node;
+    }),
+  });
+  const scenes = Object.fromEntries(Object.entries(c.scenes).map(([id, scene]) => [id, { ...scene, body: open(scene.body) }]));
   const known: Campaign["entities"] = {};
   const meet = (doc: Doc) => {
     for (const id of mentionsIn(doc)) {
-      const entity = Object.hasOwn(c.entities, id) ? c.entities[id] : undefined;
+      const entity = own(c.entities, id);
       if (!entity || Object.hasOwn(known, id)) continue;
-      known[id] = { id, kind: entity.kind, name: entity.name, note: "", body: withoutSecrets(entity.body) };
+      known[id] = { id, kind: entity.kind, name: entity.name, note: "", body: open(entity.body) };
       meet(known[id].body);
     }
   };
@@ -95,7 +104,7 @@ export function playerView(c: Campaign): Campaign {
     rulesId: c.rulesId,
     updatedAt: c.updatedAt,
     chapters: c.chapters,
-    scenes: Object.fromEntries(Object.values(scenes).map(({ id, title, summary, body, at }) => [id, { id, title, summary, body, at }])),
+    scenes: Object.fromEntries(Object.values(scenes).map(({ id, title, body, at }) => [id, { id, title, summary: "", body, at }])),
     entities: known,
     links: [],
     ideas: [],

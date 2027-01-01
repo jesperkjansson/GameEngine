@@ -20,8 +20,8 @@ export function choices(c: Campaign, query: string): Choice[] {
     .filter((e) => fold(e.name).includes(sought))
     .toSorted((a, b) => Number(fold(b.name).startsWith(sought)) - Number(fold(a.name).startsWith(sought)) || a.name.localeCompare(b.name));
   const found = known.slice(0, 6).map((e): Choice => ({ key: e.id, id: e.id, name: e.name, label: e.name, note: t(`kind.${e.kind}`) }));
-  // Words after a whole name aren't a new one: "@Ingrid waits" has found Ingrid, and gone on.
-  const goneOn = Object.values(c.entities).some((e) => e.name && sought.startsWith(`${fold(e.name)} `));
+  // "@Ingrid waits" has found Ingrid, and gone on. "@Ingrid Berg" and "@Guard 2" may be someone new.
+  const goneOn = Object.values(c.entities).some((e) => e.name && sought.startsWith(`${fold(e.name)} `) && /^\p{Ll}/u.test(name.split(/\s+/)[e.name.trim().split(/\s+/).length] ?? ""));
   if (!name || goneOn || known.some((e) => fold(e.name) === sought)) return found;
   return [...found, ...KINDS.map((kind): Choice => ({ key: kind, create: kind, name, label: t(`new.${kind}`, { name }), note: "" }))];
 }

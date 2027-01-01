@@ -1,4 +1,3 @@
-import { Node, mergeAttributes } from "@tiptap/core";
 import { Blockquote } from "@tiptap/extension-blockquote";
 import { Bold } from "@tiptap/extension-bold";
 import { Document } from "@tiptap/extension-document";
@@ -15,18 +14,8 @@ import { Dropcursor, Gapcursor } from "@tiptap/extensions";
 import { ReactNodeViewRenderer, type Editor } from "@tiptap/react";
 import type { Doc } from "@gme/core";
 import { MentionView } from "@/components/MentionView";
-import { t } from "./i18n";
+import { Secret } from "./secret";
 import type { Suggest } from "./suggest";
-
-/** A part of the text only the game master sees. Its name and shape are core's: see packages/core/src/text.ts. */
-const Secret = Node.create({
-  name: "secret",
-  group: "block",
-  content: "block+",
-  defining: true,
-  parseHTML: () => [{ tag: "div[data-secret]" }],
-  renderHTML: ({ HTMLAttributes }) => ["div", mergeAttributes(HTMLAttributes, { "data-secret": t("text.secretLabel"), role: "group", "aria-label": t("text.secretLabel") }), 0],
-});
 
 const Named = Mention.extend({
   addAttributes: () => ({

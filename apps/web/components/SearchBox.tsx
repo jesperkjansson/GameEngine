@@ -43,7 +43,7 @@ function Results({ onDone }: { onDone: () => void }) {
     if (kind === "scene") go({ tab: null, scene: id });
     else if (kind !== "idea") go({ tab: "people", entity: id });
     else {
-      go({ tab: null, scene: null });
+      go({ tab: null, scene: null, view: null });
       // Once the dialog has closed and given focus back.
       setTimeout(() => document.querySelector<HTMLElement>(`[data-idea="${CSS.escape(id)}"] textarea`)?.focus(), 250);
     }

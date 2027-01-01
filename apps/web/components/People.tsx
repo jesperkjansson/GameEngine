@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef } from "react";
 import { Plus, Trash2, X } from "lucide-react";
-import { KINDS, addEntity, editEntity, mentionsIn, removeEntity, type Id, type Kind } from "@gme/core";
+import { KINDS, addEntity, editEntity, mentionsIn, own, removeEntity, type Id, type Kind } from "@gme/core";
 import { Button, IconButton, Row, Select, TextField } from "@gme/ui";
 import { useAddress } from "@/lib/address";
 import { markFresh, takeFresh } from "@/lib/fresh";
@@ -14,7 +14,7 @@ import s from "./People.module.css";
 
 export function People() {
   const { entity } = useAddress();
-  const open = useCampaign((c) => (entity && c.campaign!.entities[entity] ? entity : null));
+  const open = useCampaign((c) => (own(c.campaign!.entities, entity) ? entity : null));
   const narrow = useNarrow();
   return (
     <div className={s.people}>
