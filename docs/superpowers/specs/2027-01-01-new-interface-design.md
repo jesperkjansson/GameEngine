@@ -1,6 +1,6 @@
 # The new interface: things on a table
 
-**Status:** waiting for approval. Built before [the map maker](2027-01-01-map-maker-design.md). Continues [the engine's design](2026-12-29-gamemaster-engine-design.md).
+**Status:** approved 1 January 2027. Built before [the map maker](2027-01-01-map-maker-design.md). Continues [the engine's design](2026-12-29-gamemaster-engine-design.md).
 
 ## Intent
 
@@ -18,6 +18,7 @@ Opening the engine should feel like sitting down at a table where a game is alre
 - The art of Miracles & magicians is reused: portraits, items, rooms, landscapes and dice. Elias's peoples stay out.
 - Things move where something happens, and not otherwise.
 - The new interface comes before the map maker.
+- Eight additions: play mode, showing the players, peeking at a card, a night table and text size, dragging people into scenes, session notes, turn order, and print.
 
 **It has failed if**
 - it's slower to use than today's, or stutters on an ordinary phone,
@@ -70,8 +71,31 @@ Four bookmarks: **Story**, **People and places**, **Rules**, **Look**. They hang
 - The tray stays with the sheet, and holds the last rolls. On a phone it slides up from below and can be put away.
 - Changing the sheet itself works as today, in the new materials.
 
+### Play mode
+**Play** at the top right lays out everything for the evening on one screen: the scene to read from, the cards of who is in it, the sheet of the one that's pressed, and the tray. At the bottom are the ways on; pressing one moves the table there. Nothing is written by accident: the text is read here, and changed in the story. On a phone the scene fills the screen, the cards are a row to swipe under it, and a sheet slides up with the tray.
+
+### Showing the players
+Any picture, place, clue, handout or scene has **Show the players**. It fills the screen with the picture, the name and the text that isn't secret, large enough to be read across a table. Escape or **Close** goes back. What is shown is what the players' version of the campaign holds, so a secret can't slip through. It's the same screen turned to the players, or one that is also shown on a television. Players' own devices come with shared sessions.
+
+### Peeking at a card
+Pressing a name in a text brings up their card beside it: picture, the one line, their first tracks, and **Open**. The text stays where it was. The same card comes up for a name in the list of who is in a scene.
+
+### Dragging people into scenes
+A drawer along the bottom of the story holds the cards of people, places and things. Dropping one on a scene puts their name last in its text, which is what being in a scene means today. **Add someone here** in the scene does the same without dragging.
+
+### Session notes
+A notebook in play mode. A line is written, and it's kept with the day and the scene. **Keep** on a roll's note writes that roll there. Notes can be changed and removed. They come along in the game master's text file and never in the players'.
+
+### Turn order
+In play mode, **Turns** makes a row of cards of who is in the fight. Each can have a number, which sorts them, or be moved by hand. **Next** goes on, and counts the rounds. Anyone can be added by a name alone, for three wolves that have no card. It has no rules of its own, so it suits any game.
+
+### Print
+**Print** in the menu of a sheet, and in people and places for the cards that are shown. Black on white, with pictures and without materials: a sheet to a page where it fits, nine cards to a page with lines to cut along. Secrets aren't printed.
+
 ### Rules and Look
 Rule sets are booklets, and looks are small covers showing the look itself. The dice are chosen under Look.
+
+Look also has what belongs to the person and not the campaign, kept in the browser: **Table by night**, which makes the Pixel table, its paper and its pictures darker for a dim room, and three sizes of text. Four of the other looks are dark as they are; the rest get a night of their own with their materials.
 
 ## The dice
 
@@ -142,19 +166,22 @@ Everything can be reached and done with the keyboard. Words on paper, wood and t
 
 ## What is kept with a campaign
 
-Three things are added, all of which can be missing: `picture` on a scene and on a person, place or thing, and `emblem` on the campaign. The format becomes version 3. Versions 1 and 2 open as they do today. An unknown picture is shown as the kind's emblem, and kept.
+These are added, all of which can be missing: `picture` on a scene and on a person, place or thing, `emblem` on the campaign, the session notes, and a turn order that is under way. The format becomes version 3. Versions 1 and 2 open as they do today. An unknown picture is shown as the kind's emblem, and kept.
 
 ## How it's built
 
 Each step works by itself, and its screens are shown before the next begins.
 
-1. Measuring, and the materials for Pixel.
+1. Measuring, and the materials for Pixel, by day and by night.
 2. The pictures: choosing out, words, the sheet to strike from, the chooser.
 3. The first page and the new campaign.
-4. People and places.
-5. The story, the board and the scene.
+4. People and places, and peeking at a card.
+5. The story, the board and the scene, and dragging people into scenes.
 6. Sheets and dice.
-7. Rules, Look and credits, and all nine looks in the new layout.
+7. Play mode, showing the players, session notes and turn order.
+8. Rules, Look and credits, text size, print, and all nine looks in the new layout.
+
+Each step has a plan of its own, written when the one before is done, since the measuring decides what the materials may cost.
 
 It goes live as a whole, when the owner says so.
 
@@ -166,6 +193,7 @@ It goes live as a whole, when the owner says so.
 - Each kind of die is thrown 1,000 times, to see that no side comes up more than it should.
 - The speed limits above, in the same test that holds the sizes today.
 - The whole of each page with a keyboard only, and with an automatic accessibility check, in all nine looks.
+- A campaign with a secret in every place a secret can be: none of them is found on the players' screen or on paper.
 - Screens of each page in all nine looks, looked at one by one.
 
 ## Left to the builder
