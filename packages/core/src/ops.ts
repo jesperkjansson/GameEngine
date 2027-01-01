@@ -1,4 +1,5 @@
-import { emptyDoc, emptyScene, newId, type Campaign, type Chapter, type Entity, type Id, type Kind, type Scene } from "./campaign";
+import { emptyDoc, emptyScene, newId, type Campaign, type Chapter, type Doc, type Entity, type Id, type Kind, type Scene } from "./campaign";
+import { mentionsIn, unmention } from "./text";
 
 /**
  * Every change to a campaign: a campaign in, a new one out, the old one
@@ -124,8 +125,13 @@ export function editEntity(c: Campaign, id: Id, patch: Partial<Omit<Entity, "id"
   return entity ? { ...c, entities: { ...c.entities, [id]: { ...entity, ...patch } } } : c;
 }
 
+/** Where they were named, the name stays as plain text. */
 export function removeEntity(c: Campaign, id: Id): Campaign {
-  return c.entities[id] ? { ...c, entities: without(c.entities, id) } : c;
+  const gone = c.entities[id];
+  if (!gone) return c;
+  const mend = <T extends { body: Doc }>(all: Record<Id, T>) =>
+    Object.fromEntries(Object.entries(all).map(([key, x]) => [key, mentionsIn(x.body).includes(id) ? { ...x, body: unmention(x.body, id, gone.name) } : x]));
+  return { ...c, scenes: mend(c.scenes), entities: mend(without(c.entities, id)) };
 }
 
 // ── Loose ideas ─────────────────────────────────────────────────────────────
