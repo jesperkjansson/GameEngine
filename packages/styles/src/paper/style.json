@@ -1,0 +1,13 @@
+{
+  "id": "paper",
+  "name": "Blank paper",
+  "colour": { "ground": "#ffffff", "sheet": "#ffffff", "ink": "#1d1d1b", "soft": "#5f5f5a", "line": "#1d1d1b", "faint": "#b9b9b2", "mark": "#1d1d1b", "onMark": "#ffffff", "secret": "#1d1d1b" },
+  "type": { "text": "Atkinson Hyperlegible", "title": "Atkinson Hyperlegible", "size": 15 },
+  "line": { "width": 1.5, "wobble": 4 },
+  "corner": { "kind": "square", "size": 0 },
+  "grid": "dots",
+  "motion": { "ms": 160, "steps": null },
+  "credits": [
+    { "what": "The font Atkinson Hyperlegible", "author": "Braille Institute of America", "source": "https://fontsource.org/fonts/atkinson-hyperlegible", "licence": "OFL-1.1" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "pixel",
+  "name": "Pixel",
+  "colour": { "ground": "#1c1512", "sheet": "#2b1f19", "ink": "#f3e3c4", "soft": "#c3a983", "line": "#d99a3d", "faint": "#6b4a2c", "mark": "#e8a83f", "onMark": "#1c1512", "secret": "#e58a72" },
+  "type": { "text": "Pixelify Sans", "title": "Pixelify Sans", "size": 16 },
+  "line": { "width": 3, "wobble": 0 },
+  "corner": { "kind": "stepped", "size": 6 },
+  "grid": "dots",
+  "motion": { "ms": 160, "steps": 4 },
+  "credits": [
+    { "what": "The font Pixelify Sans", "author": "Stefie Justprince", "source": "https://fontsource.org/fonts/pixelify-sans", "licence": "OFL-1.1" }
+  ]
+}
