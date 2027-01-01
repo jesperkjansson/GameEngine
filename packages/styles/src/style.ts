@@ -32,7 +32,7 @@ const schema = z.object({
     secret: colour,
   }),
   type: z.object({ text: font, title: font, size: z.number().min(13).max(24) }),
-  /** `wobble`: how far a line strays from straight, as if drawn by hand. */
+  /** `wobble`: how far a line strays from straight, as if drawn by hand. For square corners. */
   line: z.object({ width: z.number().min(1).max(6), wobble: z.number().min(0).max(8) }),
   corner: z.object({ kind: z.enum(["square", "round", "stepped", "cut"]), size: z.number().min(0).max(24) }),
   grid: z.enum(["dots", "lines", "none"]),

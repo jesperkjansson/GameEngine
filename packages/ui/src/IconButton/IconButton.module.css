@@ -1,0 +1,42 @@
+.button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.1em;
+  height: 2.1em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.icon {
+  display: contents;
+}
+.icon :global(svg) {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.button[data-hovered] {
+  background: var(--gme-mark);
+  color: var(--gme-on-mark);
+}
+.button[data-focus-visible] {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 1px;
+}
+.button[data-disabled] {
+  color: var(--gme-faint);
+  cursor: default;
+}
+@media (pointer: coarse) {
+  .button {
+    width: 44px;
+    height: 44px;
+  }
+}

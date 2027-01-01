@@ -25,6 +25,34 @@ function clip(s: Style): string {
   ].join(", ")})`;
 }
 
+/** A strip of line drawn by hand, whose end meets its beginning, lying down or standing up. */
+function strip(width: number, wobble: number, standing: boolean): string {
+  const length = 240, stray = wobble / 4, thick = width + stray * 2;
+  const bend = (t: number) => (Math.sin(t) + 0.6 * Math.sin(3 * t + 1) + 0.4 * Math.sin(5 * t + 2)) / 1.6;
+  const points = Array.from({ length: 31 }, (_, i) => {
+    const along = i * 8, across = (thick / 2 + stray * bend((along / length) * 2 * Math.PI)).toFixed(2);
+    return standing ? `${across} ${along}` : `${along} ${across}`;
+  });
+  const [w, h] = standing ? [thick, length] : [length, thick];
+  return `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><path d="M${points.join("L")}" fill="none" stroke="black" stroke-width="${width}"/></svg>`,
+  )}")`;
+}
+
+/** Only straight corners are drawn by hand; the others have a shape of their own. */
+function hand({ line: { width, wobble }, corner: { kind } }: Style): Vars {
+  const on = wobble > 0 && kind === "square";
+  const picture = (w: number, standing: boolean) => (on ? strip(w, wobble, standing) : "linear-gradient(black 0 0)");
+  return {
+    "--gme-hand-x": picture(width, false),
+    "--gme-hand-y": picture(width, true),
+    "--gme-hand-bold-x": picture(width * 2, false),
+    "--gme-hand-bold-y": picture(width * 2, true),
+    "--gme-hand-bold": px(width * 2 + wobble / 2),
+    "--gme-fill-layer": on ? "-2" : "-1",
+  };
+}
+
 const GRID = {
   dots: "radial-gradient(var(--gme-faint) 1px, transparent 1px)",
   lines: "linear-gradient(var(--gme-faint) 1px, transparent 1px), linear-gradient(90deg, var(--gme-faint) 1px, transparent 1px)",
@@ -49,6 +77,7 @@ export function styleToCss(s: Style): Vars {
     "--gme-line": px(s.line.width),
     "--gme-radius": px(s.corner.kind === "round" ? s.corner.size : 0),
     "--gme-clip": clip(s),
+    ...hand(s),
     "--gme-grid": GRID[s.grid],
     "--gme-ms": `${s.motion.ms}ms`,
     "--gme-ease": s.motion.steps ? `steps(${s.motion.steps}, end)` : "ease-out",

@@ -1,0 +1,76 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 2.3em;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-width: 0;
+  padding: 0.35em 0.8em;
+  overflow-wrap: anywhere;
+}
+.label :global(svg) {
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+}
+.plain[data-hovered] {
+  --bold: 1;
+}
+.main {
+  --edge: var(--gme-mark);
+  --fill: var(--gme-mark);
+  color: var(--gme-on-mark);
+}
+.main[data-hovered] .label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.quiet {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.quiet .label {
+  padding-inline: 0.45em;
+}
+.quiet[data-hovered] .label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.button[aria-pressed="true"] {
+  --fill: var(--gme-mark);
+  color: var(--gme-on-mark);
+}
+.quiet[aria-pressed="true"] {
+  background: var(--gme-mark);
+}
+.button[data-pressed] .label {
+  translate: 0 1px;
+}
+.button[data-focus-visible] {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 3px;
+}
+.button[data-disabled] {
+  --edge: var(--gme-faint);
+  --fill: var(--gme-sheet);
+  color: var(--gme-soft);
+  cursor: default;
+}
+@media (pointer: coarse) {
+  .button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

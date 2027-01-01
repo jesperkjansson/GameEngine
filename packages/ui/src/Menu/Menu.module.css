@@ -1,0 +1,34 @@
+.popover {
+  min-width: 11em;
+  max-width: min(20em, calc(100vw - 2em));
+  overflow: visible;
+}
+.menu {
+  max-height: inherit;
+  padding: 0.35em;
+  overflow: auto;
+  outline: 0;
+}
+.item {
+  display: flex;
+  align-items: center;
+  min-height: 2.2em;
+  padding: 0.3em 0.7em;
+  line-height: 1.3;
+  cursor: pointer;
+  outline: 0;
+  overflow-wrap: anywhere;
+}
+.item[data-focused] {
+  background: var(--gme-mark);
+  color: var(--gme-on-mark);
+}
+.item[data-disabled] {
+  color: var(--gme-soft);
+  cursor: default;
+}
+@media (pointer: coarse) {
+  .item {
+    min-height: 44px;
+  }
+}

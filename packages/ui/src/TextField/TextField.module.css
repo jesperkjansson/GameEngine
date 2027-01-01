@@ -1,0 +1,79 @@
+.root {
+  display: grid;
+  gap: 0.3em;
+  min-width: 0;
+}
+.label {
+  color: var(--gme-soft);
+  font-size: 0.9em;
+}
+.box {
+  display: block;
+  min-width: 0;
+}
+.input {
+  display: block;
+  width: 100%;
+  min-height: 2.3em;
+  padding: 0.45em 0.7em;
+  border: 0;
+  outline: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--gme-ink);
+  font: inherit;
+  line-height: 1.4;
+  field-sizing: content;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+input.input {
+  field-sizing: fixed;
+  text-overflow: ellipsis;
+}
+.input::placeholder {
+  color: var(--gme-soft);
+  opacity: 1;
+}
+.input[data-disabled] {
+  color: var(--gme-soft);
+}
+.field:focus-within {
+  --bold: 1;
+}
+.field:has([data-focus-visible]) {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 3px;
+}
+.title .input {
+  padding: 0.1em 0;
+  font-family: var(--gme-font-title);
+  font-size: 1.7em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.bare .input {
+  padding: 0.3em 0;
+}
+.title,
+.bare {
+  border-bottom: var(--gme-line) solid transparent;
+}
+.title:hover,
+.bare:hover {
+  border-bottom-color: var(--gme-faint);
+}
+.title:focus-within,
+.bare:focus-within {
+  border-bottom-color: var(--gme-line-colour);
+}
+.error {
+  color: var(--gme-secret);
+  font-size: 0.9em;
+}
+@media (pointer: coarse) {
+  .input {
+    min-height: 44px;
+    font-size: max(16px, 1em);
+  }
+}

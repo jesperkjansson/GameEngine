@@ -64,3 +64,9 @@ it("cuts corners in the shape the style asks for", () => {
   expect(styleToCss({ ...paper, corner: { kind: "round", size: 8 } })["--gme-radius"]).toBe("8px");
   expect(styleToCss({ ...paper, corner: { kind: "cut", size: 14 } })["--gme-clip"]).toContain("14px");
 });
+
+it("draws by hand only where the style asks for it", () => {
+  expect(styleToCss(paper)["--gme-hand-x"]).toMatch(/^url\("data:image\/svg\+xml,/);
+  expect(styleToCss({ ...paper, line: { width: 1.5, wobble: 0 } })["--gme-hand-x"]).not.toContain("url");
+  expect(styleToCss(STYLES[1]!)["--gme-hand-x"]).not.toContain("url");
+});

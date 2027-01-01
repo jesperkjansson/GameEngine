@@ -1,0 +1,58 @@
+/*
+ * A frame is a box in the line's colour with a smaller one in the sheet's on
+ * top, so any corner works: clipped, stepped or round. In a style drawn by
+ * hand, the box is masked down to four strips of line and lies above the sheet.
+ * Set --edge, --fill or --bold (1 for a line twice as thick) on a frame to
+ * change it. The defaults weigh nothing, and each frame has its own, so none
+ * of it reaches the frames inside.
+ */
+:where(.frame) {
+  --edge: var(--gme-line-colour);
+  --fill: var(--gme-sheet);
+  --bold: 0;
+}
+:where(.frame[data-selected]) {
+  --bold: 1;
+}
+.frame {
+  --w: calc(var(--gme-line) * (1 + var(--bold)));
+  position: relative;
+  isolation: isolate;
+  padding: var(--w);
+  border: 0;
+  background: none;
+}
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  clip-path: var(--gme-clip);
+  pointer-events: none;
+}
+.frame::before {
+  --on: calc(var(--bold) * var(--gme-hand-bold));
+  inset: 0;
+  z-index: -1;
+  background: var(--edge);
+  border-radius: var(--gme-radius);
+  mask:
+    var(--gme-hand-x) 37px 0 repeat-x,
+    var(--gme-hand-x) 120px 100% repeat-x,
+    var(--gme-hand-y) 0 80px repeat-y,
+    var(--gme-hand-y) 100% 10px repeat-y,
+    var(--gme-hand-bold-x) 37px 0 / auto var(--on) repeat-x,
+    var(--gme-hand-bold-x) 120px 100% / auto var(--on) repeat-x,
+    var(--gme-hand-bold-y) 0 80px / var(--on) auto repeat-y,
+    var(--gme-hand-bold-y) 100% 10px / var(--on) auto repeat-y;
+}
+.frame::after {
+  inset: var(--w);
+  z-index: var(--gme-fill-layer);
+  background: var(--fill);
+  border-radius: max(0px, calc(var(--gme-radius) - var(--w)));
+}
+@media (forced-colors: active) {
+  .frame {
+    border: 1px solid;
+  }
+}

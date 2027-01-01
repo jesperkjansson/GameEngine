@@ -1,0 +1,24 @@
+.root {
+  --gme-time: var(--gme-ms);
+  background: var(--gme-ground);
+  color: var(--gme-ink);
+  font-family: var(--gme-font-text);
+  font-size: var(--gme-size);
+  line-height: 1.5;
+  accent-color: var(--gme-mark);
+  -webkit-text-size-adjust: 100%;
+}
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.root ::selection {
+  background: var(--gme-mark);
+  color: var(--gme-on-mark);
+}
+@media (prefers-reduced-motion: reduce) {
+  .root {
+    --gme-time: 0ms;
+  }
+}
