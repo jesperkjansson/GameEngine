@@ -75,7 +75,7 @@ Rule sets are booklets, and looks are small covers showing the look itself. The 
 
 ## The dice
 
-**The dice engine from Miracles & magicians is used as it is:** real 3D dice with weight, that knock into each other, its 34 materials from Ember to Wine, the dust they shed and the sound of the throw. It has been tried in the drawn tray, on a computer and a phone, and the pictures above show real throws.
+**The dice engine from Miracles & magicians is used as it is:** real 3D dice with weight, that knock into each other, its 34 materials from Ember to Wine, the dust they shed and the sound of the throw. It has been tried in the drawn tray, at the size of a computer and of a phone, and the pictures above show real throws. How smooth it is on an ordinary phone is measured in the first step.
 
 - **The dice that are seen decide.** The number comes from the die that landed, and the result is worked out from it. Nothing is rolled in secret.
 - On a sheet they fall in the tray. On the first page they roll across the whole table.
