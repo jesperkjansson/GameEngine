@@ -1,6 +1,7 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Dices, Plus, X } from "lucide-react";
+import { Dices, Pencil, Plus, X } from "lucide-react";
 import { editValues, giveSheet, rulesOf, sheetOf, type Id } from "@gme/core";
 import { addRow, removeRow, rowsOf, partsOf, setValue, show, type List, type Part, type Place, type RollPart, type Sheet, type Shown, type Value, type Values } from "@gme/rules";
 import { Button, IconButton, Select } from "@gme/ui";
@@ -11,6 +12,8 @@ import { Cell } from "./Cell";
 import { RollDialog, atOnce, rowName, type With } from "./RollDialog";
 import { RollLog } from "./RollLog";
 import s from "./Sheet.module.css";
+
+const EditSheet = dynamic(() => import("./EditSheet").then((m) => m.EditSheet), { ssr: false });
 
 /** Who may have a sheet. A clue has nothing to roll with. */
 const MAY = new Set(["hero", "person", "item", "group"]);
@@ -37,6 +40,7 @@ function Filled({ id, rules, sheet, values }: { id: Id } & NonNullable<ReturnTyp
   const who = useCampaign((c) => c.campaign!.entities[id]!.name) || tr("sheet.noName");
   const [rolling, setRolling] = useState<{ part: RollPart; chosen: With | null; first: ReturnType<typeof atOnce> } | null>(null);
   const change = useCampaign((c) => c.change);
+  const [editing, setEditing] = useState(false);
   const shown = useMemo(() => show(sheet, values), [sheet, values]);
   const sheeted: Sheeted = {
     id, sheet, values, shown,
@@ -50,8 +54,9 @@ function Filled({ id, rules, sheet, values }: { id: Id } & NonNullable<ReturnTyp
       <div className={s.head}>
         <h2 id="sheet" className={s.title}>{tr("sheet")}</h2>
         {rules.sheets.length > 1 && <Select hideLabel label={tr("sheet.kind")} value={sheet.id} options={rules.sheets.map((x) => ({ id: x.id, label: x.name }))} onChange={(to) => change((c) => giveSheet(c, id, to))} />}
+        <span className={s.change}><Button kind={editing ? "main" : "quiet"} onPress={() => setEditing(!editing)}>{!editing && <Pencil aria-hidden />}{tr(editing ? "edit.done" : "edit")}</Button></span>
       </div>
-      {sheet.sections.map((section) => (
+      {editing ? <EditSheet key={sheet.id} id={id} rules={rules} sheet={sheet} values={values} shown={shown} who={who} /> : sheet.sections.map((section) => (
         <div key={section.id} className={s.section}>
           {section.title && <h3 className={s.heading}>{section.title}</h3>}
           <div className={s.parts}>
@@ -65,7 +70,7 @@ function Filled({ id, rules, sheet, values }: { id: Id } & NonNullable<ReturnTyp
       ))}
       <RollLog campaign={campaign} />
       {rolling && <RollDialog {...rolling} sheet={sheet} values={values} shown={shown} who={who} campaign={campaign} onClose={() => setRolling(null)} />}
-      <div><Button kind="quiet" onPress={() => change((c) => giveSheet(c, id, null))}>{tr("sheet.take")}</Button></div>
+      <div>{editing ? <Button onPress={() => setEditing(false)}>{tr("edit.done")}</Button> : <Button kind="quiet" onPress={() => change((c) => giveSheet(c, id, null))}>{tr("sheet.take")}</Button>}</div>
     </section>
   );
 }

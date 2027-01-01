@@ -1,0 +1,150 @@
+.edit,
+.roll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.3em;
+}
+.reach,
+.hint {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--gme-soft);
+  font-size: 0.9em;
+}
+.section,
+.lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5em;
+}
+.heading {
+  display: flex;
+  align-items: end;
+  gap: 0.2em;
+  font-weight: 700;
+}
+.heading > :first-child {
+  flex: 1;
+}
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.row {
+  border-bottom: 1px solid var(--gme-faint);
+}
+.top {
+  display: flex;
+  align-items: center;
+}
+.opener {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 0.6em;
+  align-items: center;
+  min-width: 0;
+  min-height: 2.5em;
+  padding: 0.2em 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.opener:focus-visible {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 2px;
+}
+.arrow {
+  width: 1em;
+  height: 1em;
+  transform: rotate(-90deg);
+}
+.opener[aria-expanded="true"] .arrow {
+  transform: none;
+}
+.name,
+.what {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.opener[aria-expanded="true"] .name {
+  font-weight: 700;
+}
+.what {
+  color: var(--gme-soft);
+  font-size: 0.9em;
+}
+.form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14em), 1fr));
+  gap: 0.9em 1.4em;
+  align-items: start;
+  padding: 0.3em 0 1.2em 1.6em;
+}
+.whole {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.label {
+  color: var(--gme-soft);
+  font-size: 0.9em;
+}
+.line {
+  display: flex;
+  gap: 0.4em;
+  align-items: end;
+}
+.fields {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr));
+  gap: 0.6em 1em;
+  align-items: start;
+  min-width: 0;
+}
+.tools {
+  display: flex;
+}
+/* More than a name and a number: each stands by itself. */
+.roll .line {
+  align-items: start;
+  padding-bottom: 0.9em;
+  border-bottom: 1px solid var(--gme-faint);
+}
+.roll .line .line {
+  align-items: end;
+  padding: 0;
+  border: 0;
+}
+.why {
+  margin: 0;
+  color: var(--gme-secret);
+  font-size: 0.9em;
+}
+.why:empty {
+  display: none;
+}
+.kinds {
+  display: grid;
+  gap: 0.6em;
+  max-width: 24em;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+}
+@media (max-width: 767px) {
+  .form {
+    padding-left: 0;
+  }
+}
+@media (pointer: coarse) {
+  .opener {
+    min-height: 44px;
+  }
+}

@@ -10,6 +10,9 @@
   align-items: center;
   gap: 0.4em 1em;
 }
+.change {
+  margin-left: auto;
+}
 .title,
 .heading {
   font-family: var(--gme-font-title);
@@ -157,8 +160,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.3em;
-}
-@media (max-width: 767px) {
 }
 @media (pointer: coarse) {
   .answer {

@@ -5,7 +5,7 @@
   "sideEffects": false,
   "license": "Unlicense",
   "type": "module",
-  "exports": { ".": "./src/index.ts", "./format": "./src/format.ts", "./credits": "./src/credits.ts" },
+  "exports": { ".": "./src/index.ts", "./format": "./src/format.ts", "./edit": "./src/edit.ts", "./credits": "./src/credits.ts" },
   "scripts": { "typecheck": "tsc -p .", "test": "vitest run --root ../.. --project rules" },
   "dependencies": { "zod": "^4.6.7" }
 }

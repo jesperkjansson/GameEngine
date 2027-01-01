@@ -37,11 +37,18 @@
           "title": "Abilities",
           "parts": [
             { "id": "strength", "name": "Strength", "type": "number", "least": 1, "most": "30", "start": 10 },
-            { "id": "strength-mod", "name": "Strength", "type": "worked", "formula": "down(({strength} - 10) / 2)", "signed": true, "joined": true },
+            {
+              "id": "strength-mod",
+              "name": "Strength modifier",
+              "type": "worked",
+              "formula": "down(({strength} - 10) / 2)",
+              "signed": true,
+              "joined": true
+            },
             { "id": "dexterity", "name": "Dexterity", "type": "number", "least": 1, "most": "30", "start": 10 },
             {
               "id": "dexterity-mod",
-              "name": "Dexterity",
+              "name": "Dexterity modifier",
               "type": "worked",
               "formula": "down(({dexterity} - 10) / 2)",
               "signed": true,
@@ -50,7 +57,7 @@
             { "id": "constitution", "name": "Constitution", "type": "number", "least": 1, "most": "30", "start": 10 },
             {
               "id": "constitution-mod",
-              "name": "Constitution",
+              "name": "Constitution modifier",
               "type": "worked",
               "formula": "down(({constitution} - 10) / 2)",
               "signed": true,
@@ -59,16 +66,30 @@
             { "id": "intelligence", "name": "Intelligence", "type": "number", "least": 1, "most": "30", "start": 10 },
             {
               "id": "intelligence-mod",
-              "name": "Intelligence",
+              "name": "Intelligence modifier",
               "type": "worked",
               "formula": "down(({intelligence} - 10) / 2)",
               "signed": true,
               "joined": true
             },
             { "id": "wisdom", "name": "Wisdom", "type": "number", "least": 1, "most": "30", "start": 10 },
-            { "id": "wisdom-mod", "name": "Wisdom", "type": "worked", "formula": "down(({wisdom} - 10) / 2)", "signed": true, "joined": true },
+            {
+              "id": "wisdom-mod",
+              "name": "Wisdom modifier",
+              "type": "worked",
+              "formula": "down(({wisdom} - 10) / 2)",
+              "signed": true,
+              "joined": true
+            },
             { "id": "charisma", "name": "Charisma", "type": "number", "least": 1, "most": "30", "start": 10 },
-            { "id": "charisma-mod", "name": "Charisma", "type": "worked", "formula": "down(({charisma} - 10) / 2)", "signed": true, "joined": true }
+            {
+              "id": "charisma-mod",
+              "name": "Charisma modifier",
+              "type": "worked",
+              "formula": "down(({charisma} - 10) / 2)",
+              "signed": true,
+              "joined": true
+            }
           ]
         },
         {

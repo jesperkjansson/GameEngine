@@ -5,6 +5,7 @@ export { IconButton, type IconButtonProps } from "./IconButton/IconButton";
 export { FileButton, type FileButtonProps } from "./FileButton/FileButton";
 export { Select, type SelectProps } from "./Select/Select";
 export { TextField, type TextFieldProps } from "./TextField/TextField";
+export { SuggestField, type SuggestFieldProps, type Suggested } from "./SuggestField/SuggestField";
 export { NumberField, type NumberFieldProps } from "./NumberField/NumberField";
 export { Track, type TrackProps } from "./Track/Track";
 export { Clock, type ClockProps } from "./Clock/Clock";

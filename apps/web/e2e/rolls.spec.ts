@@ -2,14 +2,8 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import type { Rules } from "@gme/rules";
 import { isNarrow, noSidewaysScroll } from "./helpers";
-import { sheetFor } from "./sheetFor";
+import { falls, sheetFor } from "./sheetFor";
 
-/** The dice fall as told, counted from 0. */
-export const falls = (page: Page, ...sides: number[]) =>
-  page.evaluate((all) => {
-    const real = crypto.getRandomValues.bind(crypto);
-    crypto.getRandomValues = ((into: Uint32Array) => (into instanceof Uint32Array && into.length === 1 && all.length ? ((into[0] = all.shift()!), into) : real(into))) as typeof crypto.getRandomValues;
-  }, sides);
 const roll = (page: Page) => page.getByRole("dialog");
 const result = (page: Page) => roll(page).getByRole("status");
 

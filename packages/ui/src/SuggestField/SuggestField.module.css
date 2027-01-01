@@ -1,0 +1,54 @@
+.root {
+  position: relative;
+}
+.list {
+  position: absolute;
+  z-index: 5;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 15em;
+  margin: 0;
+  padding: 0.35em;
+  overflow: auto;
+  list-style: none;
+}
+.option {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.8em;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 2em;
+  padding: 0.25em 0.6em;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.option > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.option:hover,
+.option[aria-selected="true"] {
+  background: var(--gme-mark);
+  color: var(--gme-on-mark);
+}
+.note {
+  font-size: 0.85em;
+}
+.option:not(:hover, [aria-selected="true"]) .note {
+  color: var(--gme-soft);
+}
+.say {
+  color: var(--gme-soft);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.say:empty {
+  display: none;
+}
+@media (pointer: coarse) {
+  .option {
+    min-height: 44px;
+  }
+}

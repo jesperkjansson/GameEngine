@@ -3,7 +3,7 @@ import { rowsOf, setValue, type Rules, type Values } from "@gme/rules";
 import { newCampaign, parseCampaign, type Campaign } from "./campaign";
 import { toMarkdown } from "./markdown";
 import { addEntity, editEntity } from "./ops";
-import { chooseRules, editRules, editValues, giveSheet, rulesOf, sheetOf } from "./rules";
+import { chooseRules, editOptions, editRules, editValues, giveSheet, rulesOf, sheetOf } from "./rules";
 import { playerView } from "./text";
 
 const game = (id: string): Rules => ({
@@ -117,4 +117,23 @@ describe("what others see", () => {
     expect(toMarkdown(c, "players")).not.toContain("666");
     expect(toMarkdown(c, "me")).toContain("- Might: 666");
   });
+});
+
+describe("changing what can be chosen", () => {
+  const rules = (): Rules => { const r = game("fish"); r.sheets[0]!.sections[0]!.parts.push({ id: "state", name: "State", type: "choice", options: ["Well", "Hurt", "Lost"] }, { id: "marks", name: "Marks", type: "choice", many: true, options: ["A", "B", "C"] }, { id: "kit", name: "Kit", type: "list", parts: [{ id: "kind", name: "Kind", type: "choice", options: ["X", "Y"] }] }); return r; };
+  const made = () => {
+    const one = add(chooseRules(newCampaign("x"), rules()), "hero", "Ada"), two = add(one.campaign, "hero", "Bo");
+    const c = [one.id, two.id].reduce((c, id, i) => editValues(c, id, (v) => ({ ...v, state: 2 - i, marks: [0, 2], kit: [{ id: "k", values: { kind: 1 } }] })), two.campaign);
+    return { c, of: (c: Campaign) => [one.id, two.id].map((id) => { const v = sheetOf(c, id)!.values; return [v["state"], v["marks"], rowsOf(v, "kit")[0]!.values["kind"]]; }) };
+  };
+  it("keeps everyone at what they had, wherever it stands now", () => {
+    const { c, of } = made();
+    // "Hurt" is taken away, "New" comes first.
+    let after = editOptions(c, "hero", "state", ["New", "Well", "Gone"], [-1, 0, 2]);
+    expect(sheetOf(after, Object.keys(c.entities)[0]!)!.sheet.sections[0]!.parts[2]).toMatchObject({ options: ["New", "Well", "Gone"] });
+    after = editOptions(after, "hero", "marks", ["C", "B"], [2, 1]);
+    after = editOptions(after, "hero", "kit.kind", ["Y", "X"], [1, 0]);
+    expect(of(after)).toEqual([[2, [0], 0], [undefined, [0], 0]]);
+  });
+  it("leaves it all alone when there is no such part", () => { const { c } = made(); expect(editOptions(c, "hero", "might", ["x"], [0])).toBe(c); });
 });

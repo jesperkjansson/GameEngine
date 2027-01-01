@@ -1,4 +1,4 @@
-import { blank, type Rules, type Sheet, type Values } from "@gme/rules";
+import { blank, rowsOf, type Cell, type Part, type Rules, type Sheet, type Value, type Values } from "@gme/rules";
 import { own, type Campaign, type Entity, type Id, type Sheets } from "./campaign";
 
 /**
@@ -53,4 +53,32 @@ export function editValues(c: Campaign, id: Id, fn: (values: Values) => Values):
 export function editRules(c: Campaign, fn: (rules: Rules) => Rules): Campaign {
   const rules = rulesOf(c);
   return rules ? { ...c, rules: { ...c.rules, [rules.id]: { ...fn(rules), id: rules.id } } } : c;
+}
+
+/**
+ * Changes what can be chosen in a part (a list's column as `list.column`), and
+ * keeps everyone at what they had. `from` has each option's place before, or −1
+ * for a new one. Who had one that's gone is back at the start.
+ */
+export function editOptions(c: Campaign, sheetId: string, id: string, options: string[], from: number[]): Campaign {
+  const rules = rulesOf(c), [first, column] = id.split(".") as [string, string?];
+  let found = false;
+  const put = <T extends Cell | Part>(p: T): T => (p.type === "choice" ? ((found = true), { ...p, options }) : p);
+  const next = rules && editRules(c, (r) => ({ ...r, sheets: r.sheets.map((s) => (s.id !== sheetId ? s : { ...s, sections: s.sections.map((x) => ({ ...x, parts: x.parts.map((p) => {
+    if (p.id !== first) return p;
+    return column === undefined ? put(p) : p.type === "list" ? { ...p, parts: p.parts.map((cell) => (cell.id === column ? put(cell) : cell)) } : p;
+  }) })) })) }));
+  if (!next || !found) return c;
+  const moved = (values: Values, key: string): Values => {
+    const was = own(values, key), rest = Object.fromEntries(Object.entries(values).filter(([k]) => k !== key));
+    const to = typeof was === "number" ? from.indexOf(was) : Array.isArray(was) ? was.flatMap((n) => (typeof n === "number" && from.includes(n) ? [from.indexOf(n)] : [])).sort((a, b) => a - b) : was;
+    return to === undefined || to === -1 ? rest : { ...rest, [key]: to as Value };
+  };
+  const entities = Object.fromEntries(Object.entries(next.entities).map(([who, e]) => {
+    const mine = own(e.sheets ?? {}, rules.id), values = mine && own(mine.values, sheetId);
+    if (!values) return [who, e];
+    const after = column === undefined ? moved(values, first) : Object.hasOwn(values, first) ? { ...values, [first]: rowsOf(values, first).map((row) => ({ ...row, values: moved(row.values, column) })) } : values;
+    return [who, { ...e, sheets: { ...e.sheets, [rules.id]: { ...mine!, values: { ...mine!.values, [sheetId]: after } } } }];
+  }));
+  return { ...next, entities };
 }

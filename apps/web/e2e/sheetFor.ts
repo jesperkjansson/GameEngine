@@ -15,3 +15,10 @@ export async function sheetFor(page: Page, game: SetId, values: Record<string, V
   await start(page, ready, `&tab=people&entity=${id}`);
   await expect(page.getByRole("region", { name: "Sheet" })).toBeVisible();
 }
+
+/** The dice fall as told, counted from 0. */
+export const falls = (page: Page, ...sides: number[]) =>
+  page.evaluate((all) => {
+    const real = crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues = ((into: Uint32Array) => (into instanceof Uint32Array && into.length === 1 && all.length ? ((into[0] = all.shift()!), into) : real(into))) as typeof crypto.getRandomValues;
+  }, sides);
