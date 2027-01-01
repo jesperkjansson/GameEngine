@@ -2,8 +2,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1em;
+  flex: 1;
   align-content: start;
   padding: 1em 1.2em 3em;
+  background: var(--gme-sheet);
 }
 .head {
   display: flex;
@@ -37,5 +39,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  margin-left: -0.45em; /* the button's own space, so its words line up with what's below */
   font-weight: 700;
 }

@@ -1,0 +1,107 @@
+.board {
+  isolation: isolate;
+  flex: 1;
+  min-width: 0;
+  background: var(--gme-ground);
+}
+.board :global(.react-flow) {
+  --xy-background-color: transparent;
+  --xy-attribution-background-color: var(--gme-ground);
+  color: inherit;
+}
+.board :global(.react-flow__attribution a) {
+  color: var(--gme-soft);
+}
+.board :global(.react-flow__node) {
+  width: 240px;
+  cursor: pointer;
+}
+.board :global(.react-flow__node:focus-visible) {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 4px;
+}
+.card {
+  position: relative;
+}
+.target,
+.source {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  background: none;
+}
+.target {
+  pointer-events: none;
+}
+/* Where a line is drawn from: larger than it looks, so a finger finds it. */
+.source {
+  right: -2px;
+  width: 30px;
+  height: 44px;
+  cursor: crosshair;
+}
+.source::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 5px);
+  left: calc(50% - 5px);
+  width: 10px;
+  height: 10px;
+  border: var(--gme-line) solid var(--gme-line-colour);
+  background: var(--gme-sheet);
+  opacity: 0;
+}
+.board :global(.react-flow__node:hover) .source::after,
+.board :global(.react-flow__node:focus) .source::after,
+.source:global(.connectingfrom)::after {
+  opacity: 1;
+}
+.line,
+.reach {
+  fill: none;
+}
+.line {
+  stroke: var(--gme-line-colour);
+  stroke-width: var(--gme-line);
+}
+.reach {
+  stroke: transparent;
+  stroke-width: 18;
+  pointer-events: stroke;
+}
+.when {
+  position: absolute;
+  max-width: 11em;
+  background: var(--gme-ground);
+  font-size: 0.87em;
+  pointer-events: all;
+}
+.when[data-empty]:not(:focus-within, :hover) {
+  opacity: 0;
+}
+.write {
+  display: flex;
+  align-items: center;
+  width: 15em;
+  background: var(--gme-sheet);
+}
+.write > :first-child {
+  flex: 1;
+}
+.tools {
+  display: flex;
+  margin: 0.5em;
+  background: var(--gme-ground);
+}
+.help {
+  max-width: 24em;
+  margin: 1em 1em 2.2em;
+  color: var(--gme-soft);
+  font-size: 0.9em;
+}
+@media (pointer: coarse) {
+  .source::after,
+  .when[data-empty]:not(:focus-within, :hover) {
+    opacity: 1;
+  }
+}

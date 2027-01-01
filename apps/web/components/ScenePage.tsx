@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { addLink, addScene, editLink, editScene, mentionsIn, removeLink, type Id } from "@gme/core";
 import { Button, IconButton, Row, Select, TextField } from "@gme/ui";
 import { useAddress } from "@/lib/address";
+import { takeFresh } from "@/lib/fresh";
 import { t } from "@/lib/i18n";
 import { sceneName } from "@/lib/names";
 import { useCampaign } from "@/lib/store";
@@ -15,13 +16,15 @@ export function ScenePage({ id }: { id: Id }) {
   const scene = useCampaign((c) => c.campaign!.scenes[id])!;
   const change = useCampaign((c) => c.change);
   const { go } = useAddress();
+  const title = useRef<HTMLInputElement & HTMLTextAreaElement>(null);
+  useEffect(() => void (takeFresh(id) && title.current?.focus()), [id]);
   const edit = (patch: Parameters<typeof editScene>[2], part: string) => change((c) => editScene(c, id, patch), `scene:${id}:${part}`);
 
   return (
     <section aria-label={t("scene")} className={s.scene}>
       <div className={s.head}>
         <div className={s.title}>
-          <TextField look="title" hideLabel label={t("scene.title")} placeholder={t("scene.untitled")} value={scene.title} onChange={(title) => edit({ title }, "title")} />
+          <TextField look="title" hideLabel inputRef={title} label={t("scene.title")} placeholder={t("scene.untitled")} value={scene.title} onChange={(title) => edit({ title }, "title")} />
         </div>
         <IconButton label={t("scene.close")} icon={<X />} onPress={() => go({ scene: null })} />
       </div>

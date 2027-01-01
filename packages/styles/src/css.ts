@@ -53,12 +53,6 @@ function hand({ line: { width, wobble }, corner: { kind } }: Style): Vars {
   };
 }
 
-const GRID = {
-  dots: "radial-gradient(var(--gme-faint) 1px, transparent 1px)",
-  lines: "linear-gradient(var(--gme-faint) 1px, transparent 1px), linear-gradient(90deg, var(--gme-faint) 1px, transparent 1px)",
-  none: "none",
-};
-
 /** A style as the values every component reads. The only way looks reach the page. */
 export function styleToCss(s: Style): Vars {
   return {
@@ -78,7 +72,6 @@ export function styleToCss(s: Style): Vars {
     "--gme-radius": px(s.corner.kind === "round" ? s.corner.size : 0),
     "--gme-clip": clip(s),
     ...hand(s),
-    "--gme-grid": GRID[s.grid],
     "--gme-ms": `${s.motion.ms}ms`,
     "--gme-ease": s.motion.steps ? `steps(${s.motion.steps}, end)` : "ease-out",
   };

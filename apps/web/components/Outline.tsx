@@ -4,6 +4,7 @@ import { Ellipsis, Plus } from "lucide-react";
 import { addChapter, addScene, moveScene, plain, removeChapter, removeScene, renameChapter, editScene, type Campaign, type Id } from "@gme/core";
 import { Button, Menu, Row, TextField } from "@gme/ui";
 import { useAddress } from "@/lib/address";
+import { markFresh } from "@/lib/fresh";
 import { t } from "@/lib/i18n";
 import { useNarrow } from "@/lib/media";
 import { chapterName, sceneName } from "@/lib/names";
@@ -47,8 +48,10 @@ export function Outline() {
       const at = after ? c.chapters.find((x) => x.id === chapterId)!.sceneIds.indexOf(after) + 1 : Infinity;
       return moveScene(added.campaign, id, chapterId, at);
     });
-    if (narrow) go({ scene: id });
-    else next.current = id;
+    if (narrow) {
+      markFresh(id);
+      go({ scene: id });
+    } else next.current = id;
   }
   function remove(id: Id) {
     if (open === id) go({ scene: null }, "replace");
