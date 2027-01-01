@@ -25,7 +25,7 @@ export function TextEditor({ label, placeholder, value, onChange, place }: Props
   /** The text as this editor last knew it. Anything else comes from undo or another tab. */
   const mine = useRef(value);
   const editor = useEditor({
-    immediatelyRender: false,
+    immediatelyRender: true, // only ever loaded in the browser: see LazyTextEditor
     extensions: kit,
     content: value,
     editorProps: { attributes: { role: "textbox", "aria-multiline": "true", "aria-label": label } },
@@ -38,22 +38,21 @@ export function TextEditor({ label, placeholder, value, onChange, place }: Props
   const on = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
-      empty: !!e?.isEmpty,
-      bold: !!e?.isActive("bold"),
-      italic: !!e?.isActive("italic"),
-      heading: !!e?.isActive("heading"),
-      list: !!e?.isActive("bulletList"),
-      secret: !!e?.isActive("secret"),
+      empty: e.isEmpty,
+      bold: e.isActive("bold"),
+      italic: e.isActive("italic"),
+      heading: e.isActive("heading"),
+      list: e.isActive("bulletList"),
+      secret: e.isActive("secret"),
     }),
   });
 
   useEffect(() => {
-    if (!editor || value === mine.current) return;
+    if (value === mine.current) return;
     mine.current = value;
     bringTo(editor, value);
   }, [editor, value]);
 
-  if (!editor) return null;
   const run = () => editor.chain().focus();
   return (
     <div className={s.editor}>

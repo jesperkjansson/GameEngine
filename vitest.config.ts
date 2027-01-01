@@ -8,7 +8,7 @@ const ARIA = ["Button", "FieldError", "Input", "Label", "Menu", "Popover", "Tabs
 const stories = (style: string, phone: boolean) => ({
   extends: true as const,
   // Found one by one during the run, these would reload the page under the tests.
-  optimizeDeps: { include: ["react", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime", "react-aria", "zod", ...ARIA.map((part) => `react-aria-components/${part}`)] },
+  optimizeDeps: { include: ["react", "react-dom/client", "react/jsx-runtime", "react/jsx-dev-runtime", "react-aria", "zod/mini", ...ARIA.map((part) => `react-aria-components/${part}`)] },
   plugins: [storybookTest({ configDir: "packages/ui/.storybook" })],
   test: {
     name: `ui-${style}`,

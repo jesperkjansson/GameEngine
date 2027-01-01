@@ -1,1 +1,51 @@
 # GameEngine
+
+A place for game masters to build their stories: scenes, the ways between them, and everyone the players will meet. For any tabletop game.
+
+**This is the first part: the story and campaign builder.** Rule sets and playing together at a table aren't here yet. They're described in [the design](docs/superpowers/specs/2026-12-29-gamemaster-engine-design.md).
+
+## What you can do
+
+- Write a campaign as chapters and scenes, in an outline or on a board with lines between the scenes.
+- Name people, places and things with `@` while you write. Each gets a page of its own that shows where it's named.
+- Mark text only you should see. It's left out when you save a version for the players.
+- Find any word with Ctrl+K, and undo anything with Ctrl+Z.
+- Choose a style: blank paper or pixel. Or [make your own](docs/making-a-style.md).
+
+Your campaigns are saved in your browser, on your computer, and aren't sent anywhere. To move one, or to keep a copy, save it to a file. If you clear your browser's data, the campaigns go with it.
+
+## Run it
+
+You need [Node](https://nodejs.org) 22 or later.
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## Work on it
+
+| Part | What it is |
+|---|---|
+| `packages/core` | what a campaign is and every change you can make to it. No screen, no browser |
+| `packages/styles` | the styles, as values, and the check that they can be read |
+| `packages/ui` | buttons, fields, cards and the rest, which look as the style says |
+| `apps/web` | the app |
+
+| Command | What it does |
+|---|---|
+| `npm run storybook` | shows every component, in every style |
+| `npm test` | the rules of campaigns and styles |
+| `npm run test:ui` | every component, in a browser |
+| `npm run build && npm run test:e2e` | the whole app, in a browser |
+| `npm run lint` and `npm run typecheck` | the code itself |
+
+The browser tests need Chromium once: `npx playwright install chromium`.
+
+`npm run build` makes plain files in `apps/web/out`, which any web host can serve.
+
+## Licence
+
+The engine is in the public domain ([the Unlicense](LICENSE)): do what you like with it. The fonts and packages it uses have licences of their own, listed on the app's credits page.

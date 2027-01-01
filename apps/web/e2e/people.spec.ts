@@ -50,6 +50,15 @@ test("add a place and write about it, naming someone", async ({ page }) => {
   await expect.poll(async () => (await stored(page))[0]!.entities[reef.id]!.kind).toBe("clue");
 });
 
+test("an empty text says what it's for, until something is written", async ({ page }) => {
+  await start(page, c, `&tab=people&entity=${c.ids["ingrid"]}`);
+  const empty = page.locator("[data-empty^='What you know about them']");
+  await expect(empty).toBeVisible();
+  await about(page).getByRole("textbox", { name: "More about them" }).click();
+  await page.keyboard.type("x");
+  await expect(empty).toHaveCount(0);
+});
+
 test("search finds a word inside a scene and opens it", async ({ page }) => {
   await start(page, c);
   if (isNarrow(page)) await page.getByRole("button", { name: "Search", exact: true }).click();
