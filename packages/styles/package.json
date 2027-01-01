@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./paper": "./src/paper.ts",
     "./fonts.css": "./fonts.css"
   },
   "scripts": {
@@ -13,8 +14,19 @@
     "test": "vitest run --root ../.. --project styles"
   },
   "dependencies": {
+    "@fontsource/andika": "^6.0.3",
+    "@fontsource/architects-daughter": "^6.0.0",
     "@fontsource/atkinson-hyperlegible": "^6.0.1",
+    "@fontsource/chakra-petch": "^6.0.3",
+    "@fontsource/cormorant-garamond": "^6.0.3",
+    "@fontsource/courier-prime": "^6.0.2",
+    "@fontsource/fredoka": "^6.0.1",
+    "@fontsource/im-fell-english": "^6.0.0",
+    "@fontsource/pirata-one": "^6.0.0",
     "@fontsource/pixelify-sans": "^6.0.1",
+    "@fontsource/share-tech-mono": "^6.0.0",
+    "@fontsource/special-elite": "^6.0.0",
+    "@fontsource/vt323": "^6.0.2",
     "zod": "^4.6.7"
   },
   "sideEffects": [

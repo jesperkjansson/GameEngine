@@ -1,5 +1,21 @@
-/* The fonts the engine's own styles name. All are free to pass on (OFL-1.1). */
+/* The fonts the engine's own styles name. All are free to pass on (OFL-1.1, and Apache-2.0 for Special Elite). */
 @import "@fontsource/atkinson-hyperlegible/400.css";
 @import "@fontsource/atkinson-hyperlegible/700.css";
 @import "@fontsource/pixelify-sans/400.css";
 @import "@fontsource/pixelify-sans/700.css";
+@import "@fontsource/im-fell-english/400.css";
+@import "@fontsource/chakra-petch/400.css";
+@import "@fontsource/chakra-petch/700.css";
+@import "@fontsource/courier-prime/400.css";
+@import "@fontsource/courier-prime/700.css";
+@import "@fontsource/special-elite/400.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/pirata-one/400.css";
+@import "@fontsource/share-tech-mono/400.css";
+@import "@fontsource/architects-daughter/400.css";
+@import "@fontsource/vt323/400.css";
+@import "@fontsource/andika/400.css";
+@import "@fontsource/andika/700.css";
+@import "@fontsource/fredoka/400.css";
+@import "@fontsource/fredoka/700.css";

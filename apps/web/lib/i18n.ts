@@ -9,6 +9,9 @@ export function t(key: MessageKey, vars: Record<string, string | number> = {}): 
   return en[key].replace(/\{(\w+)\}/g, (whole, name: string) => String(vars[name] ?? whole));
 }
 
+/** A line about a look. A style someone else made has none. */
+export const styleAbout = (id: string): string | undefined => (Object.hasOwn(en, `style.${id}`) ? t(`style.${id}` as MessageKey) : undefined);
+
 const plural = new Intl.PluralRules("en");
 export function tn(key: Counted, n: number): string {
   return t(`${key}.${plural.select(n) === "one" ? "one" : "other"}` as MessageKey, { n });

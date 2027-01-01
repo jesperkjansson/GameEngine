@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { newCampaign } from "@gme/core";
-import { paper } from "@gme/styles";
+import { paper } from "@gme/styles/paper";
 import { Button, Dialog, FileButton, IconButton, Notice, Row, TextField } from "@gme/ui";
 import { useAwake } from "@/lib/awake";
 import { addFromFile } from "@/lib/files";

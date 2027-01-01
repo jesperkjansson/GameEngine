@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { STYLES, contrast, paper, parseStyle, problems, styleToCss } from "./index";
 
@@ -12,7 +15,25 @@ describe.each(STYLES.map((s) => [s.id, s] as const))("%s", (_, style) => {
   it("can be read", () => expect(problems(style)).toEqual([]));
 });
 
-it("has blank paper first, and pixel", () => expect(STYLES.map((s) => s.id)).toEqual(["paper", "pixel"]));
+it("has blank paper first, and eight more", () =>
+  expect(STYLES.map((s) => s.id)).toEqual(["paper", "pixel", "map", "star", "case", "vigil", "plan", "terminal", "picture"]));
+
+describe("every font a style names", () => {
+  const find = createRequire(import.meta.url), fonts = readFileSync(join(import.meta.dirname, "../fonts.css"), "utf8");
+  const named = STYLES.flatMap((s) => [...new Set([s.type.text, s.type.title])].map((font) => [font, s] as const));
+  it.each(named)("%s comes with the engine, is free to pass on, and can write in many languages", (font, style) => {
+    const folder = dirname(find.resolve(`@fontsource/${font.toLowerCase().replaceAll(" ", "-")}/package.json`));
+    const name = `@fontsource/${font.toLowerCase().replaceAll(" ", "-")}`;
+    for (const weight of ["400", "700"]) {
+      if (existsSync(join(folder, `${weight}.css`))) expect(fonts).toContain(`"${name}/${weight}.css"`);
+    }
+    const { license } = JSON.parse(readFileSync(join(folder, "package.json"), "utf8"));
+    expect(style.credits.find((c) => c.what === `The font ${font}`)?.licence).toBe(license);
+const ranges = [...readFileSync(join(folder, "400.css"), "utf8").matchAll(/U\+([0-9A-F]+)(?:-([0-9A-F]+))?/gi)].map(([, from, to]) => [parseInt(from!, 16), parseInt(to ?? from!, 16)] as const);
+    const missing = [..."abcXYZ0189?!åäöÅÄÖéñüçßøæ“”’–…"].filter((ch) => !ranges.some(([from, to]) => ch.codePointAt(0)! >= from && ch.codePointAt(0)! <= to));
+    expect(missing).toEqual([]);
+  });
+});
 
 it("knows how well two colours can be told apart", () => {
   expect(contrast("#000", "#fff")).toBeCloseTo(21);

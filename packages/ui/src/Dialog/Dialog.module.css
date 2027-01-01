@@ -40,8 +40,11 @@
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
+/* The room above and below is for fonts taller than their line, which would otherwise look like more to scroll to. */
 .body {
   min-height: 0;
+  margin-block: -0.15em;
+  padding-block: 0.15em;
   overflow: auto;
   overflow-wrap: anywhere;
 }

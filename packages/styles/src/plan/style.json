@@ -1,0 +1,14 @@
+{
+  "id": "plan",
+  "name": "Blueprint",
+  "colour": { "ground": "#14437a", "sheet": "#14437a", "ink": "#f3f8ff", "soft": "#c3d6ee", "line": "#dbe8f8", "faint": "#3a689f", "mark": "#ffffff", "onMark": "#14437a", "secret": "#ffd68a" },
+  "type": { "text": "Share Tech Mono", "title": "Architects Daughter", "size": 15 },
+  "line": { "width": 1.5, "wobble": 4 },
+  "corner": { "kind": "square", "size": 0 },
+  "grid": "lines",
+  "motion": { "ms": 160, "steps": null },
+  "credits": [
+    { "what": "The font Share Tech Mono", "author": "Carrois Type Design", "source": "https://fontsource.org/fonts/share-tech-mono", "licence": "OFL-1.1" },
+    { "what": "The font Architects Daughter", "author": "Kimberly Geswein", "source": "https://fontsource.org/fonts/architects-daughter", "licence": "OFL-1.1" }
+  ]
+}

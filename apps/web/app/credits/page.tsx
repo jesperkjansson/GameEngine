@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { STYLES } from "@gme/styles";
 import { Credits } from "@/components/Credits";
 import { t } from "@/lib/i18n";
 import { packages } from "@/lib/packages";
@@ -6,5 +7,6 @@ import { packages } from "@/lib/packages";
 export const metadata: Metadata = { title: t("credits.title") };
 
 export default async function Page() {
-  return <Credits packages={await packages()} />;
+  const parts = STYLES.map((s) => ({ id: s.id, title: t("credits.style", { name: s.name }), credits: s.credits }));
+  return <Credits parts={parts} packages={await packages()} />;
 }

@@ -1,0 +1,13 @@
+{
+  "id": "map",
+  "name": "Old map",
+  "colour": { "ground": "#ecdfc2", "sheet": "#f6edd8", "ink": "#33241a", "soft": "#6a5240", "line": "#5a3f2b", "faint": "#c9b48c", "mark": "#7a2e1d", "onMark": "#fbf4e4", "secret": "#8a2b1c" },
+  "type": { "text": "IM Fell English", "title": "IM Fell English", "size": 18 },
+  "line": { "width": 1.5, "wobble": 6 },
+  "corner": { "kind": "square", "size": 0 },
+  "grid": "none",
+  "motion": { "ms": 160, "steps": null },
+  "credits": [
+    { "what": "The font IM Fell English", "author": "Igino Marini", "source": "https://fontsource.org/fonts/im-fell-english", "licence": "OFL-1.1" }
+  ]
+}

@@ -30,6 +30,8 @@ export default defineConfig({
       { test: { name: "web", include: ["apps/web/lib/**/*.test.ts"] } },
       stories("paper", false),
       stories("pixel", true),
+      // The other looks, when asked for: GME_LOOKS=map,star npx vitest run --project "look-*"
+      ...(process.env["GME_LOOKS"]?.split(",") ?? []).map((style) => { const s = stories(style, false); return { ...s, test: { ...s.test, name: `look-${style}` } }; }),
     ],
   },
 });

@@ -1,0 +1,14 @@
+{
+  "id": "vigil",
+  "name": "Vigil",
+  "colour": { "ground": "#120f12", "sheet": "#1c171b", "ink": "#ece3d6", "soft": "#b3a596", "line": "#9a8776", "faint": "#3d3236", "mark": "#b8323a", "onMark": "#ffffff", "secret": "#f08a80" },
+  "type": { "text": "Cormorant Garamond", "title": "Pirata One", "size": 19 },
+  "line": { "width": 1, "wobble": 0 },
+  "corner": { "kind": "square", "size": 0 },
+  "grid": "none",
+  "motion": { "ms": 160, "steps": null },
+  "credits": [
+    { "what": "The font Cormorant Garamond", "author": "Christian Thalmann", "source": "https://fontsource.org/fonts/cormorant-garamond", "licence": "OFL-1.1" },
+    { "what": "The font Pirata One", "author": "Rodrigo Fuenzalida and Nicolas Massi", "source": "https://fontsource.org/fonts/pirata-one", "licence": "OFL-1.1" }
+  ]
+}

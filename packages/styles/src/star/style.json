@@ -1,0 +1,13 @@
+{
+  "id": "star",
+  "name": "Star chart",
+  "colour": { "ground": "#0b1226", "sheet": "#121c38", "ink": "#e6edfb", "soft": "#a3b3d4", "line": "#7f9bd1", "faint": "#2b3a63", "mark": "#f2c14e", "onMark": "#0b1226", "secret": "#ff9d8a" },
+  "type": { "text": "Chakra Petch", "title": "Chakra Petch", "size": 15 },
+  "line": { "width": 1, "wobble": 0 },
+  "corner": { "kind": "cut", "size": 10 },
+  "grid": "lines",
+  "motion": { "ms": 160, "steps": null },
+  "credits": [
+    { "what": "The font Chakra Petch", "author": "Cadson Demak", "source": "https://fontsource.org/fonts/chakra-petch", "licence": "OFL-1.1" }
+  ]
+}

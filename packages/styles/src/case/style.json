@@ -1,0 +1,14 @@
+{
+  "id": "case",
+  "name": "Case file",
+  "colour": { "ground": "#d9c7a0", "sheet": "#fbf7ec", "ink": "#26221c", "soft": "#5b5141", "line": "#4a4234", "faint": "#bda97e", "mark": "#9c1c1c", "onMark": "#ffffff", "secret": "#9c1c1c" },
+  "type": { "text": "Courier Prime", "title": "Special Elite", "size": 15 },
+  "line": { "width": 1, "wobble": 0 },
+  "corner": { "kind": "square", "size": 0 },
+  "grid": "none",
+  "motion": { "ms": 160, "steps": null },
+  "credits": [
+    { "what": "The font Courier Prime", "author": "Alan Dague-Greene", "source": "https://fontsource.org/fonts/courier-prime", "licence": "OFL-1.1" },
+    { "what": "The font Special Elite", "author": "Astigmatic", "source": "https://fontsource.org/fonts/special-elite", "licence": "Apache-2.0" }
+  ]
+}

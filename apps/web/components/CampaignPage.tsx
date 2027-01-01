@@ -15,7 +15,7 @@ import { StylePicker } from "./StylePicker";
 import { TextLink } from "./TextLink";
 import s from "./CampaignPage.module.css";
 
-const back = <TextLink href="/"><ArrowLeft aria-hidden />{t("campaigns.all")}</TextLink>;
+const back = <TextLink href="/"><ArrowLeft aria-hidden /><span className={s.back}>{t("campaigns.all")}</span></TextLink>;
 
 export function CampaignPage() {
   const { id, tab, go } = useAddress();

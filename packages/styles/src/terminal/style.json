@@ -1,0 +1,13 @@
+{
+  "id": "terminal",
+  "name": "Terminal",
+  "colour": { "ground": "#07120b", "sheet": "#0b1a10", "ink": "#8df5a5", "soft": "#5fbf78", "line": "#4fa868", "faint": "#1d4a2a", "mark": "#8df5a5", "onMark": "#07120b", "secret": "#ffcf6b" },
+  "type": { "text": "VT323", "title": "VT323", "size": 20 },
+  "line": { "width": 2, "wobble": 0 },
+  "corner": { "kind": "stepped", "size": 4 },
+  "grid": "none",
+  "motion": { "ms": 160, "steps": 6 },
+  "credits": [
+    { "what": "The font VT323", "author": "Peter Hull", "source": "https://fontsource.org/fonts/vt323", "licence": "OFL-1.1" }
+  ]
+}

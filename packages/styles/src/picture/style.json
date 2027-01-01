@@ -1,0 +1,14 @@
+{
+  "id": "picture",
+  "name": "Picture book",
+  "colour": { "ground": "#fdf1e3", "sheet": "#ffffff", "ink": "#3a2e4a", "soft": "#6d5f7e", "line": "#8a73a8", "faint": "#e6d3ea", "mark": "#2f6f62", "onMark": "#ffffff", "secret": "#a8431f" },
+  "type": { "text": "Andika", "title": "Fredoka", "size": 16 },
+  "line": { "width": 2, "wobble": 0 },
+  "corner": { "kind": "round", "size": 18 },
+  "grid": "dots",
+  "motion": { "ms": 160, "steps": null },
+  "credits": [
+    { "what": "The font Andika", "author": "SIL International", "source": "https://fontsource.org/fonts/andika", "licence": "OFL-1.1" },
+    { "what": "The font Fredoka", "author": "The Fredoka Project Authors", "source": "https://fontsource.org/fonts/fredoka", "licence": "OFL-1.1" }
+  ]
+}

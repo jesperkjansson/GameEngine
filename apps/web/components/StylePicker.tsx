@@ -1,11 +1,9 @@
 "use client";
 import { STYLES } from "@gme/styles";
 import { Card, StyleRoot } from "@gme/ui";
-import { t, type MessageKey } from "@/lib/i18n";
+import { styleAbout, t } from "@/lib/i18n";
 import { useCampaign } from "@/lib/store";
 import s from "./StylePicker.module.css";
-
-const ABOUT: Record<string, MessageKey> = { paper: "style.paper", pixel: "style.pixel" };
 
 export function StylePicker() {
   const chosen = useCampaign((c) => c.campaign!.styleId);
@@ -20,7 +18,7 @@ export function StylePicker() {
             <div className={s.sample}>
               <Card
                 title={style.name}
-                text={ABOUT[style.id] && t(ABOUT[style.id]!)}
+                text={styleAbout(style.id)}
                 footer={style.id === chosen ? t("style.chosen") : t("style.choose")}
                 selected={style.id === chosen}
                 onPress={() => change((c) => ({ ...c, styleId: style.id }))}
