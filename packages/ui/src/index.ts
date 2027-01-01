@@ -1,5 +1,6 @@
 export { StyleRoot } from "./StyleRoot/StyleRoot";
 export { Frame, frame, type FrameProps } from "./Frame/Frame";
+export { Surface, type SurfaceKind, type SurfaceProps } from "./Surface/Surface";
 export { Button, type ButtonProps } from "./Button/Button";
 export { IconButton, type IconButtonProps } from "./IconButton/IconButton";
 export { FileButton, type FileButtonProps } from "./FileButton/FileButton";

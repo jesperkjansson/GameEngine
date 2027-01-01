@@ -87,14 +87,13 @@ def tile(colour, size=36, cut=6, line=None, rough=.1, seed=4):
         rim = d.box(2, 2, size - 2, size - 2) & ~d.box(3, 3, size - 3, size - 3); d.im[rim] = rgb(line)
     return d
 
-def shade(corner=150):
-    """The dark at the edges of the table. Black, with pixels left out."""
+def shade(corner=150, steps=12, most=.6):
+    """The dark at the edges of the table: black in steps, with the steps worked into each other."""
     size = corner * 2 + 4; near = np.minimum(np.arange(size), np.arange(size)[::-1]).astype(float)
-    a = np.minimum(1, np.hypot(np.clip(1 - near / corner, 0, 1)[:, None], np.clip(1 - near / corner, 0, 1)[None]))
-    on = a ** 2.2 * .8 > np.tile(DITHER + .5, (size // 4 + 1,) * 2)[:size, :size]
-    return on
+    side = np.clip(1 - near / corner, 0, 1); a = np.minimum(1, np.hypot(side[:, None], side[None])) ** 2.2
+    return np.floor(a * steps + np.tile(DITHER + .47, (size // 4 + 1,) * 2)[:size, :size]).clip(0, steps) / steps * most
 
-INK, LAMP = "#33261a", "#3a2c20"
+LAMP = "#45342a"
 PIECES = {  # by day, by night
     "wood": (planks, None),
     "paper": (paper, lambda: paper(colour=LAMP, dark=.55)),
@@ -102,7 +101,7 @@ PIECES = {  # by day, by night
     "card-on": (lambda: paper(72, 10, seed=21, edge="#d3a232", dark=.34), lambda: paper(72, 10, LAMP, 21, edge="#a97a1b", dark=.5)),
     "tile": (lambda: tile("#482e20", line="#6e4830"), lambda: tile("#201510", line="#4c3a27")),
     "tile-on": (lambda: tile("#86211d", line="#efc95a"), lambda: tile("#5c1717", line="#a97a1b")),
-    "button": (lambda: tile(INK, 24, 4, rough=.05), lambda: tile("#5a3a27", 24, 4, rough=.05)),
+    "button": (lambda: tile("#5a3a27", 24, 4, rough=.05), None),
     "button-main": (lambda: tile("#86211d", 24, 4, rough=.05), lambda: tile("#86211d", 24, 4, rough=.05)),
 }
 
@@ -115,6 +114,6 @@ if __name__ == "__main__":
     for night, when in enumerate(("day", "night")):
         (out / when).mkdir(parents=True, exist_ok=True)
         for name, draw in PIECES.items():
-            d = (draw[night] or draw[0])(); dim = night and not draw[1]
+            d = (draw[night] or draw[0])(); dim = night and name == "wood"
             save(out / when / f"{name}.png", to_palette(d.im * (np.array([.5, .5, .58]) if dim else 1), 15 if d.im.mean() > 100 else 9), d.on)
-    Image.fromarray(np.dstack([np.zeros((304, 304, 3)), shade() * 255 * .55]).astype("uint8")).quantize(4).save(out / "shade.png", optimize=True)
+    Image.fromarray(np.dstack([np.zeros((304, 304, 3)), shade() * 255]).astype("uint8")).quantize(16).save(out / "shade.png", optimize=True)

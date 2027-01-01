@@ -16,8 +16,8 @@ export function Card({ title, text, footer, selected, onPress, titleId }: CardPr
     </span>
   );
   return onPress ? (
-    <AriaButton onPress={onPress} className={cx(frame, s.card, s.press)} data-selected={selected || undefined}>{inside}</AriaButton>
+    <AriaButton onPress={onPress} data-surface="card" className={cx(frame, s.card, s.press)} data-selected={selected || undefined}>{inside}</AriaButton>
   ) : (
-    <Frame selected={selected} className={s.card}>{inside}</Frame>
+    <Frame selected={selected} data-surface="card" className={s.card}>{inside}</Frame>
   );
 }

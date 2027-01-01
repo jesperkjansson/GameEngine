@@ -45,7 +45,7 @@ function Open({ title, onClose, children, actions, readyToAct }: Omit<DialogProp
       onPointerDown={(e) => void (beside.current = e.target === e.currentTarget)}
       onClick={(e) => beside.current && e.target === e.currentTarget && onClose()}
     >
-      <div className={cx(frame, s.sheet)}>
+      <div className={cx(frame, s.sheet)} data-surface="paper">
         <div className={s.inside}>
           <h2 id={id} className={s.title}>{title}</h2>
           <div className={s.body} ref={body}>{children}</div>

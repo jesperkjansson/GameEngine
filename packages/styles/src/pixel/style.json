@@ -2,7 +2,7 @@
   "id": "pixel",
   "name": "Pixel",
   "material": "table",
-  "colour": { "ground": "#e8d5ae", "sheet": "#f3e4c4", "ink": "#33261a", "soft": "#5f4a30", "line": "#6a5337", "faint": "#c9ad7c", "mark": "#86211d", "onMark": "#faf1dc", "secret": "#86211d" },
+  "colour": { "ground": "#e8d5ae", "sheet": "#eedcb6", "ink": "#33261a", "soft": "#5f4a30", "line": "#6a5337", "faint": "#c9ad7c", "mark": "#86211d", "onMark": "#faf1dc", "secret": "#86211d" },
   "table": { "ground": "#33221a", "sheet": "#33261a", "ink": "#f3e4c4", "soft": "#dcc496", "line": "#b38257", "faint": "#84583a", "mark": "#efc95a", "onMark": "#1e1410", "secret": "#f6c3b1" },
   "night": {
     "colour": { "ground": "#2a1b14", "sheet": "#33261a", "ink": "#f3e4c4", "soft": "#dcc496", "line": "#b38257", "faint": "#6a5337", "mark": "#efc95a", "onMark": "#1e1410", "secret": "#f0b09c" },

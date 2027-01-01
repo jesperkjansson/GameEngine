@@ -19,7 +19,7 @@ export type ButtonProps = {
 
 export function Button({ kind = "plain", children, pressed, ...rest }: ButtonProps) {
   return (
-    <AriaButton {...rest} aria-pressed={pressed} className={cx(kind !== "quiet" && frame, s.button, s[kind])}>
+    <AriaButton {...rest} aria-pressed={pressed} data-surface={kind !== "quiet" ? "button" : undefined} data-main={kind === "main" || undefined} className={cx(kind !== "quiet" && frame, s.button, s[kind])}>
       <span className={s.label}>{children}</span>
     </AriaButton>
   );

@@ -9,8 +9,25 @@
   grid-template-columns: minmax(15em, 19em) minmax(0, 1fr) minmax(22em, 30em);
 }
 .outline,
-.scene {
+.scroll {
   overflow: auto;
+}
+.scene,
+.alone {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.alone {
+  flex: 1;
+}
+/* A sheet on the table needs no line beside it. */
+:global([data-material]) .scene {
+  margin: 0.4em 0.4em 0.4em 0;
+  border: 0;
+}
+:global([data-material]) .scroll {
+  margin: 8px;
 }
 .side {
   display: flex;

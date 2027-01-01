@@ -5,7 +5,6 @@
   flex: 1;
   align-content: start;
   padding: 1em 1.2em 3em;
-  background: var(--gme-sheet);
 }
 .head {
   display: flex;

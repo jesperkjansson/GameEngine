@@ -25,7 +25,7 @@ export function Story() {
   }, []);
 
   if (narrow) {
-    if (open) return <ScenePage key={open} id={open} />;
+    if (open) return <div className={s.alone} data-surface="paper"><ScenePage key={open} id={open} /></div>;
     return (
       <>
         <div className={s.switch}>
@@ -39,7 +39,7 @@ export function Story() {
     <div className={s.story} data-open={!!open || undefined}>
       <div className={s.side}><div className={s.outline}><Outline /></div><Next /></div>
       <div className={s.board}><Board /></div>
-      {open && <div className={s.scene}><ScenePage key={open} id={open} /></div>}
+      {open && <div className={s.scene} data-surface="paper"><div className={s.scroll}><ScenePage key={open} id={open} /></div></div>}
     </div>
   );
 }

@@ -70,6 +70,7 @@ function About({ id }: { id: Id }) {
     change((c) => removeEntity(c, id));
   }
   return (
+    <div className={s.sheet} data-surface="paper">
     <section aria-label={t("entity")} className={s.about}>
       <div className={s.head}>
         <div className={s.name}>
@@ -90,6 +91,7 @@ function About({ id }: { id: Id }) {
         <Button kind="quiet" onPress={remove}><Trash2 aria-hidden />{t("entity.delete", { name: entity.name || t("entity.noName") })}</Button>
       </div>
     </section>
+    </div>
   );
 }
 

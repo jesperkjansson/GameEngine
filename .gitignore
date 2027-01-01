@@ -9,3 +9,4 @@ next-env.d.ts
 .superpowers/
 .DS_Store
 .env*
+apps/web/shots/

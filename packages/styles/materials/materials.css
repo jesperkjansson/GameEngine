@@ -1,0 +1,138 @@
+/*
+ * What things on the table look like. Every surface has the colours for words
+ * on it; where a style names a material, it also has that material's picture:
+ * small, drawn in whole pixels, cut in nine and repeated.
+ * Drawn by scripts/draw-materials.py.
+ */
+[data-style] [data-surface="paper"],
+[data-style] [data-surface="card"] {
+  --gme-ground: var(--gme-paper-ground);
+  --gme-sheet: var(--gme-paper-sheet);
+  --gme-ink: var(--gme-paper-ink);
+  --gme-soft: var(--gme-paper-soft);
+  --gme-line-colour: var(--gme-paper-line-colour);
+  --gme-faint: var(--gme-paper-faint);
+  --gme-mark: var(--gme-paper-mark);
+  --gme-on-mark: var(--gme-paper-on-mark);
+  --gme-secret: var(--gme-paper-secret);
+  color: var(--gme-ink);
+}
+[data-style] [data-surface="tile"] {
+  --gme-ground: var(--gme-table-ground);
+  --gme-sheet: var(--gme-table-sheet);
+  --gme-ink: var(--gme-table-ink);
+  --gme-soft: var(--gme-table-soft);
+  --gme-line-colour: var(--gme-table-line-colour);
+  --gme-faint: var(--gme-table-faint);
+  --gme-mark: var(--gme-table-mark);
+  --gme-on-mark: var(--gme-table-on-mark);
+  --gme-secret: var(--gme-table-secret);
+  color: var(--gme-ink);
+}
+
+/* One drawn pixel, in whole points. */
+[data-material] {
+  --gme-px: 2px;
+}
+@media (min-width: 768px) {
+  [data-material] {
+    --gme-px: 3px;
+  }
+}
+@media (min-width: 2200px) {
+  [data-material] {
+    --gme-px: 4px;
+  }
+}
+
+/* The table itself, and the dark at its edges. Named twice to come before the root's own ground. */
+[data-material="table"][data-style] {
+  isolation: isolate;
+  background: var(--gme-ground) url("./table/day/wood.png") 0 0 / calc(256 * var(--gme-px)) auto;
+  image-rendering: pixelated;
+}
+[data-material="table"][data-night] {
+  background-image: url("./table/night/wood.png");
+}
+[data-material="table"]:not([data-style] *)::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  border: min(calc(150 * var(--gme-px)), 45vmin) solid transparent;
+  border-image: url("./table/shade.png") 150 repeat;
+  pointer-events: none;
+}
+
+/* Not in a look that is shown inside this one. A browser that doesn't know @scope draws lines instead. */
+@scope ([data-material="table"]) to ([data-style]) {
+  /* The picture above, the colour under it: seen before the picture is there, and where two pieces meet at an uneven zoom. */
+  :scope [data-surface] {
+    position: relative;
+    isolation: isolate;
+    background: none;
+  }
+  :scope [data-surface]::before,
+  :scope [data-surface]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    clip-path: none;
+    mask: none;
+    pointer-events: none;
+  }
+  :scope [data-surface]::before {
+    z-index: -1;
+    border: calc(var(--cut) * var(--gme-px)) solid transparent;
+    background: none;
+  }
+  :scope [data-surface]::after {
+    inset: calc(2 * var(--gme-px));
+    z-index: -2;
+    background: var(--under, var(--gme-sheet));
+  }
+
+  :scope [data-surface="paper"] { --cut: 16; }
+  :scope [data-surface="card"] { --cut: 10; }
+  :scope [data-surface="tile"] { --cut: 6; }
+  :scope [data-surface="button"] { --cut: 4; --under: var(--gme-table-sheet); }
+
+  :scope [data-surface="paper"]::before { border-image: url("./table/day/paper.png") 16 fill repeat; }
+  :scope [data-surface="card"]::before { border-image: url("./table/day/card.png") 10 fill repeat; }
+  :scope [data-surface="card"][data-selected]::before { border-image: url("./table/day/card-on.png") 10 fill repeat; }
+  :scope [data-surface="tile"]::before { border-image: url("./table/day/tile.png") 6 fill repeat; }
+  :scope [data-surface="tile"][data-selected]::before { border-image: url("./table/day/tile-on.png") 6 fill repeat; }
+  :scope [data-surface="button"]::before { border-image: url("./table/day/button.png") 4 fill repeat; }
+  :scope [data-surface="button"]:is([data-main], [aria-pressed="true"])::before { border-image: url("./table/day/button-main.png") 4 fill repeat; }
+
+  :scope[data-night] [data-surface="paper"]::before { border-image-source: url("./table/night/paper.png"); }
+  :scope[data-night] [data-surface="card"]::before { border-image-source: url("./table/night/card.png"); }
+  :scope[data-night] [data-surface="card"][data-selected]::before { border-image-source: url("./table/night/card-on.png"); }
+  :scope[data-night] [data-surface="tile"]::before { border-image-source: url("./table/night/tile.png"); }
+  :scope[data-night] [data-surface="tile"][data-selected]::before { border-image-source: url("./table/night/tile-on.png"); }
+  :scope[data-night] [data-surface="button"]::before { border-image-source: url("./table/night/button.png"); }
+  :scope[data-night] [data-surface="button"]:is([data-main], [aria-pressed="true"])::before { border-image-source: url("./table/night/button-main.png"); }
+
+  /* A button keeps the colours of what it lies on, for the ring around it; the words on it have the table's. */
+  :scope [data-surface="button"] > * {
+    color: var(--gme-table-ink);
+  }
+  :scope [data-surface="button"][data-hovered]::before {
+    filter: brightness(1.25);
+  }
+  :scope [data-surface="button"][data-disabled]::before,
+  :scope [data-surface="button"][data-disabled]::after {
+    opacity: 0.6;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-material="table"][data-style] {
+    background-image: none;
+  }
+  [data-material="table"]::before,
+  [data-material="table"] [data-surface]::before {
+    display: none;
+  }
+}

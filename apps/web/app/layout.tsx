@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@gme/styles/fonts.css";
+import "@gme/styles/materials.css";
 import { t } from "@/lib/i18n";
 import "./base.css";
 

@@ -38,6 +38,9 @@ Colours are written like `#1d1d1b`.
 | `colour.secret` | "only I can see this" |
 | `type.text`, `type.title` | the names of the fonts |
 | `type.size` | the size of ordinary text, 13 to 24 |
+| `material` | `table` draws the page as wood with paper and cards on it, from the pictures in `packages/styles/materials`. Leave it out for lines only |
+| `table` | with a material: the same colours once more, for what lies straight on the table. `colour` is then for paper and cards |
+| `night` | with a material: `colour` and `table` again, for a dim room |
 | `line.width` | how thick frames are, 1 to 6 |
 | `line.wobble` | how far a line strays from straight, as if drawn by hand, 0 to 8. Only with square corners |
 | `corner.kind` | `square`, `round`, `stepped` (like pixels) or `cut` |

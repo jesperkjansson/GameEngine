@@ -19,7 +19,7 @@ export function Menu({ label, icon, items }: MenuProps) {
   return (
     <MenuTrigger>
       {icon ? <IconButton label={label} icon={icon} /> : <Button>{label}</Button>}
-      <Popover className={cx(frame, s.popover)} placement="bottom end">
+      <Popover data-surface="card" className={cx(frame, s.popover)} placement="bottom end">
         <AriaMenu className={s.menu!} aria-label={label}>
           {items.map((item) => (
             <MenuItem key={item.id} id={item.id} className={s.item!} onAction={item.onAction} isDisabled={!!item.isDisabled}>{item.label}</MenuItem>

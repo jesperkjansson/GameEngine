@@ -9,7 +9,7 @@ export type FileButtonProps = { children: string; /** File endings, such as ".js
 /** Looks like a button, and is the browser's own way to choose a file. */
 export function FileButton({ children, accept, onFile, isDisabled }: FileButtonProps) {
   return (
-    <label className={cx(frame, button.button, s.button)} data-disabled={isDisabled || undefined}>
+    <label data-surface="button" className={cx(frame, button.button, s.button)} data-disabled={isDisabled || undefined}>
       <span className={button.label}>{children}</span>
       <input
         type="file"

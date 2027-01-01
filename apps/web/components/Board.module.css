@@ -4,6 +4,9 @@
   min-width: 0;
   background: var(--gme-ground);
 }
+:global([data-material]) .board {
+  background: none;
+}
 .board :global(.react-flow) {
   --xy-background-color: transparent;
   --xy-attribution-background-color: var(--gme-ground);

@@ -27,3 +27,20 @@
   font-display: swap;
   src: url("./fonts/Pixelbasel.woff2") format("woff2");
 }
+/* Pixelify Sans's 2 is taken for an 8 and its 5 for an S, so its digits come from Pixelbasel. Once for each weight, or the other files win. */
+@font-face {
+  font-family: "Pixelify Sans";
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 108%;
+  src: url("./fonts/Pixelbasel.woff2") format("woff2");
+  unicode-range: U+30-39;
+}
+@font-face {
+  font-family: "Pixelify Sans";
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 108%;
+  src: url("./fonts/Pixelbasel.woff2") format("woff2");
+  unicode-range: U+30-39;
+}

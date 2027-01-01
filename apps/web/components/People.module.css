@@ -26,7 +26,18 @@
   gap: 1em;
   align-content: start;
   padding: 1em 1.2em 3em;
+}
+.sheet {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   background: var(--gme-sheet);
+}
+:global([data-material]) .sheet {
+  margin: 0.4em;
+}
+:global([data-material]) .about {
+  margin: 8px;
 }
 .head {
   display: flex;
