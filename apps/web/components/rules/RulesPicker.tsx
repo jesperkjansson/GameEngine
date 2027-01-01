@@ -3,23 +3,25 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { addEntity, chooseRules, own, rulesOf } from "@gme/core";
 import { SETS, loadSet, type Rules, type SetId } from "@gme/rules";
-import { Button, Card, Notice } from "@gme/ui";
+import { Button, Card, FileButton, Notice } from "@gme/ui";
 import { useAddress } from "@/lib/address";
 import { markFresh } from "@/lib/fresh";
 import { t } from "@/lib/i18n";
+import { fromRulesFile } from "@/lib/rulesFile";
 import { tr } from "@/lib/rulesWords";
 import { useCampaign } from "@/lib/store";
+import { SaveRules } from "./SaveRules";
 import s from "./RulesPicker.module.css";
 
 export function RulesPicker() {
   const campaign = useCampaign((c) => c.campaign)!;
   const change = useCampaign((c) => c.change);
   const { go } = useAddress();
-  const [failed, setFailed] = useState(false);
+  const [said, setSaid] = useState<string | null>(null);
   const rules = rulesOf(campaign), chosen = rules?.id ?? null;
 
   async function choose(id: string | null) {
-    setFailed(false);
+    setSaid(null);
     if (id === chosen) return;
     // The campaign's own copy comes first: it may have been changed.
     const mine = own(campaign.rules ?? {}, id);
@@ -27,8 +29,14 @@ export function RulesPicker() {
       const next = id === null ? null : mine ?? (await loadSet(id as SetId));
       change((c) => chooseRules(c, next));
     } catch {
-      setFailed(true);
+      setSaid(tr("rules.cannotFetch"));
     }
+  }
+  async function open(file: File) {
+    const read = await fromRulesFile(file, campaign);
+    if (!read.ok) return setSaid(tr(`rulesFile.${read.reason}`));
+    change((c) => chooseRules(c, read.rules));
+    setSaid(read.faults.length ? tr("rulesFile.odd", { what: read.faults.slice(0, 3).join(" ") }) : null);
   }
   function addHero() {
     change((c) => {
@@ -47,7 +55,7 @@ export function RulesPicker() {
   return (
     <section className={s.page}>
       <p className={s.about}>{tr("rules.about")}</p>
-      {failed && <Notice kind="problem">{tr("rules.cannotFetch")}</Notice>}
+      {said && <Notice kind="problem">{said}</Notice>}
       <div className={s.cards}>
         {cards.map((card) => (
           <Card
@@ -60,6 +68,7 @@ export function RulesPicker() {
           />
         ))}
       </div>
+      <div><FileButton accept=".json,application/json" onFile={(f) => void open(f)}>{tr("rulesFile.open")}</FileButton></div>
       {rules && <Chosen rules={rules} onAddHero={addHero} />}
     </section>
   );
@@ -71,9 +80,10 @@ function Chosen({ rules, onAddHero }: { rules: Rules; onAddHero: () => void }) {
       <h2 id="chosen-rules" className={s.title}>{rules.name}</h2>
       <p>{tr("rules.now")}</p>
       <div><Button onPress={onAddHero}><Plus aria-hidden />{t("people.add.hero")}</Button></div>
+      <SaveRules rules={rules} />
       <ul className={s.credits}>
-        {rules.credits.map((c) => (
-          <li key={c.what}>
+        {rules.credits.map((c, i) => (
+          <li key={i}>
             {/^https:\/\//.test(c.source) ? <a href={c.source}>{c.what}</a> : c.what}{` ${t("credits.by", { author: c.author, licence: c.licence })}`}
             {(c.notice || c.changes) && <p>{`${c.notice ?? ""} ${c.changes ?? ""}`}</p>}
           </li>

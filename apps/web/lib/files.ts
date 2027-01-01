@@ -2,7 +2,7 @@ import { newId, parseCampaign, type Campaign, type Parsed } from "@gme/core";
 import { t } from "./i18n";
 import { load, save } from "./storage";
 
-function slug(name: string) {
+export function slug(name: string) {
   const plain = name.normalize("NFD").replace(/\p{M}|['’]/gu, "").toLowerCase();
   return plain.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").slice(0, 60) || "campaign";
 }
