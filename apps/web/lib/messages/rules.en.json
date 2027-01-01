@@ -12,6 +12,7 @@
   "sheet.give": "Give a sheet: {name}",
   "sheet.take": "Take the sheet away",
   "sheet.of": "{n} of {most}",
+  "sheet.ofNext": "{n} of {most}, and {more} of {each} in the next",
   "sheet.noName": "No name",
   "sheet.add": "Add to {name}",
   "sheet.remove": "Remove {name}",

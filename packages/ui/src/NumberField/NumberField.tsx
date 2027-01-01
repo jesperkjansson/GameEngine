@@ -3,6 +3,7 @@ import { useId, useState, type KeyboardEvent } from "react";
 import { cx } from "../cx";
 import { frame } from "../Frame/Frame";
 import field from "../TextField/TextField.module.css";
+import { Step } from "./Step";
 import s from "./NumberField.module.css";
 
 export type NumberFieldProps = {
@@ -61,18 +62,12 @@ export function NumberField({ label, hideLabel, lined, value, onChange, least = 
     e.preventDefault();
     step(by);
   }
-  // The keys do the same, so to a screen reader there is one field and no buttons.
-  const button = (by: number, sign: string, off: boolean) => (
-    <button type="button" tabIndex={-1} aria-hidden="true" disabled={off} className={s.step} onPointerDown={(e) => e.preventDefault()} onClick={() => step(by)}>
-      <svg viewBox="0 0 12 12"><path d={sign} /></svg>
-    </button>
-  );
   return (
     <div className={cx(field.root, lined ? field.lined : s.root)}>
       {!hideLabel && <label htmlFor={id} className={field.label}>{label}</label>}
       <span className={cx(s.line, lined && s.lined)}>
         <span className={cx(!lined && frame, !lined && field.field, s.box)}>
-          {button(-1, "M2 6h8", value <= least)}
+          <Step by={-1} isOff={value <= least} onStep={step} />
           <input
             id={id}
             role="spinbutton"
@@ -91,7 +86,7 @@ export function NumberField({ label, hideLabel, lined, value, onChange, least = 
             onBlur={leave}
             onKeyDown={keys}
           />
-          {button(1, "M2 6h8M6 2v8", value >= most)}
+          <Step by={1} isOff={value >= most} onStep={step} />
         </span>
         {after && <span className={s.after}>{after}</span>}
         {word && <span className={s.after}>{word}</span>}

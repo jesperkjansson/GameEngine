@@ -553,6 +553,7 @@
                 "ask": [{"id": "bonus", "name": "Bonus", "type": "number", "start": 0}, {"id": "aim", "name": "Difficulty or opposition", "type": "number"}],
                 "dice": [{"id": "fate-dice", "count": "4", "sides": "fate"}],
                 "total": "sum({fate-dice}) + {it} + {bonus}",
+                "signed": true,
                 "words": {
                   "-4": "Horrifying",
                   "-3": "Catastrophic",

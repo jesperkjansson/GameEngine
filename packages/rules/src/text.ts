@@ -6,6 +6,9 @@ import { chosenOf, rowsOf, show, textOf, type Shown } from "./sheet";
 export const NOTHING = "–";
 export const withSign = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 
+/** Ticks as full boxes, and what is in the next. */
+export const inBoxes = (ticks: number, most: number, each: number) => ({ full: Math.floor(ticks / each), more: ticks % each, boxes: Math.ceil(most / each) });
+
 /** What a part has, as it's said: "+2", "Good (3)", "5 of 7". Nothing written is "". */
 export function say(cell: Cell, id: string, shown: Shown, values: Values, row?: Row): string {
   const where = row ? row.values : values;
@@ -14,6 +17,10 @@ export function say(cell: Cell, id: string, shown: Shown, values: Values, row?: 
   const got = shown.get(id, row);
   if (typeof got !== "number") return NOTHING;
   if (cell.type === "choice") return cell.options[got]!;
+  if (cell.type === "track" && cell.each) {
+    const { full, more, boxes } = inBoxes(got, shown.most(id, row) ?? got, cell.each);
+    return `${full} of ${boxes}${more ? `, and ${more} of ${cell.each} in the next` : ""}`;
+  }
   if (cell.type === "clock" || (cell.type === "track" && cell.look !== "line")) return `${got} of ${shown.most(id, row)}`;
   const n = cell.type === "track" || cell.signed ? withSign(got) : String(got);
   const word = cell.type === "track" ? null : wordFor(cell.words, got);

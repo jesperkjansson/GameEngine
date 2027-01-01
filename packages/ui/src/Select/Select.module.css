@@ -1,4 +1,5 @@
-.select {
+/* More particular than the field's own padding, as the two files can come in either order. */
+select.select {
   padding-right: 2em;
   appearance: none;
   cursor: pointer;

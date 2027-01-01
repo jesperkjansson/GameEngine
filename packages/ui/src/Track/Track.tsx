@@ -1,8 +1,9 @@
 "use client";
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 import { cx } from "../cx";
 import field from "../TextField/TextField.module.css";
 import { NumberField } from "../NumberField/NumberField";
+import { Step } from "../NumberField/Step";
 import { pressed, slide, type Say } from "./slide";
 import s from "./Track.module.css";
 
@@ -17,14 +18,16 @@ export type TrackProps = {
   onChange: (value: number) => void;
   /** `line`: from minus to plus, with a mark at the value. */
   look?: "boxes" | "line";
+  /** So many ticks fill a box. The value is in ticks; the buttons change it by one, a press on a box fills or empties it. */
+  each?: number;
   /** The value as it's read aloud: "3 of 5". */
   say: Say;
 };
 const MOST_BOXES = 20;
 
-export function Track({ label, hideLabel, lined, value, least = 0, most, onChange, look = "boxes", say }: TrackProps) {
-  const id = useId();
-  if (look === "line" || least < 0 || most > MOST_BOXES) {
+export function Track({ label, hideLabel, lined, value, least = 0, most, onChange, look = "boxes", each = 1, say }: TrackProps) {
+  const id = useId(), boxes = Math.ceil(most / each), change = (n: number) => onChange(Math.max(least, Math.min(most, n)));
+  if (look === "line" || least < 0 || boxes > MOST_BOXES) {
     const part = most > least ? (value - least) / (most - least) : 0, none = most > least ? Math.max(0, -least / (most - least)) : 0;
     return (
       <div className={cx(field.root, lined ? s.longLined : s.long)}>
@@ -36,14 +39,18 @@ export function Track({ label, hideLabel, lined, value, least = 0, most, onChang
       </div>
     );
   }
+  const row = (
+    <div {...slide({ value, least, most, onChange, say })} {...(hideLabel ? { "aria-label": label } : { "aria-labelledby": id })} className={s.boxes}>
+      {Array.from({ length: boxes }, (_, i) => {
+        const ticks = Math.max(0, Math.min(each, value - i * each)), press = () => change(pressed(i + 1, value / each) * each);
+        return <span key={i} data-box="" data-filled={ticks === each || undefined} data-ticks={each > 1 && ticks > 0 ? ticks : undefined} style={each > 1 ? { "--part": ticks / each } as CSSProperties : undefined} className={s.box} onClick={press} />;
+      })}
+    </div>
+  );
   return (
     <div className={cx(field.root, lined && field.lined)}>
       {!hideLabel && <span id={id} className={field.label}>{label}</span>}
-      <div {...slide({ value, least, most, onChange, say })} {...(hideLabel ? { "aria-label": label } : { "aria-labelledby": id })} className={s.boxes}>
-        {Array.from({ length: most }, (_, i) => (
-          <span key={i} data-box="" data-filled={i < value || undefined} className={s.box} onClick={() => onChange(pressed(i + 1, value))} />
-        ))}
-      </div>
+      {each === 1 ? row : <span className={s.ticked}><Step by={-1} isOff={value <= least} onStep={(by) => change(value + by)} />{row}<Step by={1} isOff={value >= most} onStep={(by) => change(value + by)} /></span>}
     </div>
   );
 }

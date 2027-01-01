@@ -17,3 +17,9 @@ it("leaves out what nobody has written, and has a dash for what can't be worked 
   expect(sheetLines(sheet, {})).toEqual([{ title: "", lines: ["Odd: –"] }]);
   expect(sheetLines(sheetWith({ id: "a", name: "Notes", type: "text" }), setValue({}, "a", "  "))).toEqual([]);
 });
+
+it("says what stands between two boxes", () => {
+  const sheet = sheetWith({ id: "vow", name: "Vow", type: "track", most: "40", each: 4 });
+  const said = (vow: number) => sheetLines(sheet, { vow })[0]!.lines[0];
+  expect([said(0), said(8), said(9)]).toEqual(["Vow: 0 of 10", "Vow: 2 of 10", "Vow: 2 of 10, and 1 of 4 in the next"]);
+});

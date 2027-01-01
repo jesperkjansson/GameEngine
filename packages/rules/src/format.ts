@@ -18,7 +18,7 @@ export type Cell = Base & (
   | { type: "text"; long?: boolean | undefined }
   /** One is kept as its place, from 0; several as all their places. */
   | { type: "choice"; options: string[]; many?: boolean | undefined }
-  | { type: "track"; least?: number | undefined; most: Formula; start?: number | undefined; look?: "boxes" | "line" | undefined }
+  | { type: "track"; least?: number | undefined; most: Formula; start?: number | undefined; look?: "boxes" | "line" | undefined; /** A box takes so many ticks to fill. What is counted, and `most`, are ticks. */ each?: number | undefined }
   | { type: "clock"; most: number }
   | { type: "worked"; formula: Formula; signed?: boolean | undefined; words?: Words | undefined }
 );
@@ -38,6 +38,8 @@ export type Roll = {
   ask?: Ask[] | undefined;
   dice: Pool[];
   total?: Formula | undefined;
+  /** The total is a step from 0, and written +2 or −2. */
+  signed?: boolean | undefined;
   words?: Words | undefined;
   /** The first that holds is the result. */
   results?: Result[] | undefined;
@@ -72,7 +74,7 @@ const cells = [
   z.object({ ...base, type: z.literal("number"), least: z.optional(number), most: z.optional(formula), start: z.optional(number), signed: z.optional(z.boolean()), words: z.optional(words) }),
   z.object({ ...base, type: z.literal("text"), long: z.optional(z.boolean()) }),
   z.object({ ...base, type: z.literal("choice"), options: list(name, LIMITS.options, 1), many: z.optional(z.boolean()) }),
-  z.object({ ...base, type: z.literal("track"), least: z.optional(whole), most: formula, start: z.optional(whole), look: z.optional(z.enum(["boxes", "line"])) }),
+  z.object({ ...base, type: z.literal("track"), least: z.optional(whole), most: formula, start: z.optional(whole), look: z.optional(z.enum(["boxes", "line"])), each: z.optional(whole.check(z.gte(2), z.lte(12))) }),
   z.object({ ...base, type: z.literal("clock"), most: whole.check(z.gte(1), z.lte(LIMITS.clock)) }),
   z.object({ ...base, type: z.literal("worked"), formula, signed: z.optional(z.boolean()), words: z.optional(words) }),
 ] as const;
@@ -87,6 +89,7 @@ const roll = z.object({
   ]), 8)),
   dice: list(z.object({ id, name: z.optional(name), count: formula, sides: z.union([whole.check(z.gte(1), z.lte(LIMITS.sides)), formula]), keep: z.optional(formula) }), 6, 1),
   total: z.optional(formula),
+  signed: z.optional(z.boolean()),
   words: z.optional(words),
   results,
   notes: results,

@@ -67,3 +67,32 @@ export const Lined: Story = {
   render: (args) => <div data-testid="box" style={{ width: 240 }}><Live {...args} /></div>,
   play: async ({ canvas }) => expectInside(canvas.getByRole("slider"), canvas.getByTestId("box")),
 };
+export const SeveralTicksToABox: Story = {
+  args: { label: "Vow", most: 40, each: 4, value: 5, say: (n, most) => `${n} of ${most} ticks` },
+  play: async ({ canvas, canvasElement, args }) => {
+    const track = canvas.getByRole("slider", { name: "Vow" });
+    await expect(track).toHaveAttribute("aria-valuetext", "5 of 40 ticks");
+    const boxes = [...canvasElement.querySelectorAll<HTMLElement>("[data-box]")];
+    await expect(boxes).toHaveLength(10);
+    await expect(boxes.slice(0, 3).map((b) => b.dataset["ticks"])).toEqual(["4", "1", undefined]);
+    await userEvent.click(boxes[1]!); // one that's begun is filled
+    await expect(args.onChange).toHaveBeenLastCalledWith(8);
+    await userEvent.click(boxes[1]!); // and emptied again
+    await expect(args.onChange).toHaveBeenLastCalledWith(4);
+    const [less, more] = canvasElement.querySelectorAll("button");
+    await expectHittable(more!);
+    await userEvent.click(more!);
+    await expect(args.onChange).toHaveBeenLastCalledWith(5);
+    await userEvent.click(less!);
+    await userEvent.click(less!);
+    await expect(args.onChange).toHaveBeenLastCalledWith(3);
+    track.focus();
+    await userEvent.keyboard("{ArrowRight}{ArrowRight}");
+    await expect(args.onChange).toHaveBeenLastCalledWith(5);
+  },
+};
+export const SeveralTicksInANarrowPlace: Story = {
+  args: { label: LONG, most: 40, each: 4, value: 7 },
+  render: (args) => <div data-testid="box" style={{ width: 240 }}><Live {...args} /></div>,
+  play: async ({ canvas, canvasElement }) => { expectInside(canvas.getByRole("slider"), canvas.getByTestId("box")); for (const b of canvasElement.querySelectorAll("button")) expectInside(b, canvas.getByTestId("box")); },
+};
