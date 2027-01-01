@@ -1,0 +1,16 @@
+.asks {
+  display: grid;
+  gap: 0.3em;
+  margin: 0;
+  padding: 0 0 0 0.8em;
+  border-left: calc(var(--gme-line) * 2) solid var(--gme-mark);
+  list-style: none;
+}
+.ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  color: var(--gme-soft);
+  overflow-wrap: anywhere;
+}

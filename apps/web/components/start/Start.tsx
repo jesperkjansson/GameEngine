@@ -56,27 +56,31 @@ export function Start() {
     scrollTo(0, 0);
   }
   /** Back to where this began, and on from there, so that Back from the campaign leads to the list. */
-  function leave(c: Campaign) {
-    const to = `/c?id=${encodeURIComponent(c.id)}&scene=${encodeURIComponent(c.chapters[0]!.sceneIds[0]!)}`;
+  function leave(to: string) {
     const steps = depth();
     setLeaving(true);
     if (!steps) return router.replace(to);
     addEventListener("popstate", () => router.replace(to), { once: true });
     history.go(-steps);
   }
-  async function open(c: Campaign, then?: () => void) {
+  async function open(c: Campaign, scene = "", then?: () => void) {
     if (busy.current) return;
     busy.current = true;
     setProblem(null);
     if ((await save(c, null)) === "saved") {
       then?.();
-      return leave(c);
+      return leave(`/c?id=${encodeURIComponent(c.id)}${scene && `&scene=${encodeURIComponent(scene)}`}`);
     }
     busy.current = false;
     setName(null);
     setProblem("save.cannotStore");
   }
   const startEmpty = () => open({ ...newCampaign(name?.trim() || t("campaign.untitled")), styleId: style.id });
+
+  function openStory(called: string) {
+    const c = build(method!, draft!.answers, called.trim() || t("campaign.untitled"), style.id);
+    void open(c, c.chapters[0]!.sceneIds[0], dropDraft);
+  }
 
   function choose(m: Method) {
     keep({ method: m.id, kind: "", styleId: "paper", answers: {}, rolled: [], mine: {} });
@@ -147,7 +151,7 @@ export function Start() {
           <Question method={method!} index={asked} style={style} {...fields} onNext={next} onBack={back} onPick={(q) => go(`?q=${q}`)} onSurprise={() => void surprise()} />
         )}
         {step === "done" && (
-          <Finish method={method!} style={style} playing={playing} onPlayed={() => setPlaying(false)} {...fields} onBack={back} onOpen={(called) => void open(build(method!, draft!.answers, called.trim() || t("campaign.untitled"), style.id), dropDraft)} />
+          <Finish method={method!} style={style} playing={playing} onPlayed={() => setPlaying(false)} {...fields} onBack={back} onOpen={openStory} />
         )}
         <p role="status" className={s.said}>{said}</p>
       </main>

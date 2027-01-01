@@ -35,10 +35,12 @@ export function nextSteps(c: Campaign): Step[] {
         .find((s) => !quiet.has(s.id)),
     () => entities.filter((e) => e.kind === "clue" && !named.has(e.id)).map((e): Step => ({ id: `unfound:${e.id}`, type: "unfound", entity: e.id })).find((s) => !quiet.has(s.id)),
     () => (c.links.length ? scenes.slice(1) : []).filter((s) => !reached.has(s.id)).map((s): Step => ({ id: `unreached:${s.id}`, type: "unreached", scene: s.id })).find((s) => !quiet.has(s.id)),
-    () => (begun && !has("person") && !quiet.has("nobody") ? { id: "nobody", type: "nobody" } : undefined),
-    () => (begun && !has("place") && !quiet.has("nowhere") ? { id: "nowhere", type: "nowhere" } : undefined),
+    () => (begun && !asksWho() && !has("person") && !quiet.has("nobody") ? { id: "nobody", type: "nobody" } : undefined),
+    () => (begun && !asksWho() && !has("place") && !quiet.has("nowhere") ? { id: "nowhere", type: "nowhere" } : undefined),
   ];
   const steps: Step[] = [];
+  // The name asked about may be the one that's missing.
+  const asksWho = () => steps[0]?.type === "name";
   for (const way of ways) {
     const step = way();
     if (step) steps.push(step);

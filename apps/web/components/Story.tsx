@@ -8,6 +8,7 @@ import { t } from "@/lib/i18n";
 import { useNarrow } from "@/lib/media";
 import { useCampaign } from "@/lib/store";
 import { fetchTextEditor } from "./LazyTextEditor";
+import { Next } from "./Next";
 import { Outline } from "./Outline";
 import { ScenePage } from "./ScenePage";
 import s from "./Story.module.css";
@@ -32,13 +33,13 @@ export function Story() {
         <div className={s.switch}>
           {(["outline", "board"] as const).map((v) => <Button key={v} kind="quiet" pressed={view === v} onPress={() => go({ view: v === "board" ? v : null }, "replace")}>{t(v)}</Button>)}
         </div>
-        {view === "outline" ? <Outline /> : <div className={s.tall}><Board /></div>}
+        {view === "outline" ? <><Outline /><Next /></> : <div className={s.tall}><Board /></div>}
       </>
     );
   }
   return (
     <div className={s.story} data-open={!!open || undefined}>
-      <div className={s.outline}><Outline /></div>
+      <div className={s.side}><div className={s.outline}><Outline /></div><Next /></div>
       <div className={s.board}><Board /></div>
       {open && <div className={s.scene}><ScenePage key={open} id={open} /></div>}
     </div>

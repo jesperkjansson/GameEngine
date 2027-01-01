@@ -12,8 +12,14 @@
 .scene {
   overflow: auto;
 }
-.outline {
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
   border-right: var(--gme-line) solid var(--gme-line-colour);
+}
+.outline {
+  flex: 1;
 }
 .scene {
   border-left: var(--gme-line) solid var(--gme-line-colour);

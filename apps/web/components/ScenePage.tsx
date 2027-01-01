@@ -8,6 +8,7 @@ import { takeFresh } from "@/lib/fresh";
 import { t } from "@/lib/i18n";
 import { sceneName } from "@/lib/names";
 import { useCampaign } from "@/lib/store";
+import { Asks } from "./Asks";
 import { TextEditor } from "./LazyTextEditor";
 import s from "./ScenePage.module.css";
 
@@ -29,7 +30,9 @@ export function ScenePage({ id }: { id: Id }) {
         <IconButton label={t("scene.close")} icon={<X />} onPress={() => go({ scene: null })} />
       </div>
       <TextField look="bare" hideLabel multiline label={t("scene.summary")} placeholder={t("scene.summaryHint")} value={scene.summary} onChange={(summary) => edit({ summary }, "summary")} />
-      <TextEditor label={t("scene.text")} placeholder={t("scene.textHint")} value={scene.body} onChange={(body) => edit({ body }, "body")} place={`scene:${id}:body`} />
+      <Asks of={{ scene: id }} asks={scene.asks} body={scene.body}>
+        <TextEditor label={t("scene.text")} placeholder={t("scene.textHint")} value={scene.body} onChange={(body) => edit({ body }, "body")} place={`scene:${id}:body`} />
+      </Asks>
       <InHere id={id} />
       <LeadsTo id={id} />
     </section>

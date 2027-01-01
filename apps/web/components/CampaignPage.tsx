@@ -1,6 +1,7 @@
 "use client";
 import { useEffect } from "react";
 import { ArrowLeft, Ellipsis, Redo2, Undo2 } from "lucide-react";
+import { hush } from "@gme/core";
 import { paper, styleById } from "@gme/styles";
 import { IconButton, Menu, Notice, Tabs, TextField } from "@gme/ui";
 import { useAddress, type Tab } from "@/lib/address";
@@ -97,6 +98,8 @@ function Header() {
   const history = useCampaign((c) => c.history)!;
   const { change, undo, redo, loadNewer, keepAsCopy } = useCampaign.getState();
 
+  const isQuiet = !!campaign.quiet?.includes("*");
+
   async function keep() {
     const copy = await keepAsCopy();
     // `replace`, not `push`: Back shouldn't lead to the campaign that was left.
@@ -120,6 +123,7 @@ function Header() {
             { id: "file", label: t("file.save"), onAction: () => download(toFile(campaign)) },
             { id: "me", label: t("file.textMe"), onAction: () => download(toMarkdownFile(campaign, "me")) },
             { id: "players", label: t("file.textPlayers"), onAction: () => download(toMarkdownFile(campaign, "players")) },
+            { id: "next", label: t(isQuiet ? "next.show" : "next.hide"), onAction: () => change((c) => (isQuiet ? { ...c, quiet: c.quiet!.filter((x) => x !== "*") } : hush(c, "*"))) },
           ]}
         />
       </div>

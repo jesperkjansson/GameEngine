@@ -145,5 +145,5 @@ test("what can't be pressed yet doesn't look as if it could", async ({ page }) =
   await expect(page.getByRole("button", { name: "New campaign" })).toBeDisabled();
   await expect(page.getByLabel("Open a file")).toBeDisabled();
   await page.getByRole("button", { name: "New campaign" }).click(); // waits, as a person would
-  await expect(page.getByRole("dialog").getByLabel("Name")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Start empty" })).toBeVisible({ timeout: 10_000 });
 });

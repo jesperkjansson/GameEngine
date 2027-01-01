@@ -9,6 +9,7 @@ import { t } from "@/lib/i18n";
 import { useNarrow } from "@/lib/media";
 import { sceneName } from "@/lib/names";
 import { useCampaign } from "@/lib/store";
+import { Asks } from "./Asks";
 import { TextEditor } from "./LazyTextEditor";
 import s from "./People.module.css";
 
@@ -75,7 +76,9 @@ function About({ id }: { id: Id }) {
         <IconButton label={t("entity.close")} icon={<X />} onPress={() => go({ entity: null })} />
       </div>
       <TextField look="bare" hideLabel multiline label={t("entity.note")} placeholder={t("entity.noteHint")} value={entity.note} onChange={(note) => edit({ note }, "note")} />
-      <TextEditor label={t("entity.text")} placeholder={t("entity.textHint")} value={entity.body} onChange={(body) => edit({ body }, "body")} place={`entity:${id}:body`} />
+      <Asks of={{ entity: id }} asks={entity.asks} body={entity.body}>
+        <TextEditor label={t("entity.text")} placeholder={t("entity.textHint")} value={entity.body} onChange={(body) => edit({ body }, "body")} place={`entity:${id}:body`} />
+      </Asks>
       <NamedIn id={id} />
       <div className={s.foot}>
         <Select label={t("entity.kind")} value={entity.kind} options={KINDS.map((kind) => ({ id: kind, label: t(`kind.${kind}`) }))} onChange={(kind) => edit({ kind: kind as Kind }, "kind")} />

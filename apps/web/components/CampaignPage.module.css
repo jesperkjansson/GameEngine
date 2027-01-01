@@ -41,8 +41,10 @@
   grid-column: 1 / -1;
   padding-bottom: 0.3em;
 }
+/* As high as the screen and no higher: each part scrolls by itself. */
 @media (min-width: 768px) {
   .page {
+    flex: none;
     height: 100dvh;
   }
 }

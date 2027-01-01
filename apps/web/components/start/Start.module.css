@@ -62,8 +62,8 @@
   /* The map takes what the question leaves. */
   .main[data-step="question"],
   .main[data-step="done"] {
-    min-height: 34em;
-    height: 100dvh;
+    flex: none;
+    min-height: 100dvh;
   }
   .panel {
     padding-bottom: 2em;

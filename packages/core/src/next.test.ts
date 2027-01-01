@@ -51,6 +51,8 @@ describe("What's next", () => {
 
   it("misses people and places once there is a story", () => {
     expect(types(make(["a", ""]).c)).toEqual([]);
+    // A name that is asked about may be the very one.
+    expect(types(make(["to Skarv and Skarv", "and Skarv"]).c)).toEqual(["name"]);
     expect(types(make(["a", "b"]).c)).toEqual(["nobody", "nowhere"]);
     expect(types(make(["a", "b"], { nils: "person" }).c)).toEqual(["nowhere"]);
   });
