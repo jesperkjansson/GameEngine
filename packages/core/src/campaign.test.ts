@@ -101,3 +101,15 @@ describe("parseCampaign", () => {
     expect(new Set(r.ideas.map((x) => x.id)).size).toBe(2);
   });
 });
+
+describe("prompts and what was dismissed", () => {
+  const c = newCampaign("x"), id = c.chapters[0]!.sceneIds[0]!;
+  const asking = (asks: unknown) => ({ ...c, quiet: ["nobody"], scenes: { [id]: { ...c.scenes[id], asks } } });
+  it("come back as they were", () => expect(read(asking(["Who lies here?"]))).toEqual(asking(["Who lies here?"])));
+  it("needn't be there, as in older campaigns", () => expect(read(c).scenes[id]).not.toHaveProperty("asks"));
+  it("are kept to a size that can be read", () => {
+    const asks = read(asking(["a".repeat(5000), ...Array.from({ length: 50 }, () => "b")])).scenes[id]!.asks!;
+    expect(asks).toHaveLength(20);
+    expect(asks[0]).toHaveLength(300);
+  });
+});

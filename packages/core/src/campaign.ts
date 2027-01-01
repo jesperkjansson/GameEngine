@@ -17,8 +17,10 @@ export type Node = {
 };
 export type Doc = { type: "doc"; content: Node[] };
 
-export type Scene = { id: Id; title: string; summary: string; body: Doc; at: { x: number; y: number } };
-export type Entity = { id: Id; kind: Kind; name: string; note: string; body: Doc };
+/** `asks`: what is still to decide here, for the game master to answer. Not a part of the text. */
+type Asks = { asks?: string[] | undefined };
+export type Scene = { id: Id; title: string; summary: string; body: Doc; at: { x: number; y: number } } & Asks;
+export type Entity = { id: Id; kind: Kind; name: string; note: string; body: Doc } & Asks;
 /** An arrow between two scenes; `when` says what makes the players go that way. */
 export type Link = { id: Id; from: Id; to: Id; when: string };
 export type Chapter = { id: Id; title: string; sceneIds: Id[] };
@@ -37,6 +39,8 @@ export type Campaign = {
   entities: Record<Id, Entity>;
   links: Link[];
   ideas: Idea[];
+  /** Suggestions that were dismissed; "*" is all of them. */
+  quiet?: string[] | undefined;
 };
 
 export const newId = (): Id => crypto.randomUUID();
@@ -94,6 +98,7 @@ function fits({ type, text, content = [] }: Node | Doc & { text?: undefined }): 
   }
 }
 const doc = z.object({ type: z.literal("doc"), content: z.array(node) }).check(z.refine((d) => fits(d)));
+const asks = z.optional(z.array(z.string()));
 const campaign = z.object({
   format: z.literal("gme-campaign"),
   version: z.literal(1),
@@ -103,10 +108,11 @@ const campaign = z.object({
   rulesId: z.nullable(z.string()),
   updatedAt: z.number(),
   chapters: z.array(z.object({ id, title: z.string(), sceneIds: z.array(id) })),
-  scenes: z.record(id, z.object({ id, title: z.string(), summary: z.string(), body: doc, at: z.object({ x: z.number(), y: z.number() }) })),
-  entities: z.record(id, z.object({ id, kind: z.enum(KINDS), name: z.string(), note: z.string(), body: doc })),
+  scenes: z.record(id, z.object({ id, title: z.string(), summary: z.string(), body: doc, at: z.object({ x: z.number(), y: z.number() }), asks })),
+  entities: z.record(id, z.object({ id, kind: z.enum(KINDS), name: z.string(), note: z.string(), body: doc, asks })),
   links: z.array(z.object({ id, from: id, to: id, when: z.string() })),
   ideas: z.array(z.object({ id, text: z.string() })),
+  quiet: z.optional(z.array(z.string())),
 });
 
 export type Parsed = { ok: true; campaign: Campaign } | { ok: false; reason: "not-a-campaign" | "newer" | "broken" };
@@ -150,8 +156,8 @@ function mend(c: Campaign): Campaign {
   }));
   if (chapters.length === 0) chapters.push({ id: newId(), title: "", sceneIds: [] });
   chapters[0]!.sceneIds.push(...Object.keys(c.scenes).filter((s) => !placed.has(s)));
-  const keyed = <T extends { id: Id; body: Doc }>(all: Record<Id, T>, and = (x: T) => x) =>
-    Object.fromEntries(Object.entries(all).map(([key, value]) => [key, and({ ...value, id: key, body: written(value.body) })]));
+  const keyed = <T extends { id: Id; body: Doc } & Asks>(all: Record<Id, T>, and = (x: T) => x) =>
+    Object.fromEntries(Object.entries(all).map(([key, value]) => [key, and({ ...value, id: key, body: written(value.body), ...(value.asks && { asks: value.asks.slice(0, 20).map((ask) => ask.slice(0, 300)) }) })]));
   return {
     ...c,
     updatedAt: c.updatedAt >= 0 && c.updatedAt <= LATEST ? c.updatedAt : Date.now(),

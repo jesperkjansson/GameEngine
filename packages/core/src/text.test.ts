@@ -82,3 +82,13 @@ it("gives players no scene's summary, and only the names people have now", () =>
   expect(seen).toContain("Astrid");
   expect(seen).not.toContain("Ingrid Moe");
 });
+
+it("never shows players a prompt or what was dismissed", () => {
+  let c = newCampaign("x");
+  const at = c.chapters[0]!.sceneIds[0]!, made = addEntity(c, "person", "Nils");
+  c = editEntity(made.campaign, made.id, { asks: ["What does he hide?"] });
+  c = { ...editScene(c, at, { asks: ["Who lies here?"], body: { type: "doc", content: [{ type: "paragraph", content: [{ type: "mention", attrs: { id: made.id, label: "Nils" } }] }] } }), quiet: ["wants:x"] };
+  const seen = JSON.stringify(playerView(c));
+  expect(seen).toContain("Nils");
+  for (const hidden of ["Who lies here?", "What does he hide?", "wants:x"]) expect(seen).not.toContain(hidden);
+});

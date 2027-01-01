@@ -152,3 +152,24 @@ export function ideaToScene(c: Campaign, id: Id, chapterId: Id): Campaign {
   const idea = c.ideas.find((x) => x.id === id);
   return idea ? removeIdea(addScene(c, chapterId, { title: idea.text }).campaign, id) : c;
 }
+
+// ── Prompts and suggestions ─────────────────────────────────────────────────
+
+/** Takes away a prompt, or all of them without `index`. */
+export function dropAsk(c: Campaign, at: { scene: Id } | { entity: Id }, index?: number): Campaign {
+  const drop = <T extends { asks?: string[] | undefined }>({ asks, ...rest }: T) => {
+    const left = index === undefined ? [] : (asks ?? []).toSpliced(index, 1);
+    return { ...rest, ...(left.length && { asks: left }) };
+  };
+  if ("scene" in at) {
+    const scene = c.scenes[at.scene];
+    return scene?.asks ? { ...c, scenes: { ...c.scenes, [at.scene]: drop(scene) as Scene } } : c;
+  }
+  const entity = c.entities[at.entity];
+  return entity?.asks ? { ...c, entities: { ...c.entities, [at.entity]: drop(entity) as Entity } } : c;
+}
+
+/** Never suggests this again; "*" for nothing at all. */
+export function hush(c: Campaign, step: string): Campaign {
+  return c.quiet?.includes(step) ? c : { ...c, quiet: [...(c.quiet ?? []), step] };
+}
