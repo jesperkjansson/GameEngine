@@ -22,7 +22,8 @@ test("the list and the credits", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("button", { name: /^The Skarv light/ })).toBeVisible();
   await check(page);
-  await page.getByRole("button", { name: "New campaign" }).click();
+  await page.goto("/new");
+  await page.getByRole("button", { name: "Start empty" }).click();
   await page.getByRole("dialog").getByLabel("Name").fill("x");
   await page.waitForTimeout(250);
   await check(page, BEHIND);

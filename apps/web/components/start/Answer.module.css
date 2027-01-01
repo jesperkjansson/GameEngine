@@ -1,0 +1,36 @@
+.answer {
+  display: grid;
+  gap: 0.2em;
+  min-width: 0;
+}
+.row {
+  display: flex;
+  align-items: end;
+  gap: 0.4em;
+}
+.field {
+  flex: 1;
+  min-width: 0;
+  max-height: 11em;
+  /* Room for the line around it when it's written in. */
+  margin: -6px;
+  padding: 6px;
+  overflow-y: auto;
+}
+.die[data-rolled] {
+  animation: turn calc(var(--gme-time) * 2) var(--gme-ease);
+}
+@keyframes turn {
+  from {
+    rotate: -360deg;
+  }
+}
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1em;
+}
+.source {
+  color: var(--gme-soft);
+}

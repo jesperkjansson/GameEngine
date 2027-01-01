@@ -1,0 +1,137 @@
+.view {
+  flex: none;
+  height: 180px;
+  overflow: auto;
+  container-type: size;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gme-faint) transparent;
+}
+.room {
+  box-sizing: content-box;
+  /* Half a screen around it, less half a card: any card can be in the middle. */
+  padding: calc(50cqh - 26px) calc(50cqw - 95px);
+}
+.whole {
+  flex: 1;
+  display: grid;
+}
+.whole .room {
+  margin: auto;
+  padding: 0;
+  border: 20px solid transparent;
+}
+.plane {
+  position: relative;
+  transform: scale(var(--scale));
+  transform-origin: 0 0;
+}
+.paths {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: var(--gme-line-colour);
+  stroke-width: max(1.5px, var(--gme-line));
+}
+.paths path {
+  stroke-dasharray: 1;
+  animation: draw calc(var(--gme-time) * 3) var(--gme-ease) backwards;
+}
+.paths path[data-type="with"] {
+  stroke: var(--gme-faint);
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.things {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.things li {
+  position: absolute;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  animation: appear calc(var(--gme-time) * 3) var(--gme-ease) backwards;
+}
+.card[data-state="drawn"] {
+  animation-name: settle;
+}
+.card[data-scene] {
+  font-family: var(--gme-font-title);
+  font-weight: 700;
+}
+.card[data-state="open"] {
+  --edge: var(--gme-faint);
+  color: var(--gme-soft);
+}
+.card[data-now] {
+  --edge: var(--gme-mark);
+  --bold: 1;
+}
+.card:hover {
+  --bold: 1;
+}
+.card:focus-visible {
+  outline: 2px solid var(--gme-ink);
+  outline-offset: 3px;
+}
+.sign {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  margin-inline-start: 0.7em;
+}
+.label {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.label:first-child {
+  margin-inline-start: 0.8em;
+}
+.label:last-child {
+  margin-inline-end: 0.6em;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@media (min-width: 768px) {
+  .view {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    border-bottom: 1px solid var(--gme-faint);
+  }
+}
+@media (max-width: 767px) {
+  .whole {
+    min-height: 55dvh;
+  }
+}

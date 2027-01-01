@@ -4,8 +4,9 @@ import type { Campaign } from "@gme/core";
 export async function newCampaign(page: Page, name = "The Skarv light") {
   await page.goto("/");
   await page.getByRole("button", { name: "New campaign" }).click();
+  await page.getByRole("button", { name: "Start empty" }).click();
   await page.getByRole("dialog").getByLabel("Name").fill(name);
-  await page.getByRole("button", { name: "Start" }).click();
+  await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page.getByRole("textbox", { name: "Campaign name" })).toHaveValue(name);
 }
 

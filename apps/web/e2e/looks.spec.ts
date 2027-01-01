@@ -30,3 +30,19 @@ for (const style of STYLES) {
     expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${v.id}: ${v.nodes[0]!.html}`)).toEqual([]);
   });
 }
+
+for (const style of STYLES) {
+  test(`${style.name} fits the questions and the map`, async ({ page }) => {
+    const answers = { place: ["Saltholm, a harbour"], what: ["The light goes out"], who: ["Ingrid"], clues: ["A burnt letter", "Lamp oil on her sleeve", ""] };
+    await page.addInitScript((d) => localStorage.setItem("gme-start", d), JSON.stringify({ method: "mystery", kind: "other", styleId: style.id, answers, rolled: [], mine: {} }));
+    for (const q of ["?kind", "?q=4", "?done"]) {
+      await page.goto(`/new${q}`);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      // Nothing is judged halfway through appearing.
+      await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+      await noSidewaysScroll(page);
+      expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => `${q} ${v.id}: ${v.nodes[0]!.html}`)).toEqual([]);
+    }
+  });
+}

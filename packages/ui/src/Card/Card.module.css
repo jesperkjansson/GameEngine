@@ -8,6 +8,7 @@
 }
 .inside {
   display: grid;
+  flex: 1;
   gap: 0.35em;
   min-width: 0;
   padding: 0.75em 0.9em;
@@ -31,6 +32,9 @@
   font-size: 0.87em;
 }
 .press {
+  /* A button puts what's in it halfway down, which shows in a row of uneven cards. */
+  display: flex;
+  align-items: start;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }

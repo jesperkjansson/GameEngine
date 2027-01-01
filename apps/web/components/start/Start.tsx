@@ -1,0 +1,169 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { newCampaign, type Campaign } from "@gme/core";
+import { KINDS_OF_STORY, METHODS, build, loadTable, roll, rollAll, sketch, slotOf, type Method } from "@gme/starts";
+import { styleById } from "@gme/styles";
+import { Button, Dialog, Notice, TextField } from "@gme/ui";
+import { dropDraft, keepDraft, readDraft, type Draft } from "@/lib/draft";
+import { list, t, type MessageKey } from "@/lib/i18n";
+import { save } from "@/lib/storage";
+import { Page } from "../Page";
+import { TextLink } from "../TextLink";
+import { Halfway, Kinds, Methods } from "./Choose";
+import { Finish } from "./Finish";
+import { Question } from "./Question";
+import s from "./Start.module.css";
+
+const isBlank = (texts: string[] | undefined) => !texts?.some((text) => text.trim());
+/** How many steps of this have been added to the browser's history. */
+const depth = () => Number((history.state as { start?: number } | null)?.start ?? 0);
+const ideas = (kind: string) => loadTable(kind).catch(() => null);
+
+/** From nothing to a story: a method, a kind of story, and the questions. Each step is an address, so Back works. */
+export function Start() {
+  const router = useRouter();
+  const params = useSearchParams();
+  const [draft, setDraft] = useState(readDraft);
+  const [name, setName] = useState<string | null>(null);
+  const [problem, setProblem] = useState<MessageKey | null>(null);
+  const [said, setSaid] = useState("");
+  const [source, setSource] = useState<Record<string, string | undefined>>({});
+  const [playing, setPlaying] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const busy = useRef(false);
+
+  const method = METHODS.find((m) => m.id === draft?.method);
+  const asked = Number(params.get("q") ?? NaN);
+  const step = !draft || !method ? "methods" : params.has("done") ? "done" : params.has("kind") ? "kind" : method.questions[asked] ? "question" : "methods";
+  const begun = !!draft && !!method && Object.values(draft.answers).some((a) => !isBlank(a));
+  const style = styleById(step === "methods" ? "paper" : draft!.styleId);
+
+  // Fetched before they're asked for, so the die answers at once, and without a connection.
+  useEffect(() => void (draft?.kind && ideas(draft.kind)), [draft?.kind]);
+
+  /** As it is now, for what answers later than it was asked. */
+  const latest = useRef(draft);
+  function keep(d: Draft) {
+    latest.current = d;
+    setDraft(d);
+    keepDraft(d);
+  }
+  const change = (edit: (d: Draft) => Draft) => latest.current && keep(edit(latest.current));
+  function go(to: string) {
+    history.pushState({ start: depth() + 1 }, "", `/new${to}`);
+    scrollTo(0, 0);
+  }
+  /** Back to where this began, and on from there, so that Back from the campaign leads to the list. */
+  function leave(c: Campaign) {
+    const to = `/c?id=${encodeURIComponent(c.id)}&scene=${encodeURIComponent(c.chapters[0]!.sceneIds[0]!)}`;
+    const steps = depth();
+    setLeaving(true);
+    if (!steps) return router.replace(to);
+    addEventListener("popstate", () => router.replace(to), { once: true });
+    history.go(-steps);
+  }
+  async function open(c: Campaign, then?: () => void) {
+    if (busy.current) return;
+    busy.current = true;
+    setProblem(null);
+    if ((await save(c, null)) === "saved") {
+      then?.();
+      return leave(c);
+    }
+    busy.current = false;
+    setName(null);
+    setProblem("save.cannotStore");
+  }
+  const startEmpty = () => open({ ...newCampaign(name?.trim() || t("campaign.untitled")), styleId: style.id });
+
+  function choose(m: Method) {
+    keep({ method: m.id, kind: "", styleId: "paper", answers: {}, rolled: [], mine: {} });
+    go("?kind");
+  }
+  const answer = (id: string, field: number, text: string) => change((d) => put(d, method!, id, field, text));
+  async function rollFor(id: string, field: number) {
+    const q = method!.questions.find((x) => x.id === id)!;
+    const table = await ideas(draft!.kind);
+    change((d) => {
+      const now = d.answers[id]?.[field] ?? "", key = `${id}.${field}`;
+      const { text, from } = roll(slotOf(q, field), table, q.examples, [...Object.values(d.answers).flat(), ...d.rolled.slice(-8)]);
+      setSource((all) => ({ ...all, [key]: from }));
+      const mine = now.trim() && !d.rolled.includes(now) ? { ...d.mine, [key]: now } : d.mine;
+      return { ...put(d, method!, id, field, text), rolled: [...d.rolled, text].slice(-200), mine };
+    });
+  }
+  function bringBack(id: string, field: number) {
+    const { [`${id}.${field}`]: mine, ...rest } = draft!.mine;
+    change((d) => ({ ...put(d, method!, id, field, mine ?? ""), mine: rest }));
+  }
+  async function surprise() {
+    const { answers } = rollAll(method!, await ideas(draft!.kind));
+    change((d) => {
+      // What was written by hand stays.
+      const own = (id: string, i: number) => { const text = d.answers[id]?.[i] ?? ""; return text.trim() && !d.rolled.includes(text) ? text : ""; };
+      const all = Object.fromEntries(Object.entries(answers).map(([id, texts]) => [id, texts.map((text, i) => own(id, i) || text)]));
+      return { ...d, answers: all, rolled: [...d.rolled, ...Object.values(answers).flat()].slice(-200) };
+    });
+    setPlaying(true);
+    go("?done");
+  }
+  function next() {
+    const added = sketch(method!, draft!.answers, asked).things.filter((x) => x.question === asked && x.state === "drawn");
+    setSaid(added.length ? t("start.added", { what: list(added.map((x) => `${x.label}, ${t(`start.a.${x.type}`)}`)) }) : "");
+    setPlaying(false);
+    go(asked + 1 < method!.questions.length ? `?q=${asked + 1}` : "?done");
+  }
+  const back = () => (depth() ? history.back() : history.replaceState(null, "", step === "done" ? `/new?q=${method!.questions.length - 1}` : asked > 0 ? `/new?q=${asked - 1}` : "/new?kind"));
+  const carryOn = () => {
+    const open = method!.questions.findIndex((q) => isBlank(draft!.answers[q.id]));
+    go(open < 0 ? "?done" : `?q=${open}`);
+  };
+
+  const fields = { draft: draft!, source, onChange: answer, onRoll: (id: string, field: number) => void rollFor(id, field), onBringBack: bringBack };
+  if (leaving) return <Page style={style}>{null}</Page>;
+  return (
+    <Page style={style}>
+      <main className={s.main} data-step={step}>
+        <header className={s.top}>
+          <TextLink href="/"><ArrowLeft aria-hidden />{t("campaigns.all")}</TextLink>
+          <Button kind="quiet" onPress={() => setName("")}>{t("start.empty")}</Button>
+        </header>
+        {problem && <Notice kind="problem">{t(problem)}</Notice>}
+        {step === "methods" && (begun
+          ? <Halfway method={method!} answers={draft!.answers} onCarryOn={carryOn} onBeginAgain={() => { dropDraft(); setDraft((latest.current = null)); }} />
+          : <Methods onChoose={choose} />)}
+        {step === "kind" && (
+          <Kinds
+            kind={draft!.kind}
+            styleId={draft!.styleId}
+            onKind={(kind) => change((d) => ({ ...d, kind, styleId: KINDS_OF_STORY.find((k) => k.id === kind)!.style }))}
+            onStyle={(styleId) => change((d) => ({ ...d, styleId }))}
+            onBegin={() => go("?q=0")}
+          />
+        )}
+        {step === "question" && (
+          <Question method={method!} index={asked} style={style} {...fields} onNext={next} onBack={back} onPick={(q) => go(`?q=${q}`)} onSurprise={() => void surprise()} />
+        )}
+        {step === "done" && (
+          <Finish method={method!} style={style} playing={playing} onPlayed={() => setPlaying(false)} {...fields} onBack={back} onOpen={(called) => void open(build(method!, draft!.answers, called.trim() || t("campaign.untitled"), style.id), dropDraft)} />
+        )}
+        <p role="status" className={s.said}>{said}</p>
+      </main>
+      <Dialog
+        title={t("start.empty")}
+        isOpen={name !== null}
+        onClose={() => setName(null)}
+        actions={<><Button onPress={() => setName(null)}>{t("cancel")}</Button><Button kind="main" onPress={() => void startEmpty()}>{t("campaigns.start")}</Button></>}
+      >
+        <TextField label={t("name")} value={name ?? ""} onChange={setName} autoFocus onKeyDown={(e) => e.key === "Enter" && void startEmpty()} />
+      </Dialog>
+    </Page>
+  );
+}
+
+function put(d: Draft, m: Method, id: string, field: number, text: string): Draft {
+  const count = m.questions.find((q) => q.id === id)!.fields?.length ?? 1;
+  return { ...d, answers: { ...d.answers, [id]: Array.from({ length: count }, (_, i) => (i === field ? text : (d.answers[id]?.[i] ?? ""))) } };
+}
