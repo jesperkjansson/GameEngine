@@ -91,6 +91,10 @@ describe("people, places and ideas", () => {
     expect(r.campaign.entities[r.id]).toMatchObject({ kind: "person", name: "Ingrid Moe", note: "" });
     expect(ops.editEntity(r.campaign, r.id, { note: "keeper" }).entities[r.id]!.note).toBe("keeper");
   });
+  it("edits an idea", () => {
+    const now = ops.addIdea(c, "A bell");
+    expect(ops.editIdea(now, now.ideas[0]!.id, "Two bells").ideas[0]!.text).toBe("Two bells");
+  });
   it("turns an idea into a scene", () => {
     const now = ops.addIdea(c, "The bell that rings twice");
     const r = ops.ideaToScene(now, now.ideas[0]!.id, chapter);
@@ -108,6 +112,6 @@ it("never changes the campaign it is given", () => {
   ops.addScene(full, two); ops.editScene(full, first, { title: "x" }); ops.removeScene(full, first); ops.moveScene(full, first, two, 0);
   ops.addLink(full, a.id, first); ops.editLink(full, link, "x"); ops.removeLink(full, link);
   ops.addEntity(full, "place", "x"); ops.editEntity(full, p.id, { name: "x" }); ops.removeEntity(full, p.id);
-  ops.addIdea(full, "x"); ops.removeIdea(full, idea); ops.ideaToScene(full, idea, two);
+  ops.addIdea(full, "x"); ops.editIdea(full, idea, "x"); ops.removeIdea(full, idea); ops.ideaToScene(full, idea, two);
   expect(full).toEqual(before);
 });

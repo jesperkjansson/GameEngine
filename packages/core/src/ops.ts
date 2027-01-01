@@ -140,6 +140,10 @@ export function addIdea(c: Campaign, text: string): Campaign {
   return { ...c, ideas: [...c.ideas, { id: newId(), text }] };
 }
 
+export function editIdea(c: Campaign, id: Id, text: string): Campaign {
+  return { ...c, ideas: c.ideas.map((idea) => (idea.id === id ? { ...idea, text } : idea)) };
+}
+
 export function removeIdea(c: Campaign, id: Id): Campaign {
   return { ...c, ideas: c.ideas.filter((idea) => idea.id !== id) };
 }

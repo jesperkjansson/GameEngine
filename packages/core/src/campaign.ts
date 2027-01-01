@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 /** What a campaign is: one plain object, kept as it is in the browser and in files. */
 
@@ -61,17 +61,18 @@ export function newCampaign(name: string): Campaign {
   };
 }
 
-const id = z.string().min(1).max(200);
+const id = z.string().check(z.minLength(1), z.maxLength(200));
 /** What the editor knows. Anything else would make it drop the whole text, so it's refused at the door. */
 export const NODE_TYPES = ["paragraph", "heading", "text", "hardBreak", "horizontalRule", "bulletList", "orderedList", "listItem", "blockquote", "mention", "secret"] as const;
 export const MARK_TYPES = ["bold", "italic", "strike"] as const;
-const node: z.ZodType<Node> = z.lazy(() =>
+const attrs = z.optional(z.record(z.string(), z.unknown()));
+const node: z.ZodMiniType<Node> = z.lazy(() =>
   z.object({
     type: z.enum(NODE_TYPES),
-    text: z.string().min(1).optional(),
-    attrs: z.record(z.string(), z.unknown()).optional(),
-    marks: z.array(z.object({ type: z.enum(MARK_TYPES), attrs: z.record(z.string(), z.unknown()).optional() })).optional(),
-    content: z.array(node).optional(),
+    text: z.optional(z.string().check(z.minLength(1))),
+    attrs,
+    marks: z.optional(z.array(z.object({ type: z.enum(MARK_TYPES), attrs }))),
+    content: z.optional(z.array(node)),
   }),
 );
 const doc = z.object({ type: z.literal("doc"), content: z.array(node) });
@@ -81,7 +82,7 @@ const campaign = z.object({
   id,
   name: z.string(),
   styleId: z.string(),
-  rulesId: z.string().nullable(),
+  rulesId: z.nullable(z.string()),
   updatedAt: z.number(),
   chapters: z.array(z.object({ id, title: z.string(), sceneIds: z.array(id) })),
   scenes: z.record(id, z.object({ id, title: z.string(), summary: z.string(), body: doc, at: z.object({ x: z.number(), y: z.number() }) })),

@@ -1,0 +1,14 @@
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5em;
+  padding: 5px; /* room for the field's focus ring inside the scrolling dialog */
+}
+.found {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.none:empty {
+  display: none;
+}

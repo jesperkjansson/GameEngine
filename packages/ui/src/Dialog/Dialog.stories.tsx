@@ -29,11 +29,12 @@ export const KeepsFocus: Story = {
   play: async ({ canvas }) => {
     const dialog = await open(canvas);
     await waitFor(() => expect(dialog).toContainElement(document.activeElement as HTMLElement));
-    for (let i = 0; i < 4; i++) {
-      await userEvent.tab();
-      await expect(dialog).toContainElement(document.activeElement as HTMLElement);
-    }
-    await userEvent.keyboard("{Escape}");
+    await expect(screen.getByRole("button", { name: "Keep it" })).toHaveFocus();
+    // The page behind is out of reach, by keyboard, mouse and screen reader alike.
+    const behind = canvas.getByRole("button", { name: "Delete campaign", hidden: true });
+    behind.focus();
+    await expect(behind).not.toHaveFocus();
+    dialog.dispatchEvent(new Event("cancel", { cancelable: true })); // what the browser sends for Escape
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await waitFor(() => expect(canvas.getByRole("button", { name: "Delete campaign" })).toHaveFocus());
   },

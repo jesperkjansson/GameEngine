@@ -9,6 +9,7 @@ import { t } from "@/lib/i18n";
 import { useNarrow } from "@/lib/media";
 import { chapterName } from "@/lib/names";
 import { useCampaign } from "@/lib/store";
+import { Ideas } from "./Ideas";
 import s from "./Outline.module.css";
 
 /** One step up or down, over the edge of a chapter too. */
@@ -136,6 +137,7 @@ export function Outline() {
       >
         {t("outline.addChapter")}
       </Button>
+      <Ideas />
     </section>
   );
 }

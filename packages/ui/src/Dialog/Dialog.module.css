@@ -1,33 +1,36 @@
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
+/* As large as the screen, so a press beside the sheet lands on it and closes. */
+.place {
   display: grid;
   place-items: center;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
   padding: 1em;
+  border: 0;
   background: color-mix(in srgb, var(--gme-ground) 78%, transparent);
+  color: inherit;
   transition: opacity var(--gme-time) var(--gme-ease);
 }
-.overlay[data-entering],
-.overlay[data-exiting] {
-  opacity: 0;
+@starting-style {
+  .place {
+    opacity: 0;
+  }
 }
-.modal {
-  display: flex;
+.place::backdrop {
+  background: none;
+}
+.sheet {
   width: 100%;
   max-width: 30em;
-  max-height: 100%;
-  min-height: 0;
+  min-width: 0;
 }
-.dialog {
+.inside {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: 0.8em;
-  min-width: 0;
   max-height: calc(100dvh - 3em);
   padding: 1.3em;
-  outline: 0;
 }
 .title {
   flex: none;

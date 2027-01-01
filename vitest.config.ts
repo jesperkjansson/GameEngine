@@ -2,7 +2,7 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
-const ARIA = ["Button", "Dialog", "FieldError", "Heading", "Input", "Label", "Menu", "Modal", "Popover", "Tabs", "TextArea", "TextField"];
+const ARIA = ["Button", "FieldError", "Input", "Label", "Menu", "Popover", "Tabs", "TextArea", "TextField"];
 
 /** Every story, once in each style. The pixel round is on a phone with a touch screen. */
 const stories = (style: string, phone: boolean) => ({

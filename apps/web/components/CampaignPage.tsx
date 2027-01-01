@@ -9,6 +9,7 @@ import { t } from "@/lib/i18n";
 import { useCampaign } from "@/lib/store";
 import { Page } from "./Page";
 import { People } from "./People";
+import { SearchBox } from "./SearchBox";
 import { Story } from "./Story";
 import { StylePicker } from "./StylePicker";
 import { TextLink } from "./TextLink";
@@ -41,6 +42,7 @@ export function CampaignPage() {
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
       const key = e.key.toLowerCase();
       if (key !== "z" && key !== "y") return;
+      if ((e.target as Element).closest?.("dialog")) return;
       // The campaign has one history, so a field's own undo never comes in between.
       e.preventDefault();
       const { undo, redo } = useCampaign.getState();
@@ -56,6 +58,7 @@ export function CampaignPage() {
       <Page style={paper}>
         {(status === "not-found" || status === "cannot-store") && (
           <main className={s.missing}>
+            <h1 className={s.hidden}>{t("app.name")}</h1>
             {back}
             <Notice kind="problem">{t(status === "not-found" ? "campaign.notFound" : "save.cannotStore")}</Notice>
           </main>
@@ -66,6 +69,7 @@ export function CampaignPage() {
   return (
     <Page style={styleById(campaign.styleId)}>
       <main className={s.page}>
+        <h1 className={s.hidden}>{campaign.name || t("campaign.untitled")}</h1>
         <Header />
         <Tabs
           label={t("campaign.parts")}
@@ -99,6 +103,7 @@ function Header() {
       </div>
       <div className={s.tools}>
         <span role="status" data-testid="status" className={s.status}>{status === "saved" ? t("save.saved") : status === "saving" ? t("save.saving") : t("save.notSaved")}</span>
+        <SearchBox />
         <IconButton label={t("undo")} icon={<Undo2 />} onPress={undo} isDisabled={!history.past.length} />
         <IconButton label={t("redo")} icon={<Redo2 />} onPress={redo} isDisabled={!history.future.length} />
         <Menu

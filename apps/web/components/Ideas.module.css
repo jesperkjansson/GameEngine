@@ -1,0 +1,16 @@
+.ideas {
+  width: 100%;
+  padding-top: 1em;
+  border-top: 1px solid var(--gme-faint);
+}
+.title {
+  font-family: var(--gme-font-title);
+  font-size: 1em;
+}
+.idea {
+  display: flex;
+  align-items: start;
+}
+.idea > :first-child {
+  flex: 1;
+}

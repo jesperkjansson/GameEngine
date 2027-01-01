@@ -99,3 +99,15 @@ test("a campaign that isn't here says so", async ({ page }) => {
   await page.getByRole("link", { name: "All campaigns" }).click();
   await expect(page.getByText("No campaigns yet.")).toBeVisible();
 });
+
+test("a dialog closes on Escape and beside it, and gives focus back", async ({ page }) => {
+  await page.goto("/");
+  const opener = page.getByRole("button", { name: "New campaign" });
+  for (const close of [() => page.keyboard.press("Escape"), () => page.mouse.click(5, 5)]) {
+    await opener.click();
+    await expect(page.getByRole("dialog").getByLabel("Name")).toBeFocused();
+    await close();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(opener).toBeFocused();
+  }
+});

@@ -1,0 +1,70 @@
+.people {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4em;
+  align-content: start;
+  padding: 1em;
+}
+.kind {
+  font-family: var(--gme-font-title);
+  font-size: 1em;
+}
+.none {
+  max-width: 50ch;
+  padding: 1.5em;
+  color: var(--gme-soft);
+}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 46em);
+  gap: 1em;
+  align-content: start;
+  padding: 1em 1.2em 3em;
+  background: var(--gme-sheet);
+}
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.name {
+  flex: 1;
+  min-width: 0;
+}
+.heading {
+  color: var(--gme-soft);
+  font-size: 0.9em;
+  font-weight: 400;
+}
+.scenes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1em;
+  margin-top: 1em;
+}
+@media (min-width: 768px) {
+  .people {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(15em, 22em) minmax(0, 1fr);
+  }
+  .list,
+  .about {
+    overflow: auto;
+  }
+  .list {
+    border-right: var(--gme-line) solid var(--gme-line-colour);
+  }
+}

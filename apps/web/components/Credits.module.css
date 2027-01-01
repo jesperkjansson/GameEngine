@@ -1,0 +1,33 @@
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2em;
+  justify-items: start;
+  width: 100%;
+  max-width: 44em;
+  margin: 0 auto;
+  padding: 1.2em;
+}
+.title {
+  font-family: var(--gme-font-title);
+  font-size: 1.7em;
+}
+.part {
+  display: grid;
+  gap: 0.5em;
+  width: 100%;
+}
+.part h2 {
+  font-family: var(--gme-font-title);
+  font-size: 1.1em;
+}
+.part a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.list {
+  margin: 0;
+  padding-left: 1.2em;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}

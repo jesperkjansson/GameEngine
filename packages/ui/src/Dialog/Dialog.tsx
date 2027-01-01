@@ -1,29 +1,55 @@
 "use client";
-import type { ReactNode } from "react";
-import { Dialog as AriaDialog } from "react-aria-components/Dialog";
-import { Heading } from "react-aria-components/Heading";
-import { Modal, ModalOverlay } from "react-aria-components/Modal";
+import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { cx } from "../cx";
 import { frame } from "../Frame/Frame";
 import s from "./Dialog.module.css";
 
-/** Text too long to show at once must be reachable by keyboard, to scroll it. */
-function reachable(body: HTMLDivElement | null) {
-  if (body && body.scrollHeight > body.clientHeight) body.tabIndex = 0;
-}
-
 export type DialogProps = { title: string; isOpen: boolean; onClose: () => void; children?: ReactNode; /** Buttons, the safe one first. */ actions?: ReactNode };
 
-export function Dialog({ title, isOpen, onClose, children, actions }: DialogProps) {
+export function Dialog({ isOpen, ...rest }: DialogProps) {
+  return isOpen ? <Open {...rest} /> : null;
+}
+
+/**
+ * The browser's own dialog: it keeps focus inside, starting at the first field
+ * or button, makes the page behind it out of reach, and gives focus back.
+ */
+function Open({ title, onClose, children, actions }: Omit<DialogProps, "isOpen">) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const beside = useRef(false);
+  const id = useId();
+  useLayoutEffect(() => {
+    const el = dialog.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  // Text too long to show at once must be reachable by keyboard, to scroll it.
+  useLayoutEffect(() => {
+    const el = body.current!;
+    if (el.scrollHeight > el.clientHeight) el.tabIndex = 0;
+    else el.removeAttribute("tabindex");
+  });
   return (
-    <ModalOverlay isOpen={isOpen} onOpenChange={(open) => !open && onClose()} isDismissable className={s.overlay!}>
-      <Modal className={cx(frame, s.modal)}>
-        <AriaDialog className={s.dialog!}>
-          <Heading slot="title" level={2} className={s.title!}>{title}</Heading>
-          <div className={s.body} ref={reachable}>{children}</div>
+    <dialog
+      ref={dialog}
+      aria-labelledby={id}
+      className={s.place}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      // Only a press that began beside the sheet: marking text and letting go outside it isn't one.
+      onPointerDown={(e) => void (beside.current = e.target === e.currentTarget)}
+      onClick={(e) => beside.current && e.target === e.currentTarget && onClose()}
+    >
+      <div className={cx(frame, s.sheet)}>
+        <div className={s.inside}>
+          <h2 id={id} className={s.title}>{title}</h2>
+          <div className={s.body} ref={body}>{children}</div>
           {actions && <div className={s.actions}>{actions}</div>}
-        </AriaDialog>
-      </Modal>
-    </ModalOverlay>
+        </div>
+      </div>
+    </dialog>
   );
 }

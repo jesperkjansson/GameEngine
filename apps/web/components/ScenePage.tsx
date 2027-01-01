@@ -8,7 +8,7 @@ import { takeFresh } from "@/lib/fresh";
 import { t } from "@/lib/i18n";
 import { sceneName } from "@/lib/names";
 import { useCampaign } from "@/lib/store";
-import { TextEditor } from "./TextEditor";
+import { TextEditor } from "./LazyTextEditor";
 import s from "./ScenePage.module.css";
 
 /** `key` it by the scene: each has its own editor. */

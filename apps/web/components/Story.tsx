@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Button } from "@gme/ui";
 import { useAddress } from "@/lib/address";
 import { t } from "@/lib/i18n";
 import { useNarrow } from "@/lib/media";
 import { useCampaign } from "@/lib/store";
+import { fetchTextEditor } from "./LazyTextEditor";
 import { Outline } from "./Outline";
 import { ScenePage } from "./ScenePage";
 import s from "./Story.module.css";
@@ -17,6 +18,12 @@ export function Story() {
   const open = useCampaign((c) => (scene && c.campaign!.scenes[scene] ? scene : null));
   const narrow = useNarrow();
   const [view, setView] = useState<"outline" | "board">("outline");
+
+  // Sooner or later a scene is opened; the editor is fetched once the page is there.
+  useEffect(() => {
+    const timer = setTimeout(fetchTextEditor, 1000);
+    return () => clearTimeout(timer);
+  }, []);
 
   if (narrow) {
     if (open) return <ScenePage key={open} id={open} />;

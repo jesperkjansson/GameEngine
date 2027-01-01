@@ -1,3 +1,12 @@
+/* The name is a field to write in; this is the same name as the page's heading, for screen readers. */
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .page {
   display: flex;
   flex: 1;

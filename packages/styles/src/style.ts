@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 
 /**
  * A style: everything about how the engine looks, and nothing it can do.
@@ -6,19 +6,19 @@ import { z } from "zod";
  * for; none of them can carry a web address or a piece of CSS.
  */
 
-const colour = z.string().regex(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i, "must be a colour like #1d1d1b");
-const font = z.string().regex(/^[\p{L}\p{N} -]{1,60}$/u, "must be the name of a font");
+const colour = z.string().check(z.regex(/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i, "must be a colour like #1d1d1b"));
+const font = z.string().check(z.regex(/^[\p{L}\p{N} -]{1,60}$/u, "must be the name of a font"));
 
 const credit = z.object({
-  what: z.string().min(1),
-  author: z.string().min(1),
+  what: z.string().check(z.minLength(1)),
+  author: z.string().check(z.minLength(1)),
   source: z.url({ protocol: /^https$/ }),
-  licence: z.string().min(1),
+  licence: z.string().check(z.minLength(1)),
 });
 
 const schema = z.object({
-  id: z.string().regex(/^[a-z0-9-]{1,40}$/),
-  name: z.string().min(1).max(60),
+  id: z.string().check(z.regex(/^[a-z0-9-]{1,40}$/)),
+  name: z.string().check(z.minLength(1), z.maxLength(60)),
   colour: z.object({
     /** The page, and what lies on it. */
     ground: colour, sheet: colour,
@@ -31,14 +31,14 @@ const schema = z.object({
     /** "Only you can see this". */
     secret: colour,
   }),
-  type: z.object({ text: font, title: font, size: z.number().min(13).max(24) }),
+  type: z.object({ text: font, title: font, size: z.number().check(z.gte(13), z.lte(24)) }),
   /** `wobble`: how far a line strays from straight, as if drawn by hand. For square corners. */
-  line: z.object({ width: z.number().min(1).max(6), wobble: z.number().min(0).max(8) }),
-  corner: z.object({ kind: z.enum(["square", "round", "stepped", "cut"]), size: z.number().min(0).max(24) }),
+  line: z.object({ width: z.number().check(z.gte(1), z.lte(6)), wobble: z.number().check(z.gte(0), z.lte(8)) }),
+  corner: z.object({ kind: z.enum(["square", "round", "stepped", "cut"]), size: z.number().check(z.gte(0), z.lte(24)) }),
   grid: z.enum(["dots", "lines", "none"]),
   /** `steps`: movement in jumps, like old games; null is smooth. */
-  motion: z.object({ ms: z.number().min(0).max(1000), steps: z.number().int().min(1).max(60).nullable() }),
-  credits: z.array(credit).min(1),
+  motion: z.object({ ms: z.number().check(z.gte(0), z.lte(1000)), steps: z.nullable(z.number().check(z.int(), z.gte(1), z.lte(60))) }),
+  credits: z.array(credit).check(z.minLength(1)),
 });
 
 export type Style = z.infer<typeof schema>;
