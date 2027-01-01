@@ -1,6 +1,6 @@
 # The easy start
 
-**Status:** draft, waiting for approval. Built before the [rule sets](2027-01-01-rule-sets-design.md). Continues [the engine's design](2026-12-29-gamemaster-engine-design.md).
+**Status:** approved 1 January 2027. Built before the [rule sets](2027-01-01-rule-sets-design.md). Continues [the engine's design](2026-12-29-gamemaster-engine-design.md).
 
 ## Intent
 
@@ -11,6 +11,8 @@ Someone who has never run a game should have a story they can play within ten mi
 - Four methods: one evening's adventure, a villain with a plan, a mystery, three acts.
 - As much as possible is done for you, **with no AI**: with random tables and plain rules.
 - It should be immersive and feel like a game from the first click.
+- Seven more looks beside blank paper and pixel: Old map, Star chart, Case file, Vigil, Blueprint, Terminal and Picture book.
+- Four kinds of story with ideas of their own: fantasy, space, mystery and horror. Each suggests a look.
 - This comes before the rule sets.
 
 **It has failed if**
@@ -30,7 +32,7 @@ Someone who has never run a game should have a story they can play within ten mi
 
 **1. New campaign** offers the four methods, each with one line and about how long it takes, and **Start empty**, which works as it does today. It's always there and never more than one press away.
 
-**2. What kind of world?** Fantasy, space, or our own. This only decides which ideas the dice give. It can be skipped.
+**2. What kind of story?** Fantasy, space, mystery, horror or something else. This decides which ideas the dice give, and suggests a look that the page takes on at once: Old map, Star chart, Case file, Vigil or blank paper. You can choose any other look instead.
 
 **3. The questions,** asked over a map of your story that starts as blank paper and draws itself as you answer.
 
@@ -82,7 +84,7 @@ It's the play itself that holds your interest, not rewards laid on top of it.
 - **You always see something happen.** One question at a time, and every answer changes the map at once.
 - **You want to know what's next.** Each question builds on the last, and the map shows an open spot waiting.
 - **Chance takes part.** Rolling is fun in itself, and a surprising result often starts a better story than a planned one.
-- **The campaign's style sets the mood.** On blank paper, lines are drawn as with a pen. In pixel, the map is laid tile by tile. You can choose a style before you begin, and change it at any time.
+- **The campaign's style sets the mood.** On blank paper, lines are drawn as with a pen. In pixel, the map is laid tile by tile. You choose it, or take the one suggested, before the first question, and can change it at any time.
 - **It's over before it gets long,** and ends in something you can play.
 
 Movement is short, never makes you wait, and is replaced by a plain change for anyone who has asked their device for less motion.
@@ -151,11 +153,12 @@ Each question's answer becomes the thing in the right-hand column. Everything ca
 
 ## Where the ideas come from
 
-| World | Tables | Licence |
+| Kind | Tables | Licence |
 |---|---|---|
 | Fantasy | The Lazy GM's Resource Document by Michael E. Shea (starting places, threats, secrets, quests, names); Ironsworn's oracles by Shawn Tomkin | CC-BY 4.0 |
 | Space | Starforged's oracles, only the parts marked CC-BY | CC-BY 4.0 |
-| Our own | short lists written for this project | the project's own |
+| Mystery, horror | lists written for this project | the project's own |
+| Something else | the examples that come with each question | the project's own |
 
 - The Lazy GM document also holds parts of D&D's older free rules. Entries that name its creatures are left out, which also keeps us to one credit for each source.
 - The methods are old, common shapes. We describe them in our own words and name no one's brand.
@@ -168,6 +171,20 @@ Each question's answer becomes the thing in the right-hand column. Everything ca
 - **Later the rules join in:** when rule sets arrive, two questions are added at the end: which game, and who are the heroes.
 - **English first,** with all questions in files ready to translate.
 
+## The looks
+
+Each is a file of colours, type, lines, corners and movement, as the two that exist, with free fonts. None has pictures or ornaments.
+
+| Look | In short | Fonts |
+|---|---|---|
+| Old map | warm paper, brown ink, lines drawn by hand | IM Fell English |
+| Star chart | deep blue, a grid, cut corners, yellow | Chakra Petch |
+| Case file | brown folder, white cards, red | Courier Prime, Special Elite |
+| Vigil | near black, bone, blood red | Cormorant Garamond, Pirata One |
+| Blueprint | white lines by hand on blue, a grid | Share Tech Mono, Architects Daughter |
+| Terminal | green on black, stepped corners | VT323 |
+| Picture book | soft colours, round corners | Andika, Fredoka |
+
 ## Quality
 
 - Every method is tested from first question to finished story, with every answer given, every one skipped, and by dice alone. All three must give a story that holds together.
@@ -178,7 +195,8 @@ Each question's answer becomes the thing in the right-hand column. Everything ca
 
 ## Order of work
 
-1. Methods and tables as data, and building a campaign from answers. No screens.
-2. The questions, the die, the map that draws itself, Surprise me.
-3. Prompts in scenes, and What's next.
-4. Credits, a guide for writing your own method, final review.
+1. The seven looks.
+2. Methods and tables as data, and building a campaign from answers. No screens.
+3. The questions, the die, the map that draws itself, Surprise me.
+4. Prompts in scenes, and What's next.
+5. Credits, a guide for writing your own method, final review.
